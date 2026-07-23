@@ -69,7 +69,7 @@ class JointControlTest(Node):
         self._sub = self.create_subscription(
             JointState, "/joint_states", self._on_state, 10,
         )
-        self._latest_state: JointState | None = None
+        self._latest_state = None
         self._lock = threading.Lock()
 
         # 当前指令值 (只保留用户最后设置的)
@@ -82,7 +82,7 @@ class JointControlTest(Node):
 
         self.get_logger().info("关节控制测试已就绪, 输入 help 查看命令")
 
-    def _on_state(self, msg: JointState):
+    def _on_state(self, msg):
         with self._lock:
             self._latest_state = msg
 

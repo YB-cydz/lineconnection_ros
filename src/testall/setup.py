@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'joint_control_test = testall.joint_control_test:main',
+            'planner_test = testall.planner_test:main',
         ],
     },
 )

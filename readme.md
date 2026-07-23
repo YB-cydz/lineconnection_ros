@@ -73,3 +73,17 @@ ros2 launch sim sim.launch.py
 source install/setup.bash
 ros2 run testall joint_control_test
 ```
+
+### 规划器
+规划器读取topic"/left_arm/target_pose"和"/right_arm/target_pose"，计算后发布"/joint_command"，将设置的手臂末端位姿解算为每个关节的目标角度
+规划器测试
+```
+source install/setup.bash
+ros2 launch planner planner.launch.py
+```
+再开一个终端
+```
+source install/setup.bash
+ros2 run testall planner_test
+```
+![imgs/planner.png](imgs/planner.png)

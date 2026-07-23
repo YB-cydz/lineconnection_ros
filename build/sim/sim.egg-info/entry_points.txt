@@ -1,3 +1,0 @@
-[console_scripts]
-sim_node = sim.sim_node:main
-

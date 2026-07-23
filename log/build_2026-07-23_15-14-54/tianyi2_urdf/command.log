@@ -1,6 +1,0 @@
-Invoking command in '/home/lin/ros2ws/build/tianyi2_urdf': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake /home/lin/ros2ws/robot_model/tianyi2_urdf -DCMAKE_INSTALL_PREFIX=/home/lin/ros2ws/install/tianyi2_urdf
-Invoked command in '/home/lin/ros2ws/build/tianyi2_urdf' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake /home/lin/ros2ws/robot_model/tianyi2_urdf -DCMAKE_INSTALL_PREFIX=/home/lin/ros2ws/install/tianyi2_urdf
-Invoking command in '/home/lin/ros2ws/build/tianyi2_urdf': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake --build /home/lin/ros2ws/build/tianyi2_urdf -- -j16 -l16
-Invoked command in '/home/lin/ros2ws/build/tianyi2_urdf' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake --build /home/lin/ros2ws/build/tianyi2_urdf -- -j16 -l16
-Invoking command in '/home/lin/ros2ws/build/tianyi2_urdf': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake --install /home/lin/ros2ws/build/tianyi2_urdf
-Invoked command in '/home/lin/ros2ws/build/tianyi2_urdf' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake --install /home/lin/ros2ws/build/tianyi2_urdf

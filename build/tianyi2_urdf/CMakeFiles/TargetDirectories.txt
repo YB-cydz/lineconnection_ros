@@ -1,9 +1,0 @@
-/home/lin/ros2ws/build/tianyi2_urdf/CMakeFiles/uninstall.dir
-/home/lin/ros2ws/build/tianyi2_urdf/CMakeFiles/tianyi2_urdf_uninstall.dir
-/home/lin/ros2ws/build/tianyi2_urdf/CMakeFiles/test.dir
-/home/lin/ros2ws/build/tianyi2_urdf/CMakeFiles/edit_cache.dir
-/home/lin/ros2ws/build/tianyi2_urdf/CMakeFiles/rebuild_cache.dir
-/home/lin/ros2ws/build/tianyi2_urdf/CMakeFiles/list_install_components.dir
-/home/lin/ros2ws/build/tianyi2_urdf/CMakeFiles/install.dir
-/home/lin/ros2ws/build/tianyi2_urdf/CMakeFiles/install/local.dir
-/home/lin/ros2ws/build/tianyi2_urdf/CMakeFiles/install/strip.dir

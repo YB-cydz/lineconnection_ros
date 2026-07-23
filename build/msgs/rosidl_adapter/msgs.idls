@@ -1,0 +1,4 @@
+/home/lin/ros2ws/build/msgs/rosidl_adapter/msgs:msg/BodyJoints.idl
+/home/lin/ros2ws/build/msgs/rosidl_adapter/msgs:msg/ArmJoints.idl
+/home/lin/ros2ws/build/msgs/rosidl_adapter/msgs:msg/HandJoints.idl
+/home/lin/ros2ws/build/msgs/rosidl_adapter/msgs:msg/JointState.idl

@@ -1,0 +1,38 @@
+[0.006s] Invoking command in '/home/lin/ros2ws/build/msgs': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake /home/lin/ros2ws/src/msgs -DCMAKE_INSTALL_PREFIX=/home/lin/ros2ws/install/msgs
+[0.051s] -- The C compiler identification is GNU 11.4.0
+[0.093s] -- The CXX compiler identification is GNU 11.4.0
+[0.098s] -- Detecting C compiler ABI info
+[0.163s] -- Detecting C compiler ABI info - done
+[0.167s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.168s] -- Detecting C compile features
+[0.168s] -- Detecting C compile features - done
+[0.169s] -- Detecting CXX compiler ABI info
+[0.243s] -- Detecting CXX compiler ABI info - done
+[0.248s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.248s] -- Detecting CXX compile features
+[0.249s] -- Detecting CXX compile features - done
+[0.250s] -- Found ament_cmake: 1.3.13 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.476s] -- Found Python3: /home/lin/anaconda3/envs/sim/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.534s] -- Found rosidl_default_generators: 1.2.0 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+[0.535s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.539s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.565s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.678s] Traceback (most recent call last):
+[0.678s]   File "/opt/ros/humble/share/ament_cmake_core/cmake/core/package_xml_2_cmake.py", line 22, in <module>
+[0.678s]     from catkin_pkg.package import parse_package_string
+[0.678s] ModuleNotFoundError: No module named 'catkin_pkg'
+[0.680s] CMake Error at /opt/ros/humble/share/ament_cmake_core/cmake/core/ament_package_xml.cmake:95 (message):
+[0.680s]   execute_process(/home/lin/anaconda3/envs/sim/bin/python3
+[0.680s]   /opt/ros/humble/share/ament_cmake_core/cmake/core/package_xml_2_cmake.py
+[0.680s]   /home/lin/ros2ws/src/msgs/package.xml
+[0.680s]   /home/lin/ros2ws/build/msgs/ament_cmake_core/package.cmake) returned error
+[0.680s]   code 1
+[0.680s] Call Stack (most recent call first):
+[0.680s]   /opt/ros/humble/share/ament_cmake_core/cmake/core/ament_package_xml.cmake:49 (_ament_package_xml)
+[0.680s]   /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:226 (ament_package_xml)
+[0.680s]   CMakeLists.txt:11 (rosidl_generate_interfaces)
+[0.680s] 
+[0.680s] 
+[0.680s] -- Configuring incomplete, errors occurred!
+[0.680s] See also "/home/lin/ros2ws/build/msgs/CMakeFiles/CMakeOutput.log".
+[0.686s] Invoked command in '/home/lin/ros2ws/build/msgs' returned '1': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake /home/lin/ros2ws/src/msgs -DCMAKE_INSTALL_PREFIX=/home/lin/ros2ws/install/msgs

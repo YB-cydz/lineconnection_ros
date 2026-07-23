@@ -1,0 +1,6 @@
+Invoking command in '/home/lin/ros2ws/build/msgs': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake /home/lin/ros2ws/src/msgs -DCMAKE_INSTALL_PREFIX=/home/lin/ros2ws/install/msgs
+Invoked command in '/home/lin/ros2ws/build/msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake /home/lin/ros2ws/src/msgs -DCMAKE_INSTALL_PREFIX=/home/lin/ros2ws/install/msgs
+Invoking command in '/home/lin/ros2ws/build/msgs': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake --build /home/lin/ros2ws/build/msgs -- -j16 -l16
+Invoked command in '/home/lin/ros2ws/build/msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake --build /home/lin/ros2ws/build/msgs -- -j16 -l16
+Invoking command in '/home/lin/ros2ws/build/msgs': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake --install /home/lin/ros2ws/build/msgs
+Invoked command in '/home/lin/ros2ws/build/msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake --install /home/lin/ros2ws/build/msgs

@@ -1,0 +1,27 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from msgs/msg/BodyJoints.msg
+// generated code does not contain a copyright notice
+
+
+module msgs {
+  module msg {
+    @verbatim (language="comment", text=
+      "头腰部关节 (Body + Head)" "\n"
+      "对应 JointController JOINT_GROUPS[\"Body\"] + [\"Head\"]")
+    struct BodyJoints {
+      float first_leg_pitch;
+
+      float second_leg_pitch;
+
+      float waist_pitch;
+
+      float waist_yaw;
+
+      float head_yaw;
+
+      float head_pitch;
+
+      float head_roll;
+    };
+  };
+};

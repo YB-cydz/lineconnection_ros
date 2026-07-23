@@ -1,0 +1,34 @@
+[0.442s] Invoking command in '/home/lin/ros2ws/src/alltest': CONDA_PROMPT_MODIFIER=(sim) PYTHONPATH=/home/lin/ros2ws/build/alltest/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/lin/ros2ws/install/alltest/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/alltest build --build-base /home/lin/ros2ws/build/alltest/build install --record /home/lin/ros2ws/build/alltest/install.log --single-version-externally-managed install_data
+[0.572s] running egg_info
+[0.572s] creating ../../build/alltest/alltest.egg-info
+[0.572s] writing ../../build/alltest/alltest.egg-info/PKG-INFO
+[0.572s] writing dependency_links to ../../build/alltest/alltest.egg-info/dependency_links.txt
+[0.572s] writing entry points to ../../build/alltest/alltest.egg-info/entry_points.txt
+[0.572s] writing requirements to ../../build/alltest/alltest.egg-info/requires.txt
+[0.572s] writing top-level names to ../../build/alltest/alltest.egg-info/top_level.txt
+[0.572s] writing manifest file '../../build/alltest/alltest.egg-info/SOURCES.txt'
+[0.573s] reading manifest file '../../build/alltest/alltest.egg-info/SOURCES.txt'
+[0.573s] adding license file 'LICENSE'
+[0.574s] writing manifest file '../../build/alltest/alltest.egg-info/SOURCES.txt'
+[0.574s] running build
+[0.574s] running build_py
+[0.574s] creating /home/lin/ros2ws/build/alltest/build
+[0.574s] creating /home/lin/ros2ws/build/alltest/build/lib
+[0.574s] creating /home/lin/ros2ws/build/alltest/build/lib/alltest
+[0.574s] copying alltest/__init__.py -> /home/lin/ros2ws/build/alltest/build/lib/alltest
+[0.574s] running install
+[0.574s] running install_lib
+[0.575s] creating /home/lin/ros2ws/install/alltest/lib/python3.10/site-packages/alltest
+[0.575s] copying /home/lin/ros2ws/build/alltest/build/lib/alltest/__init__.py -> /home/lin/ros2ws/install/alltest/lib/python3.10/site-packages/alltest
+[0.575s] byte-compiling /home/lin/ros2ws/install/alltest/lib/python3.10/site-packages/alltest/__init__.py to __init__.cpython-310.pyc
+[0.575s] running install_data
+[0.575s] creating /home/lin/ros2ws/install/alltest/share/ament_index
+[0.575s] creating /home/lin/ros2ws/install/alltest/share/ament_index/resource_index
+[0.575s] creating /home/lin/ros2ws/install/alltest/share/ament_index/resource_index/packages
+[0.575s] copying resource/alltest -> /home/lin/ros2ws/install/alltest/share/ament_index/resource_index/packages
+[0.575s] copying package.xml -> /home/lin/ros2ws/install/alltest/share/alltest
+[0.575s] running install_egg_info
+[0.576s] Copying ../../build/alltest/alltest.egg-info to /home/lin/ros2ws/install/alltest/lib/python3.10/site-packages/alltest-0.0.0-py3.10.egg-info
+[0.577s] running install_scripts
+[0.589s] writing list of installed files to '/home/lin/ros2ws/build/alltest/install.log'
+[0.611s] Invoked command in '/home/lin/ros2ws/src/alltest' returned '0': CONDA_PROMPT_MODIFIER=(sim) PYTHONPATH=/home/lin/ros2ws/build/alltest/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/lin/ros2ws/install/alltest/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/alltest build --build-base /home/lin/ros2ws/build/alltest/build install --record /home/lin/ros2ws/build/alltest/install.log --single-version-externally-managed install_data

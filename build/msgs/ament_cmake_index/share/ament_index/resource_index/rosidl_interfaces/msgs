@@ -1,0 +1,8 @@
+msg/ArmJoints.idl
+msg/ArmJoints.msg
+msg/BodyJoints.idl
+msg/BodyJoints.msg
+msg/HandJoints.idl
+msg/HandJoints.msg
+msg/JointState.idl
+msg/JointState.msg

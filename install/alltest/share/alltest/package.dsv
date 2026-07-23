@@ -1,0 +1,6 @@
+source;share/alltest/hook/pythonpath.ps1
+source;share/alltest/hook/pythonpath.dsv
+source;share/alltest/hook/pythonpath.sh
+source;share/alltest/hook/ament_prefix_path.ps1
+source;share/alltest/hook/ament_prefix_path.dsv
+source;share/alltest/hook/ament_prefix_path.sh

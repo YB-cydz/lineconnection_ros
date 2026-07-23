@@ -1,0 +1,331 @@
+<mujoco model="scene_connectline">
+  <!-- ================================================================
+       Scene: 桌子 + USB-A充电头 + USB-A转Type-C线材(1m)
+
+       坐标系: x-前, y-左, z-上 (右手系), 原点在地面、桌面中心
+
+       物体清单:
+       1. 桌子  1.2m×0.8m, 高0.75m, 固定刚体
+       2. 充电头 0.03m×0.055m×0.055m, 自由刚体,
+          在 +x 面有一个标准USB-A母口
+       3. USB-A转Type-C线材 (1m长), 自由刚体链:
+          USB-A公头(刚体) → 15×5×19mm 线头连接体(刚体) → 多段链条(20段×50mm)
+          → Type-C末端接头
+       ================================================================ -->
+
+  <compiler angle="radian" autolimits="true"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"
+          cone="elliptic">
+    <flag contact="enable" gravity="enable"/>
+  </option>
+
+  <statistic extent="1.5" center="0 0 0.4"/>
+
+  <!-- ============ 材质 / 默认 ============ -->
+  <asset>
+    <texture name="tex_wood" type="2d" builtin="checker" width="64" height="64"
+             rgb1="0.55 0.35 0.15" rgb2="0.5 0.3 0.1"/>
+    <material name="mat_wood" texture="tex_wood" reflectance="0.05"/>
+  </asset>
+
+  <default>
+    <!-- 桌子腿 -->
+    <default class="table_leg">
+      <geom type="cylinder" size="0.025 0.35" rgba="0.5 0.3 0.15 1"
+            contype="1" conaffinity="1"/>
+    </default>
+    <!-- 桌面 -->
+    <default class="table_top">
+      <geom type="box" rgba="0.6 0.4 0.2 1" contype="1" conaffinity="1"/>
+    </default>
+    <!-- 充电头外壳 -->
+    <default class="charger_body">
+      <geom type="box" rgba="0.9 0.9 0.9 1" contype="1" conaffinity="1"/>
+    </default>
+    <!-- 充电头两孔AC插脚 -->
+    <default class="ac_prong">
+      <geom type="box" rgba="0.65 0.65 0.7 1" contype="1" conaffinity="1"/>
+    </default>
+    <!-- USB-A 公头金属壳 -->
+    <default class="usb_a_metal">
+      <geom type="box" rgba="0.5 0.5 0.55 1" contype="1" conaffinity="1"/>
+    </default>
+    <!-- USB-A 公头内部塑料块 -->
+    <default class="usb_a_plastic">
+      <geom type="box" rgba="0.9 0.9 0.95 1" contype="1" conaffinity="1"/>
+    </default>
+    <!-- 线头连接体 (strain relief) -->
+    <default class="strain_relief">
+      <geom type="box" rgba="0.2 0.2 0.25 1" contype="1" conaffinity="1"/>
+    </default>
+    <!-- 链条胶囊段 -->
+    <default class="cable_seg">
+      <geom type="capsule" size="0.002" rgba="0.12 0.12 0.12 1"
+            contype="1" conaffinity="1"/>
+    </default>
+    <!-- 链条关节 (ball joint, 3自由度旋转) -->
+    <default class="cable_joint">
+      <joint type="ball" damping="0.8" armature="0.0001"/>
+    </default>
+    <!-- Type-C 末端接头 -->
+    <default class="usb_c_end">
+      <geom type="box" rgba="0.35 0.35 0.4 1" contype="1" conaffinity="1"/>
+    </default>
+  </default>
+
+  <!-- ============ 世界体 ============ -->
+  <worldbody>
+
+    <!-- 环境光 -->
+    <light name="light_top" pos="0 0 2.5" directional="false"
+           diffuse="0.7 0.7 0.7" specular="0.1 0.1 0.1"/>
+
+    <!-- ========== 地面 ========== -->
+    <geom name="floor" type="plane" size="3 3 0.1" pos="0 0 0"
+          rgba="0.45 0.45 0.5 1"/>
+
+    <!-- ============================================================
+         桌子 (FIXED)
+         桌面 1.2m×0.8m×0.05m, 顶面高度 z=0.75m
+         四条腿: 圆柱, 直径0.05m, 长度0.70m
+         ============================================================ -->
+    <body name="table" pos="0 0 0">
+      <!-- 桌面 -->
+      <geom name="table_top" class="table_top"
+            size="0.6 0.4 0.04" pos="0 0 0.71"/>
+
+      <!-- 四条桌腿 -->
+      <geom name="leg_pp" class="table_leg" pos=" 0.5  0.3 0.35"/>
+      <geom name="leg_pn" class="table_leg" pos=" 0.5 -0.3 0.35"/>
+      <geom name="leg_np" class="table_leg" pos="-0.5  0.3 0.35"/>
+      <geom name="leg_nn" class="table_leg" pos="-0.5 -0.3 0.35"/>
+    </body>
+
+    <!-- ============================================================
+         充电头 (FREE rigid body)
+         尺寸: x=0.055m, y=0.03m, z=0.055m
+         正方形面 ±y (55×55mm) 放在桌面上
+         USB-A 母口位于 +x 面上 (30×55mm 的矩形面)
+         euler="1.5708 0 0": 绕x轴转90°, y轴(0.03m)变垂直
+
+         母口规格 (在 +x 面, 居中, 长边对55mm, 短边对30mm):
+         - 开口:  宽5mm(y) × 高13mm(z)  (标准12×4.5,留余量)
+         - 深度:  14mm (沿 -x 方向插入充电头内部)
+         - 舌片:  厚2.2mm(y), 宽~10mm(z), 深14mm(x)
+                  靠-y侧, 留0.6mm间隙供公头金属壁插入
+         ============================================================ -->
+    <body name="charger" pos="-0.25 -0.25 0.766" euler="1.5708 0 0">
+      <joint name="charger_joint" type="free"/>
+      <inertial pos="0 0 0" mass="0.1" diaginertia="3.3e-5 5.0e-5 3.3e-5"/>
+
+      <!-- ========================================================
+        充电头主体 — 用5个box拼出USB-A母口镂空腔体
+        整体尺寸: 55(x)×30(y)×55(z) mm, 半尺寸见各geom
+
+        母口腔体 (在 +x 前端, 长边对充电头长边55mm, 短边对短边30mm):
+        - 开口: 5mm宽(y,短边) × 13mm高(z,长边)  (标准USB-A公头12×4.5, 留0.5mm余量)
+        - 深度: 14mm(x), x范围 [0.0135, 0.0275]
+        ======================================================== -->
+      <!-- Geom 1: 背部主体 (腔体后面的实心部分) -->
+      <geom name="charger_back" class="charger_body"
+            size="0.0205 0.015 0.0275" pos="-0.007 0 0"/>
+      <!-- Geom 2: 前部上梁 (端口开口 z正侧) -->
+      <geom name="charger_top" class="charger_body"
+            size="0.007 0.015 0.0105" pos="0.0205 0 0.017"/>
+      <!-- Geom 3: 前部下梁 (端口开口 z负侧) -->
+      <geom name="charger_bottom" class="charger_body"
+            size="0.007 0.015 0.0105" pos="0.0205 0 -0.017"/>
+      <!-- Geom 4: 前部左柱 (端口开口 y负侧) -->
+      <geom name="charger_left" class="charger_body"
+            size="0.007 0.00625 0.0065" pos="0.0205 -0.00875 0"/>
+      <!-- Geom 5: 前部右柱 (端口开口 y正侧) -->
+      <geom name="charger_right" class="charger_body"
+            size="0.007 0.00625 0.0065" pos="0.0205 0.00875 0"/>
+
+      <!--
+        USB-A 母口内部舌片:
+        厚2.2mm(y方向,端口短边), 宽~10mm(z方向,端口长边), 深14mm(x)
+        靠向-y侧但不贴壁, 留0.6mm间隙供公头金属下壁(0.5mm)插入
+        舌片y范围 [-0.0019, 0.0003], 中心y=-0.0008
+      -->
+      <geom name="charger_tongue" class="charger_body"
+            size="0.007 0.0011 0.005"
+            pos="0.0205 -0.0008 0"
+            rgba="0.8 0.8 0.8 1"/>
+
+      <!-- ========================================================
+        两孔AC插脚, 位于 -x 面 (USB母口对面)
+        每脚: 25mm(x,伸出方向)×8mm(y)×2mm(z)
+        间距: 12.7mm(z方向), yz截面旋转90°
+        ======================================================== -->
+      <!-- AC插脚1 (z正侧) -->
+      <geom name="ac_prong_top" class="ac_prong"
+            size="0.009 0.00315 0.00075"
+            pos="-0.035 0 0.00635"/>
+      <!-- AC插脚2 (z负侧) -->
+      <geom name="ac_prong_bottom" class="ac_prong"
+            size="0.009 0.00315 0.00075"
+            pos="-0.035 0 -0.00635"/>
+
+      <!-- 参考标记点 (port on +x face at local x=0.0275, 开口5×13mm) -->
+      <site name="port_center"  type="sphere" size="0.0015"
+            pos="0.0275 0 0" rgba="1 0 0 0.6"/>
+      <site name="port_top"     type="sphere" size="0.0008"
+            pos="0.0275 0  0.0065" rgba="0 1 0 0.4"/>
+      <site name="port_bottom"  type="sphere" size="0.0008"
+            pos="0.0275 0 -0.0065" rgba="0 1 0 0.4"/>
+      <site name="port_left"    type="sphere" size="0.0008"
+            pos="0.0275 -0.0025 0" rgba="0 1 0 0.4"/>
+      <site name="port_right"   type="sphere" size="0.0008"
+            pos="0.0275  0.0025 0" rgba="0 1 0 0.4"/>
+
+      <!-- ========================================================
+        插入检测点 (不计碰撞, 用于计算公头是否插入到位)
+        charger_deep: 母口腔体最里端 (x=0.0135)
+        charger_face: 母口面最外端 (x=0.0275)
+        male_tip:     公头金属壳末端 (x=0.014 on usb_a_plug)
+        male_base:    公头金属壳根部 (x=0 on usb_a_plug)
+        插入判定: male_tip≈charger_deep 且 male_base≈charger_face
+        ======================================================== -->
+      <site name="charger_deep" type="sphere" size="0.0012"
+            pos="0.0135 0 0" rgba="0 1 1 0.95"/>
+      <site name="charger_face" type="sphere" size="0.0012"
+            pos="0.0275 0 0" rgba="1 0 1 0.95"/>
+    </body>
+
+    <!-- ============================================================
+         USB-A → Type-C 线材组件 (FREE, 多段链条)
+
+         局部坐标系 (线材组件内):
+         +x = 从线头连接体指向USB-A公头尖端 (即插入方向)
+         -x = 从线头连接体指向线体/链条延伸方向
+
+         结构:
+         根刚体 (usb_a_plug)
+         ├── USB-A公头金属壳:  14mm(x)×12mm(y)×4.5mm(z), 向 +x 方向
+         ├── 线头连接体:       19mm(x)×15mm(y)×5mm(z),   向 -x 方向
+         └── 链条段01 (capsule 50mm, -x方向)
+             └── 链条段02
+                 └── ... (共20段, 每段50mm = 1m)
+                     └── Type-C 末端接头 (~8mm×12mm×3mm)
+         ============================================================ -->
+    <body name="usb_a_plug" pos="0.20 -0.06 0.752" euler="0 0 0">
+      <joint name="cable_root_joint" type="free"/>
+
+      <!--
+        USB-A 公头 — 四片薄金属壳 + 内部塑料块
+        外部尺寸: 11.5mm(y)×4.3mm(z)×14mm(x), 壁厚0.5mm
+        内部上方为塑料块(高0.9mm), 下方留2.4mm空隙容纳舌片(2.2mm)
+        整体稍小于母口(13×5mm), 可顺利插入
+      -->
+      <!-- 金属上壁: 14×11.5×0.5mm -->
+      <geom name="usb_a_top" class="usb_a_metal"
+            size="0.007 0.00575 0.00025"
+            pos="0.007 0 0.0019"/>
+      <!-- 金属下壁: 14×11.5×0.5mm -->
+      <geom name="usb_a_bottom" class="usb_a_metal"
+            size="0.007 0.00575 0.00025"
+            pos="0.007 0 -0.0019"/>
+      <!-- 金属左壁: 14×0.5×3.3mm -->
+      <geom name="usb_a_left" class="usb_a_metal"
+            size="0.007 0.00025 0.00165"
+            pos="0.007 -0.0055 0"/>
+      <!-- 金属右壁: 14×0.5×3.3mm -->
+      <geom name="usb_a_right" class="usb_a_metal"
+            size="0.007 0.00025 0.00165"
+            pos="0.007 0.0055 0"/>
+      <!-- 内部塑料块: 靠上方, 14×10.5×0.9mm, 下方空出舌片空间 -->
+      <geom name="usb_a_plastic" class="usb_a_plastic"
+            size="0.007 0.00525 0.00045"
+            pos="0.007 0 0.0012"/>
+
+      <!--
+        线头连接体 (strain relief / overmold):
+        尺寸 19mm(x)×15mm(y)×5mm(z)
+        位于根刚体 -x 侧, 桥接金属壳与线体
+      -->
+      <geom name="strain_relief" class="strain_relief"
+            size="0.0095 0.0075 0.0025"
+            pos="-0.0095 0 0"/>
+
+      <!--
+        USB公头尖端标记
+        (金属壳末端位于 x=0.014, 即根刚体中心 + 14mm)
+      -->
+      <site name="usb_a_tip" type="sphere" size="0.001"
+            pos="0.014 0 0" rgba="1 0.5 0 0.6"/>
+
+      <!-- 插入检测点 (公头侧, 不计碰撞) -->
+      <site name="male_tip"  type="sphere" size="0.0012"
+            pos="0.014 0 0" rgba="1 1 0 0.95"/>
+      <site name="male_base" type="sphere" size="0.0012"
+            pos="0 0 0" rgba="1 0.5 0 0.95"/>
+
+      <!-- ============================================================
+           链条段01 (根刚体 → 段01)
+           连接点: 线头连接体末端 x=-0.019
+           每个胶囊段: 半径2mm, 长50mm, 沿 -x 方向
+           ============================================================ -->
+      <body name="seg_01" pos="-0.019 0 0">
+        <joint name="j_01" class="cable_joint"/>
+        <geom name="g_01" class="cable_seg" fromto="0 0 0 -0.05 0 0"/>
+
+        <body name="seg_02" pos="-0.05 0 0">
+          <joint name="j_02" class="cable_joint"/>
+          <geom name="g_02" class="cable_seg" fromto="0 0 0 -0.05 0 0"/>
+
+          <body name="seg_03" pos="-0.05 0 0">
+            <joint name="j_03" class="cable_joint"/>
+            <geom name="g_03" class="cable_seg" fromto="0 0 0 -0.05 0 0"/>
+
+            <body name="seg_04" pos="-0.05 0 0">
+              <joint name="j_04" class="cable_joint"/>
+              <geom name="g_04" class="cable_seg" fromto="0 0 0 -0.05 0 0"/>
+
+              <body name="seg_05" pos="-0.05 0 0">
+                <joint name="j_05" class="cable_joint"/>
+                <geom name="g_05" class="cable_seg" fromto="0 0 0 -0.05 0 0"/>
+
+                <body name="seg_06" pos="-0.05 0 0">
+                  <joint name="j_06" class="cable_joint"/>
+                  <geom name="g_06" class="cable_seg" fromto="0 0 0 -0.05 0 0"/>
+
+                  <body name="seg_07" pos="-0.05 0 0">
+                    <joint name="j_07" class="cable_joint"/>
+                    <geom name="g_07" class="cable_seg" fromto="0 0 0 -0.05 0 0"/>
+
+                    <body name="seg_08" pos="-0.05 0 0">
+                      <joint name="j_08" class="cable_joint"/>
+                      <geom name="g_08" class="cable_seg" fromto="0 0 0 -0.05 0 0"/>
+
+                      <body name="seg_09" pos="-0.05 0 0">
+                        <joint name="j_09" class="cable_joint"/>
+                        <geom name="g_09" class="cable_seg" fromto="0 0 0 -0.05 0 0"/>
+
+                        <body name="seg_10" pos="-0.05 0 0">
+                          <joint name="j_10" class="cable_joint"/>
+                          <geom name="g_10" class="cable_seg" fromto="0 0 0 -0.05 0 0"/>
+
+                          <body name="usb_c_end" pos="-0.05 0 0">
+                            <joint name="j_c_end" class="cable_joint"/>
+                            <geom name="g_usb_c" class="usb_c_end"
+                                  size="0.004 0.006 0.0015"
+                                  pos="-0.004 0 0"/>
+                          </body>
+                        </body><!-- seg_10 -->
+                      </body><!-- seg_09 -->
+                    </body><!-- seg_08 -->
+                  </body><!-- seg_07 -->
+                </body><!-- seg_06 -->
+              </body><!-- seg_05 -->
+            </body><!-- seg_04 -->
+          </body><!-- seg_03 -->
+        </body><!-- seg_02 -->
+      </body><!-- seg_01 -->
+
+    </body><!-- usb_a_plug -->
+
+  </worldbody>
+
+</mujoco>

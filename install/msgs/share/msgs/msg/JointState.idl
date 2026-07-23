@@ -1,0 +1,27 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from msgs/msg/JointState.msg
+// generated code does not contain a copyright notice
+
+#include "msgs/msg/ArmJoints.idl"
+#include "msgs/msg/BodyJoints.idl"
+#include "msgs/msg/HandJoints.idl"
+
+module msgs {
+  module msg {
+    @verbatim (language="comment", text=
+      "统一关节状态 — 指令和反馈共用此消息" "\n"
+      "/joint_command (输入): 目标关节角度" "\n"
+      "/joint_states  (输出): 当前关节角度")
+    struct JointState {
+      msgs::msg::BodyJoints body;
+
+      msgs::msg::ArmJoints left_arm;
+
+      msgs::msg::ArmJoints right_arm;
+
+      msgs::msg::HandJoints left_hand;
+
+      msgs::msg::HandJoints right_hand;
+    };
+  };
+};

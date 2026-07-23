@@ -1,0 +1,348 @@
+[0.000000] (-) TimerEvent: {}
+[0.000296] (-) JobUnselected: {'identifier': 'alltest'}
+[0.000316] (-) JobUnselected: {'identifier': 'sim'}
+[0.000326] (-) JobUnselected: {'identifier': 'tianyi2_urdf'}
+[0.000336] (msgs) JobQueued: {'identifier': 'msgs', 'dependencies': OrderedDict()}
+[0.000347] (msgs) JobStarted: {'identifier': 'msgs'}
+[0.007007] (msgs) JobProgress: {'identifier': 'msgs', 'progress': 'cmake'}
+[0.007561] (msgs) Command: {'cmd': ['/usr/bin/cmake', '/home/lin/ros2ws/src/msgs', '-DCMAKE_INSTALL_PREFIX=/home/lin/ros2ws/install/msgs'], 'cwd': '/home/lin/ros2ws/build/msgs', 'env': OrderedDict([('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('VSCODE_CWD', '/home/lin'), ('ANTHROPIC_MODEL', 'deepseek-v4-pro[1m]'), ('VSCODE_ESM_ENTRYPOINT', 'vs/workbench/api/node/extensionHostProcess'), ('CONDA_PROMPT_MODIFIER', '(sim)'), ('AI_AGENT', 'claude-code_2-1-218_agent'), ('LANGUAGE', 'zh_CN:zh:en_US:en'), ('USER', 'lin'), ('CLAUDE_CODE_ENTRYPOINT', 'claude-vscode'), ('LC_TIME', 'zh_CN.UTF-8'), ('HSA_OVERRIDE_GFX_VERSION', '11.0.0'), ('VSCODE_NLS_CONFIG', '{"userLocale":"zh-cn","osLocale":"zh-cn","resolvedLanguage":"zh-cn","defaultMessagesFile":"/usr/share/code/resources/app/out/nls.messages.json","languagePack":{"translationsConfigFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/tcf.json","messagesFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409/nls.messages.json","corruptMarkerFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/corrupted.info"},"locale":"zh-cn","availableLanguages":{"*":"zh-cn"},"_languagePackId":"a02a194e6eec6fab3a926af48a2db03f.zh-cn","_languagePackSupport":true,"_translationsConfigFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/tcf.json","_cacheRoot":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn","_resolvedLanguagePackCoreLocation":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409","_corruptedFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/corrupted.info"}'), ('GIT_EDITOR', 'true'), ('VSCODE_HANDLES_UNCAUGHT_ERRORS', 'true'), ('XDG_SESSION_TYPE', 'wayland'), ('STM32CubeMX_PATH', '/home/lin/STM32CubeMX'), ('CLAUDE_AGENT_SDK_VERSION', '0.3.218'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/rocm/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/lin'), ('CHROME_DESKTOP', 'code.desktop'), ('CONDA_SHLVL', '2'), ('DESKTOP_SESSION', 'ubuntu'), ('VSCODE_IPC_HOOK', '/run/user/1000/vscode-956956d7-1.11-main.sock'), ('ANTHROPIC_DEFAULT_SONNET_MODEL', 'deepseek-v4-flash'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/code.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('MODULES_CMD', '/usr/lib/x86_64-linux-gnu/modulecmd.tcl'), ('CLAUDE_CODE_CHILD_SESSION', '1'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('COPILOT_OTEL_FILE_EXPORTER_PATH', '/dev/null'), ('MANAGERPID', '2075'), ('SYSTEMD_EXEC_PID', '2267'), ('IM_CONFIG_CHECK_ENV', '1'), ('ncnn_DIR', '/home/lin/plate/ncnn/build/install/lib/cmake/ncnn'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('_CE_M', ''), ('_CONDA_ROOT', '/home/lin/anaconda3'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '25751'), ('VSCODE_CRASH_REPORTER_PROCESS_TYPE', 'extensionHost'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('VSCODE_L10N_BUNDLE_LOCATION', 'file:///home/lin/.vscode/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.129.2026071717/translations/extensions/vscode.json-language-features.i18n.json'), ('CLAUDE_CODE_EFFORT_LEVEL', 'max'), ('APPLICATION_INSIGHTS_NO_STATSBEAT', 'true'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'lin'), ('JOURNAL_STREAM', '8:14043'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'lin'), ('ANTHROPIC_BASE_URL', 'https://api.deepseek.com/anthropic'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('CLANG_GCC_CMSIS_COMPILER', '/opt/st/stm32cubeclt_1.21.0/st-arm-clang'), ('_CE_CONDA', ''), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('ANTHROPIC_DEFAULT_OPUS_MODEL', 'deepseek-v4-pro[1m]'), ('MCP_CONNECTION_NONBLOCKING', 'true'), ('PATH', '/home/lin/.local/bin:/home/lin/.local/bin:/opt/rocm/bin:/opt/st/stm32cubeclt_1.21.0:/opt/st/stm32cubeclt_1.21.0/STM32CubeProgrammer/bin:/opt/st/stm32cubeclt_1.21.0/STLink-gdb-server/bin:/opt/st/stm32cubeclt_1.21.0/CMake/bin:/opt/st/stm32cubeclt_1.21.0/Ninja/bin:/opt/st/stm32cubeclt_1.21.0/st-arm-clang/bin:/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin:/home/lin/.local/bin:/home/lin/.local/bin:/opt/rocm/bin:/home/lin/anaconda3/envs/sim/bin:/home/lin/anaconda3/condabin:/opt/ros/humble/bin:/opt/st/stm32cubeclt_1.21.0:/opt/st/stm32cubeclt_1.21.0/STM32CubeProgrammer/bin:/opt/st/stm32cubeclt_1.21.0/STLink-gdb-server/bin:/opt/st/stm32cubeclt_1.21.0/CMake/bin:/opt/st/stm32cubeclt_1.21.0/Ninja/bin:/opt/st/stm32cubeclt_1.21.0/st-arm-clang/bin:/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin:/home/lin/.local/bin:/opt/st/stm32cubeclt_1.21.0:/opt/st/stm32cubeclt_1.21.0/STM32CubeProgrammer/bin:/opt/st/stm32cubeclt_1.21.0/STLink-gdb-server/bin:/opt/st/stm32cubeclt_1.21.0/CMake/bin:/opt/st/stm32cubeclt_1.21.0/Ninja/bin:/opt/st/stm32cubeclt_1.21.0/st-arm-clang/bin:/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/lin-desktop:@/tmp/.ICE-unix/2238,unix/lin-desktop:/tmp/.ICE-unix/2238'), ('INVOCATION_ID', '0263110830194d4fa89fb814ae793ce3'), ('COREPACK_ENABLE_AUTO_PIN', '0'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GDK_BACKEND', 'wayland'), ('CLAUDE_EFFORT', 'max'), ('DISPLAY', ':0'), ('CLAUDE_PID', '28128'), ('NoDefaultCurrentDirectoryInExePath', '1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('ANTHROPIC_DEFAULT_HAIKU_MODEL', 'deepseek-v4-flash'), ('CONDA_PREFIX_1', '/home/lin/anaconda3'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.8CU0S3'), ('COPILOT_OTEL_ENABLED', 'true'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('ROS_DOMAIN_ID', '0'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('CONDA_PYTHON_EXE', '/home/lin/anaconda3/bin/python'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('ANTHROPIC_AUTH_TOKEN', 'sk-c6dcc98f1185432c988473ebd9445ab0'), ('QT_ACCESSIBILITY', '1'), ('ELECTRON_RUN_AS_NODE', '1'), ('GDMSESSION', 'ubuntu'), ('CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING', 'true'), ('CLAUDE_CODE_SESSION_ID', '1979d672-9e92-4c6a-8472-9d874d200fc0'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CONDA_DEFAULT_ENV', 'sim'), ('CLAUDECODE', '1'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('_CONDA_EXE', '/home/lin/anaconda3/bin/conda'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('GCC_TOOLCHAIN_ROOT', '/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/lin/ros2ws/build/msgs'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('CONDA_EXE', '/home/lin/anaconda3/bin/conda'), ('VSCODE_CODE_CACHE_PATH', '/home/lin/.config/Code/CachedData/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('CLAUDE_CODE_EXECPATH', '/home/lin/.vscode/extensions/anthropic.claude-code-2.1.218-linux-x64/resources/native-binary/claude'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('CLAUDE_CODE_ENABLE_TASKS', '0'), ('CONDA_PREFIX', '/home/lin/anaconda3/envs/sim'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('CLAUDE_CODE_SUBAGENT_MODEL', 'deepseek-v4-flash'), ('MANPATH', ':'), ('MODULEPATH', '/etc/environment-modules/modules:/usr/share/modules/versions:/usr/share/modules/$MODULE_VERSION/modulefiles:/usr/share/modules/modulefiles'), ('MODULESHOME', '/usr/share/modules'), ('VSCODE_PID', '25751'), ('COPILOT_OTEL_EXPORTER_TYPE', 'file'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[0.016970] (msgs) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.13 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[0.097784] (msgs) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.2.0 (/opt/ros/humble/share/rosidl_default_generators/cmake)\n'}
+[0.098497] (msgs) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.099842] (msgs) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[0.099994] (-) TimerEvent: {}
+[0.117305] (msgs) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.200114] (-) TimerEvent: {}
+[0.300324] (-) TimerEvent: {}
+[0.309163] (msgs) StdoutLine: {'line': b'-- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)\n'}
+[0.400423] (-) TimerEvent: {}
+[0.423161] (msgs) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.500582] (-) TimerEvent: {}
+[0.573767] (msgs) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.588644] (msgs) StdoutLine: {'line': b'-- Found PythonInterp: /home/lin/anaconda3/envs/sim/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") \n'}
+[0.589733] (msgs) StdoutLine: {'line': b'-- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)\n'}
+[0.600641] (-) TimerEvent: {}
+[0.603705] (msgs) StdoutLine: {'line': b'-- Found PythonLibs: /home/lin/anaconda3/envs/sim/lib/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") \n'}
+[0.603848] (msgs) StdoutLine: {'line': b'-- Using PYTHON_EXECUTABLE: /home/lin/anaconda3/envs/sim/bin/python3\n'}
+[0.603925] (msgs) StdoutLine: {'line': b'-- Using PYTHON_INCLUDE_DIRS: /home/lin/anaconda3/envs/sim/include/python3.10\n'}
+[0.603988] (msgs) StdoutLine: {'line': b'-- Using PYTHON_LIBRARIES: /home/lin/anaconda3/envs/sim/lib/libpython3.10.so\n'}
+[0.615966] (msgs) StdoutLine: {'line': b'-- Found PythonExtra: .so  \n'}
+[0.703753] (-) TimerEvent: {}
+[0.729754] (msgs) StdoutLine: {'line': b'-- Using numpy include directory: /home/lin/anaconda3/envs/sim/lib/python3.10/site-packages/numpy/_core/include\n'}
+[0.736828] (msgs) StdoutLine: {'line': b'-- Configuring done\n'}
+[0.758613] (msgs) StdoutLine: {'line': b'-- Generating done\n'}
+[0.765222] (msgs) StdoutLine: {'line': b'-- Build files have been written to: /home/lin/ros2ws/build/msgs\n'}
+[0.772123] (msgs) CommandEnded: {'returncode': 0}
+[0.772834] (msgs) JobProgress: {'identifier': 'msgs', 'progress': 'build'}
+[0.773236] (msgs) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/lin/ros2ws/build/msgs', '--', '-j16', '-l16'], 'cwd': '/home/lin/ros2ws/build/msgs', 'env': OrderedDict([('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('VSCODE_CWD', '/home/lin'), ('ANTHROPIC_MODEL', 'deepseek-v4-pro[1m]'), ('VSCODE_ESM_ENTRYPOINT', 'vs/workbench/api/node/extensionHostProcess'), ('CONDA_PROMPT_MODIFIER', '(sim)'), ('AI_AGENT', 'claude-code_2-1-218_agent'), ('LANGUAGE', 'zh_CN:zh:en_US:en'), ('USER', 'lin'), ('CLAUDE_CODE_ENTRYPOINT', 'claude-vscode'), ('LC_TIME', 'zh_CN.UTF-8'), ('HSA_OVERRIDE_GFX_VERSION', '11.0.0'), ('VSCODE_NLS_CONFIG', '{"userLocale":"zh-cn","osLocale":"zh-cn","resolvedLanguage":"zh-cn","defaultMessagesFile":"/usr/share/code/resources/app/out/nls.messages.json","languagePack":{"translationsConfigFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/tcf.json","messagesFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409/nls.messages.json","corruptMarkerFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/corrupted.info"},"locale":"zh-cn","availableLanguages":{"*":"zh-cn"},"_languagePackId":"a02a194e6eec6fab3a926af48a2db03f.zh-cn","_languagePackSupport":true,"_translationsConfigFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/tcf.json","_cacheRoot":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn","_resolvedLanguagePackCoreLocation":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409","_corruptedFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/corrupted.info"}'), ('GIT_EDITOR', 'true'), ('VSCODE_HANDLES_UNCAUGHT_ERRORS', 'true'), ('XDG_SESSION_TYPE', 'wayland'), ('STM32CubeMX_PATH', '/home/lin/STM32CubeMX'), ('CLAUDE_AGENT_SDK_VERSION', '0.3.218'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/rocm/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/lin'), ('CHROME_DESKTOP', 'code.desktop'), ('CONDA_SHLVL', '2'), ('DESKTOP_SESSION', 'ubuntu'), ('VSCODE_IPC_HOOK', '/run/user/1000/vscode-956956d7-1.11-main.sock'), ('ANTHROPIC_DEFAULT_SONNET_MODEL', 'deepseek-v4-flash'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/code.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('MODULES_CMD', '/usr/lib/x86_64-linux-gnu/modulecmd.tcl'), ('CLAUDE_CODE_CHILD_SESSION', '1'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('COPILOT_OTEL_FILE_EXPORTER_PATH', '/dev/null'), ('MANAGERPID', '2075'), ('SYSTEMD_EXEC_PID', '2267'), ('IM_CONFIG_CHECK_ENV', '1'), ('ncnn_DIR', '/home/lin/plate/ncnn/build/install/lib/cmake/ncnn'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('_CE_M', ''), ('_CONDA_ROOT', '/home/lin/anaconda3'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '25751'), ('VSCODE_CRASH_REPORTER_PROCESS_TYPE', 'extensionHost'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('VSCODE_L10N_BUNDLE_LOCATION', 'file:///home/lin/.vscode/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.129.2026071717/translations/extensions/vscode.json-language-features.i18n.json'), ('CLAUDE_CODE_EFFORT_LEVEL', 'max'), ('APPLICATION_INSIGHTS_NO_STATSBEAT', 'true'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'lin'), ('JOURNAL_STREAM', '8:14043'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'lin'), ('ANTHROPIC_BASE_URL', 'https://api.deepseek.com/anthropic'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('CLANG_GCC_CMSIS_COMPILER', '/opt/st/stm32cubeclt_1.21.0/st-arm-clang'), ('_CE_CONDA', ''), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('ANTHROPIC_DEFAULT_OPUS_MODEL', 'deepseek-v4-pro[1m]'), ('MCP_CONNECTION_NONBLOCKING', 'true'), ('PATH', '/home/lin/.local/bin:/home/lin/.local/bin:/opt/rocm/bin:/opt/st/stm32cubeclt_1.21.0:/opt/st/stm32cubeclt_1.21.0/STM32CubeProgrammer/bin:/opt/st/stm32cubeclt_1.21.0/STLink-gdb-server/bin:/opt/st/stm32cubeclt_1.21.0/CMake/bin:/opt/st/stm32cubeclt_1.21.0/Ninja/bin:/opt/st/stm32cubeclt_1.21.0/st-arm-clang/bin:/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin:/home/lin/.local/bin:/home/lin/.local/bin:/opt/rocm/bin:/home/lin/anaconda3/envs/sim/bin:/home/lin/anaconda3/condabin:/opt/ros/humble/bin:/opt/st/stm32cubeclt_1.21.0:/opt/st/stm32cubeclt_1.21.0/STM32CubeProgrammer/bin:/opt/st/stm32cubeclt_1.21.0/STLink-gdb-server/bin:/opt/st/stm32cubeclt_1.21.0/CMake/bin:/opt/st/stm32cubeclt_1.21.0/Ninja/bin:/opt/st/stm32cubeclt_1.21.0/st-arm-clang/bin:/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin:/home/lin/.local/bin:/opt/st/stm32cubeclt_1.21.0:/opt/st/stm32cubeclt_1.21.0/STM32CubeProgrammer/bin:/opt/st/stm32cubeclt_1.21.0/STLink-gdb-server/bin:/opt/st/stm32cubeclt_1.21.0/CMake/bin:/opt/st/stm32cubeclt_1.21.0/Ninja/bin:/opt/st/stm32cubeclt_1.21.0/st-arm-clang/bin:/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/lin-desktop:@/tmp/.ICE-unix/2238,unix/lin-desktop:/tmp/.ICE-unix/2238'), ('INVOCATION_ID', '0263110830194d4fa89fb814ae793ce3'), ('COREPACK_ENABLE_AUTO_PIN', '0'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GDK_BACKEND', 'wayland'), ('CLAUDE_EFFORT', 'max'), ('DISPLAY', ':0'), ('CLAUDE_PID', '28128'), ('NoDefaultCurrentDirectoryInExePath', '1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('ANTHROPIC_DEFAULT_HAIKU_MODEL', 'deepseek-v4-flash'), ('CONDA_PREFIX_1', '/home/lin/anaconda3'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.8CU0S3'), ('COPILOT_OTEL_ENABLED', 'true'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('ROS_DOMAIN_ID', '0'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('CONDA_PYTHON_EXE', '/home/lin/anaconda3/bin/python'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('ANTHROPIC_AUTH_TOKEN', 'sk-c6dcc98f1185432c988473ebd9445ab0'), ('QT_ACCESSIBILITY', '1'), ('ELECTRON_RUN_AS_NODE', '1'), ('GDMSESSION', 'ubuntu'), ('CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING', 'true'), ('CLAUDE_CODE_SESSION_ID', '1979d672-9e92-4c6a-8472-9d874d200fc0'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CONDA_DEFAULT_ENV', 'sim'), ('CLAUDECODE', '1'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('_CONDA_EXE', '/home/lin/anaconda3/bin/conda'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('GCC_TOOLCHAIN_ROOT', '/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/lin/ros2ws/build/msgs'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('CONDA_EXE', '/home/lin/anaconda3/bin/conda'), ('VSCODE_CODE_CACHE_PATH', '/home/lin/.config/Code/CachedData/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('CLAUDE_CODE_EXECPATH', '/home/lin/.vscode/extensions/anthropic.claude-code-2.1.218-linux-x64/resources/native-binary/claude'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('CLAUDE_CODE_ENABLE_TASKS', '0'), ('CONDA_PREFIX', '/home/lin/anaconda3/envs/sim'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('CLAUDE_CODE_SUBAGENT_MODEL', 'deepseek-v4-flash'), ('MANPATH', ':'), ('MODULEPATH', '/etc/environment-modules/modules:/usr/share/modules/versions:/usr/share/modules/$MODULE_VERSION/modulefiles:/usr/share/modules/modulefiles'), ('MODULESHOME', '/usr/share/modules'), ('VSCODE_PID', '25751'), ('COPILOT_OTEL_EXPORTER_TYPE', 'file'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[0.803838] (-) TimerEvent: {}
+[0.806251] (msgs) StdoutLine: {'line': b'[  1%] Generating C code for ROS interfaces\n'}
+[0.812912] (msgs) StdoutLine: {'line': b'[  3%] Generating C++ code for ROS interfaces\n'}
+[0.820505] (msgs) StdoutLine: {'line': b'[  3%] Built target ament_cmake_python_copy_msgs\n'}
+[0.903946] (-) TimerEvent: {}
+[0.923006] (msgs) StdoutLine: {'line': b'running egg_info\n'}
+[0.927259] (msgs) StdoutLine: {'line': b'creating msgs.egg-info\n'}
+[0.927433] (msgs) StdoutLine: {'line': b'writing msgs.egg-info/PKG-INFO\n'}
+[0.927731] (msgs) StdoutLine: {'line': b'writing dependency_links to msgs.egg-info/dependency_links.txt\n'}
+[0.927836] (msgs) StdoutLine: {'line': b'writing top-level names to msgs.egg-info/top_level.txt\n'}
+[0.927864] (msgs) StdoutLine: {'line': b"writing manifest file 'msgs.egg-info/SOURCES.txt'\n"}
+[0.941495] (msgs) StdoutLine: {'line': b"reading manifest file 'msgs.egg-info/SOURCES.txt'\n"}
+[0.941898] (msgs) StdoutLine: {'line': b"writing manifest file 'msgs.egg-info/SOURCES.txt'\n"}
+[0.965025] (msgs) StdoutLine: {'line': b'[  3%] Built target ament_cmake_python_build_msgs_egg\n'}
+[1.004047] (-) TimerEvent: {}
+[1.061180] (msgs) StdoutLine: {'line': b'[  5%] Building C object CMakeFiles/msgs__rosidl_generator_c.dir/rosidl_generator_c/msgs/msg/detail/body_joints__functions.c.o\n'}
+[1.062038] (msgs) StdoutLine: {'line': b'[  7%] Building C object CMakeFiles/msgs__rosidl_generator_c.dir/rosidl_generator_c/msgs/msg/detail/arm_joints__functions.c.o\n'}
+[1.064721] (msgs) StdoutLine: {'line': b'[  9%] Building C object CMakeFiles/msgs__rosidl_generator_c.dir/rosidl_generator_c/msgs/msg/detail/hand_joints__functions.c.o\n'}
+[1.065013] (msgs) StdoutLine: {'line': b'[ 10%] Building C object CMakeFiles/msgs__rosidl_generator_c.dir/rosidl_generator_c/msgs/msg/detail/joint_state__functions.c.o\n'}
+[1.072022] (msgs) StdoutLine: {'line': b'[ 10%] Built target msgs__cpp\n'}
+[1.079813] (msgs) StdoutLine: {'line': b'[ 16%] Generating C++ introspection for ROS interfaces\n'}
+[1.079976] (msgs) StdoutLine: {'line': b'[ 16%] Generating C++ type support for eProsima Fast-RTPS\n'}
+[1.080023] (msgs) StdoutLine: {'line': b'[ 16%] Generating C++ type support dispatch for ROS interfaces\n'}
+[1.101877] (msgs) StdoutLine: {'line': b'[ 18%] Linking C shared library libmsgs__rosidl_generator_c.so\n'}
+[1.104121] (-) TimerEvent: {}
+[1.133785] (msgs) StdoutLine: {'line': b'[ 18%] Built target msgs__rosidl_generator_c\n'}
+[1.144073] (msgs) StdoutLine: {'line': b'[ 23%] Generating C type support dispatch for ROS interfaces\n'}
+[1.144360] (msgs) StdoutLine: {'line': b'[ 23%] Generating C type support for eProsima Fast-RTPS\n'}
+[1.144418] (msgs) StdoutLine: {'line': b'[ 23%] Generating C introspection for ROS interfaces\n'}
+[1.204475] (-) TimerEvent: {}
+[1.305209] (-) TimerEvent: {}
+[1.405852] (-) TimerEvent: {}
+[1.506534] (-) TimerEvent: {}
+[1.607233] (-) TimerEvent: {}
+[1.707905] (-) TimerEvent: {}
+[1.808610] (-) TimerEvent: {}
+[1.886313] (msgs) StdoutLine: {'line': b'[ 30%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/msgs/msg/joint_state__type_support.cpp.o\n'}
+[1.886485] (msgs) StdoutLine: {'line': b'[ 30%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/msgs/msg/body_joints__type_support.cpp.o\n'}
+[1.886534] (msgs) StdoutLine: {'line': b'[ 30%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/msgs/msg/hand_joints__type_support.cpp.o\n'}
+[1.886575] (msgs) StdoutLine: {'line': b'[ 30%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/msgs/msg/arm_joints__type_support.cpp.o\n'}
+[1.908892] (-) TimerEvent: {}
+[1.927547] (msgs) StdoutLine: {'line': b'[ 36%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/msgs/msg/detail/hand_joints__type_support.cpp.o\n'}
+[1.927752] (msgs) StdoutLine: {'line': b'[ 36%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/msgs/msg/detail/body_joints__type_support.cpp.o\n'}
+[1.927806] (msgs) StdoutLine: {'line': b'[ 36%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/msgs/msg/detail/arm_joints__type_support.cpp.o\n'}
+[1.933702] (msgs) StdoutLine: {'line': b'[ 38%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/msgs/msg/detail/joint_state__type_support.cpp.o\n'}
+[1.957973] (msgs) StdoutLine: {'line': b'[ 41%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/msgs/msg/detail/dds_fastrtps/body_joints__type_support.cpp.o\n'}
+[1.958165] (msgs) StdoutLine: {'line': b'[ 41%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/msgs/msg/detail/dds_fastrtps/arm_joints__type_support.cpp.o\n'}
+[1.958887] (msgs) StdoutLine: {'line': b'[ 43%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/msgs/msg/detail/dds_fastrtps/hand_joints__type_support.cpp.o\n'}
+[1.973822] (msgs) StdoutLine: {'line': b'[ 45%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/msgs/msg/detail/dds_fastrtps/joint_state__type_support.cpp.o\n'}
+[2.010866] (-) TimerEvent: {}
+[2.111513] (-) TimerEvent: {}
+[2.212185] (-) TimerEvent: {}
+[2.315434] (-) TimerEvent: {}
+[2.417935] (-) TimerEvent: {}
+[2.518999] (-) TimerEvent: {}
+[2.624326] (-) TimerEvent: {}
+[2.673159] (msgs) StdoutLine: {'line': b'[ 47%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/msgs/msg/arm_joints__type_support.cpp.o\n'}
+[2.679467] (msgs) StdoutLine: {'line': b'[ 49%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/msgs/msg/body_joints__type_support.cpp.o\n'}
+[2.686127] (msgs) StdoutLine: {'line': b'[ 50%] Building C object CMakeFiles/msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/msgs/msg/detail/body_joints__type_support.c.o\n'}
+[2.721847] (msgs) StdoutLine: {'line': b'[ 52%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/msgs/msg/hand_joints__type_support.cpp.o\n'}
+[2.726723] (-) TimerEvent: {}
+[2.729902] (msgs) StdoutLine: {'line': b'[ 54%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/msgs/msg/joint_state__type_support.cpp.o\n'}
+[2.730309] (msgs) StdoutLine: {'line': b'[ 56%] Building C object CMakeFiles/msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/msgs/msg/detail/joint_state__type_support.c.o\n'}
+[2.730430] (msgs) StdoutLine: {'line': b'[ 58%] Building C object CMakeFiles/msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/msgs/msg/detail/hand_joints__type_support.c.o\n'}
+[2.731841] (msgs) StdoutLine: {'line': b'[ 60%] Building C object CMakeFiles/msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/msgs/msg/detail/arm_joints__type_support.c.o\n'}
+[2.737954] (msgs) StdoutLine: {'line': b'[ 61%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/msgs/msg/detail/body_joints__type_support_c.cpp.o\n'}
+[2.744031] (msgs) StdoutLine: {'line': b'[ 63%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/msgs/msg/detail/arm_joints__type_support_c.cpp.o\n'}
+[2.760154] (msgs) StdoutLine: {'line': b'[ 67%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/msgs/msg/detail/hand_joints__type_support_c.cpp.o\n'}
+[2.760341] (msgs) StdoutLine: {'line': b'[ 67%] Linking CXX shared library libmsgs__rosidl_typesupport_cpp.so\n'}
+[2.766097] (msgs) StdoutLine: {'line': b'[ 69%] Building CXX object CMakeFiles/msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/msgs/msg/detail/joint_state__type_support_c.cpp.o\n'}
+[2.766918] (msgs) StdoutLine: {'line': b'[ 70%] Linking C shared library libmsgs__rosidl_typesupport_introspection_c.so\n'}
+[2.769584] (msgs) StdoutLine: {'line': b'[ 72%] Linking CXX shared library libmsgs__rosidl_typesupport_c.so\n'}
+[2.816660] (msgs) StdoutLine: {'line': b'[ 72%] Built target msgs__rosidl_typesupport_cpp\n'}
+[2.817877] (msgs) StdoutLine: {'line': b'[ 72%] Built target msgs__rosidl_typesupport_introspection_c\n'}
+[2.821668] (msgs) StdoutLine: {'line': b'[ 72%] Built target msgs__rosidl_typesupport_c\n'}
+[2.826915] (-) TimerEvent: {}
+[2.927121] (-) TimerEvent: {}
+[2.930677] (msgs) StdoutLine: {'line': b'[ 74%] Linking CXX shared library libmsgs__rosidl_typesupport_introspection_cpp.so\n'}
+[2.957382] (msgs) StdoutLine: {'line': b'[ 76%] Linking CXX shared library libmsgs__rosidl_typesupport_fastrtps_cpp.so\n'}
+[2.984536] (msgs) StdoutLine: {'line': b'[ 76%] Built target msgs__rosidl_typesupport_introspection_cpp\n'}
+[3.025986] (msgs) StdoutLine: {'line': b'[ 76%] Built target msgs__rosidl_typesupport_fastrtps_cpp\n'}
+[3.027179] (-) TimerEvent: {}
+[3.049084] (msgs) StdoutLine: {'line': b'[ 78%] Linking CXX shared library libmsgs__rosidl_typesupport_fastrtps_c.so\n'}
+[3.103887] (msgs) StdoutLine: {'line': b'[ 78%] Built target msgs__rosidl_typesupport_fastrtps_c\n'}
+[3.121361] (msgs) StdoutLine: {'line': b'[ 78%] Built target msgs\n'}
+[3.127301] (-) TimerEvent: {}
+[3.140028] (msgs) StdoutLine: {'line': b'[ 80%] Generating Python code for ROS interfaces\n'}
+[3.227409] (-) TimerEvent: {}
+[3.327670] (-) TimerEvent: {}
+[3.427885] (-) TimerEvent: {}
+[3.520269] (msgs) StdoutLine: {'line': b'[ 80%] Built target msgs__py\n'}
+[3.527960] (-) TimerEvent: {}
+[3.536298] (msgs) StdoutLine: {'line': b'[ 87%] Building C object CMakeFiles/msgs__rosidl_generator_py.dir/rosidl_generator_py/msgs/msg/_joint_state_s.c.o\n'}
+[3.536493] (msgs) StdoutLine: {'line': b'[ 87%] Building C object CMakeFiles/msgs__rosidl_generator_py.dir/rosidl_generator_py/msgs/msg/_hand_joints_s.c.o\n'}
+[3.536571] (msgs) StdoutLine: {'line': b'[ 87%] Building C object CMakeFiles/msgs__rosidl_generator_py.dir/rosidl_generator_py/msgs/msg/_arm_joints_s.c.o\n'}
+[3.536649] (msgs) StdoutLine: {'line': b'[ 87%] Building C object CMakeFiles/msgs__rosidl_generator_py.dir/rosidl_generator_py/msgs/msg/_body_joints_s.c.o\n'}
+[3.627305] (msgs) StdoutLine: {'line': b'[ 89%] Linking C shared library rosidl_generator_py/msgs/libmsgs__rosidl_generator_py.so\n'}
+[3.628068] (-) TimerEvent: {}
+[3.660071] (msgs) StdoutLine: {'line': b'[ 89%] Built target msgs__rosidl_generator_py\n'}
+[3.675576] (msgs) StdoutLine: {'line': b'[ 92%] Building C object CMakeFiles/msgs__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/msgs/_msgs_s.ep.rosidl_typesupport_fastrtps_c.c.o\n'}
+[3.675867] (msgs) StdoutLine: {'line': b'[ 92%] Building C object CMakeFiles/msgs__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/msgs/_msgs_s.ep.rosidl_typesupport_introspection_c.c.o\n'}
+[3.675948] (msgs) StdoutLine: {'line': b'[ 94%] Building C object CMakeFiles/msgs__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/msgs/_msgs_s.ep.rosidl_typesupport_c.c.o\n'}
+[3.728222] (-) TimerEvent: {}
+[3.737868] (msgs) StdoutLine: {'line': b'[ 96%] Linking C shared library rosidl_generator_py/msgs/msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[3.738396] (msgs) StdoutLine: {'line': b'[ 98%] Linking C shared library rosidl_generator_py/msgs/msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[3.742876] (msgs) StdoutLine: {'line': b'[100%] Linking C shared library rosidl_generator_py/msgs/msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[3.761493] (msgs) StdoutLine: {'line': b'[100%] Built target msgs__rosidl_typesupport_c__pyext\n'}
+[3.761724] (msgs) StdoutLine: {'line': b'[100%] Built target msgs__rosidl_typesupport_fastrtps_c__pyext\n'}
+[3.769370] (msgs) StdoutLine: {'line': b'[100%] Built target msgs__rosidl_typesupport_introspection_c__pyext\n'}
+[3.779755] (msgs) CommandEnded: {'returncode': 0}
+[3.780352] (msgs) JobProgress: {'identifier': 'msgs', 'progress': 'install'}
+[3.787251] (msgs) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/lin/ros2ws/build/msgs'], 'cwd': '/home/lin/ros2ws/build/msgs', 'env': OrderedDict([('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('VSCODE_CWD', '/home/lin'), ('ANTHROPIC_MODEL', 'deepseek-v4-pro[1m]'), ('VSCODE_ESM_ENTRYPOINT', 'vs/workbench/api/node/extensionHostProcess'), ('CONDA_PROMPT_MODIFIER', '(sim)'), ('AI_AGENT', 'claude-code_2-1-218_agent'), ('LANGUAGE', 'zh_CN:zh:en_US:en'), ('USER', 'lin'), ('CLAUDE_CODE_ENTRYPOINT', 'claude-vscode'), ('LC_TIME', 'zh_CN.UTF-8'), ('HSA_OVERRIDE_GFX_VERSION', '11.0.0'), ('VSCODE_NLS_CONFIG', '{"userLocale":"zh-cn","osLocale":"zh-cn","resolvedLanguage":"zh-cn","defaultMessagesFile":"/usr/share/code/resources/app/out/nls.messages.json","languagePack":{"translationsConfigFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/tcf.json","messagesFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409/nls.messages.json","corruptMarkerFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/corrupted.info"},"locale":"zh-cn","availableLanguages":{"*":"zh-cn"},"_languagePackId":"a02a194e6eec6fab3a926af48a2db03f.zh-cn","_languagePackSupport":true,"_translationsConfigFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/tcf.json","_cacheRoot":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn","_resolvedLanguagePackCoreLocation":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409","_corruptedFile":"/home/lin/.config/Code/clp/a02a194e6eec6fab3a926af48a2db03f.zh-cn/corrupted.info"}'), ('GIT_EDITOR', 'true'), ('VSCODE_HANDLES_UNCAUGHT_ERRORS', 'true'), ('XDG_SESSION_TYPE', 'wayland'), ('STM32CubeMX_PATH', '/home/lin/STM32CubeMX'), ('CLAUDE_AGENT_SDK_VERSION', '0.3.218'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/rocm/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/lin'), ('CHROME_DESKTOP', 'code.desktop'), ('CONDA_SHLVL', '2'), ('DESKTOP_SESSION', 'ubuntu'), ('VSCODE_IPC_HOOK', '/run/user/1000/vscode-956956d7-1.11-main.sock'), ('ANTHROPIC_DEFAULT_SONNET_MODEL', 'deepseek-v4-flash'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/code.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('MODULES_CMD', '/usr/lib/x86_64-linux-gnu/modulecmd.tcl'), ('CLAUDE_CODE_CHILD_SESSION', '1'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('COPILOT_OTEL_FILE_EXPORTER_PATH', '/dev/null'), ('MANAGERPID', '2075'), ('SYSTEMD_EXEC_PID', '2267'), ('IM_CONFIG_CHECK_ENV', '1'), ('ncnn_DIR', '/home/lin/plate/ncnn/build/install/lib/cmake/ncnn'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('_CE_M', ''), ('_CONDA_ROOT', '/home/lin/anaconda3'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '25751'), ('VSCODE_CRASH_REPORTER_PROCESS_TYPE', 'extensionHost'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('VSCODE_L10N_BUNDLE_LOCATION', 'file:///home/lin/.vscode/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.129.2026071717/translations/extensions/vscode.json-language-features.i18n.json'), ('CLAUDE_CODE_EFFORT_LEVEL', 'max'), ('APPLICATION_INSIGHTS_NO_STATSBEAT', 'true'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'lin'), ('JOURNAL_STREAM', '8:14043'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'lin'), ('ANTHROPIC_BASE_URL', 'https://api.deepseek.com/anthropic'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('CLANG_GCC_CMSIS_COMPILER', '/opt/st/stm32cubeclt_1.21.0/st-arm-clang'), ('_CE_CONDA', ''), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('ANTHROPIC_DEFAULT_OPUS_MODEL', 'deepseek-v4-pro[1m]'), ('MCP_CONNECTION_NONBLOCKING', 'true'), ('PATH', '/home/lin/.local/bin:/home/lin/.local/bin:/opt/rocm/bin:/opt/st/stm32cubeclt_1.21.0:/opt/st/stm32cubeclt_1.21.0/STM32CubeProgrammer/bin:/opt/st/stm32cubeclt_1.21.0/STLink-gdb-server/bin:/opt/st/stm32cubeclt_1.21.0/CMake/bin:/opt/st/stm32cubeclt_1.21.0/Ninja/bin:/opt/st/stm32cubeclt_1.21.0/st-arm-clang/bin:/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin:/home/lin/.local/bin:/home/lin/.local/bin:/opt/rocm/bin:/home/lin/anaconda3/envs/sim/bin:/home/lin/anaconda3/condabin:/opt/ros/humble/bin:/opt/st/stm32cubeclt_1.21.0:/opt/st/stm32cubeclt_1.21.0/STM32CubeProgrammer/bin:/opt/st/stm32cubeclt_1.21.0/STLink-gdb-server/bin:/opt/st/stm32cubeclt_1.21.0/CMake/bin:/opt/st/stm32cubeclt_1.21.0/Ninja/bin:/opt/st/stm32cubeclt_1.21.0/st-arm-clang/bin:/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin:/home/lin/.local/bin:/opt/st/stm32cubeclt_1.21.0:/opt/st/stm32cubeclt_1.21.0/STM32CubeProgrammer/bin:/opt/st/stm32cubeclt_1.21.0/STLink-gdb-server/bin:/opt/st/stm32cubeclt_1.21.0/CMake/bin:/opt/st/stm32cubeclt_1.21.0/Ninja/bin:/opt/st/stm32cubeclt_1.21.0/st-arm-clang/bin:/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/lin-desktop:@/tmp/.ICE-unix/2238,unix/lin-desktop:/tmp/.ICE-unix/2238'), ('INVOCATION_ID', '0263110830194d4fa89fb814ae793ce3'), ('COREPACK_ENABLE_AUTO_PIN', '0'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GDK_BACKEND', 'wayland'), ('CLAUDE_EFFORT', 'max'), ('DISPLAY', ':0'), ('CLAUDE_PID', '28128'), ('NoDefaultCurrentDirectoryInExePath', '1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('ANTHROPIC_DEFAULT_HAIKU_MODEL', 'deepseek-v4-flash'), ('CONDA_PREFIX_1', '/home/lin/anaconda3'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.8CU0S3'), ('COPILOT_OTEL_ENABLED', 'true'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('ROS_DOMAIN_ID', '0'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('CONDA_PYTHON_EXE', '/home/lin/anaconda3/bin/python'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('ANTHROPIC_AUTH_TOKEN', 'sk-c6dcc98f1185432c988473ebd9445ab0'), ('QT_ACCESSIBILITY', '1'), ('ELECTRON_RUN_AS_NODE', '1'), ('GDMSESSION', 'ubuntu'), ('CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING', 'true'), ('CLAUDE_CODE_SESSION_ID', '1979d672-9e92-4c6a-8472-9d874d200fc0'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CONDA_DEFAULT_ENV', 'sim'), ('CLAUDECODE', '1'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('_CONDA_EXE', '/home/lin/anaconda3/bin/conda'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('GCC_TOOLCHAIN_ROOT', '/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/lin/ros2ws/build/msgs'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('CONDA_EXE', '/home/lin/anaconda3/bin/conda'), ('VSCODE_CODE_CACHE_PATH', '/home/lin/.config/Code/CachedData/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('CLAUDE_CODE_EXECPATH', '/home/lin/.vscode/extensions/anthropic.claude-code-2.1.218-linux-x64/resources/native-binary/claude'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('CLAUDE_CODE_ENABLE_TASKS', '0'), ('CONDA_PREFIX', '/home/lin/anaconda3/envs/sim'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('CLAUDE_CODE_SUBAGENT_MODEL', 'deepseek-v4-flash'), ('MANPATH', ':'), ('MODULEPATH', '/etc/environment-modules/modules:/usr/share/modules/versions:/usr/share/modules/$MODULE_VERSION/modulefiles:/usr/share/modules/modulefiles'), ('MODULESHOME', '/usr/share/modules'), ('VSCODE_PID', '25751'), ('COPILOT_OTEL_EXPORTER_TYPE', 'file'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[3.792898] (msgs) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[3.793056] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/ament_index/resource_index/rosidl_interfaces/msgs\n'}
+[3.793225] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs\n'}
+[3.793296] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg\n'}
+[3.793439] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/joint_state.h\n'}
+[3.793503] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/hand_joints.h\n'}
+[3.793562] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/body_joints.h\n'}
+[3.793696] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/rosidl_generator_c__visibility_control.h\n'}
+[3.793868] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail\n'}
+[3.793928] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__struct.h\n'}
+[3.793985] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__type_support.h\n'}
+[3.794052] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__functions.c\n'}
+[3.794334] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__type_support.h\n'}
+[3.794394] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__functions.c\n'}
+[3.794455] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__struct.h\n'}
+[3.794514] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__functions.c\n'}
+[3.794572] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__functions.h\n'}
+[3.794722] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__functions.h\n'}
+[3.794784] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__type_support.h\n'}
+[3.794811] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__struct.h\n'}
+[3.794841] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__functions.c\n'}
+[3.794875] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__functions.h\n'}
+[3.794912] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__struct.h\n'}
+[3.794938] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__functions.h\n'}
+[3.794964] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__type_support.h\n'}
+[3.795064] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/arm_joints.h\n'}
+[3.795091] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/environment/library_path.sh\n'}
+[3.795115] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/environment/library_path.dsv\n'}
+[3.795184] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_generator_c.so\n'}
+[3.795428] (msgs) StdoutLine: {'line': b'-- Set runtime path of "/home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_generator_c.so" to ""\n'}
+[3.795481] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs\n'}
+[3.795508] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg\n'}
+[3.795556] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/rosidl_typesupport_fastrtps_c__visibility_control.h\n'}
+[3.795604] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail\n'}
+[3.795666] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__rosidl_typesupport_fastrtps_c.h\n'}
+[3.795718] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__rosidl_typesupport_fastrtps_c.h\n'}
+[3.795773] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__rosidl_typesupport_fastrtps_c.h\n'}
+[3.795847] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__rosidl_typesupport_fastrtps_c.h\n'}
+[3.795942] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_fastrtps_c.so\n'}
+[3.796183] (msgs) StdoutLine: {'line': b'-- Set runtime path of "/home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_fastrtps_c.so" to ""\n'}
+[3.796238] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs\n'}
+[3.796266] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg\n'}
+[3.796322] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail\n'}
+[3.796348] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__type_support.c\n'}
+[3.796393] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__type_support.c\n'}
+[3.796451] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__type_support.c\n'}
+[3.796534] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__rosidl_typesupport_introspection_c.h\n'}
+[3.796611] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__rosidl_typesupport_introspection_c.h\n'}
+[3.796831] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__rosidl_typesupport_introspection_c.h\n'}
+[3.796907] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__rosidl_typesupport_introspection_c.h\n'}
+[3.796985] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__type_support.c\n'}
+[3.797061] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h\n'}
+[3.797160] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_introspection_c.so\n'}
+[3.797445] (msgs) StdoutLine: {'line': b'-- Set runtime path of "/home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_introspection_c.so" to ""\n'}
+[3.797472] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_c.so\n'}
+[3.797671] (msgs) StdoutLine: {'line': b'-- Set runtime path of "/home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_c.so" to ""\n'}
+[3.797747] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs\n'}
+[3.797773] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg\n'}
+[3.797822] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/body_joints.hpp\n'}
+[3.797847] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/rosidl_generator_cpp__visibility_control.hpp\n'}
+[3.797894] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/hand_joints.hpp\n'}
+[3.797966] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/arm_joints.hpp\n'}
+[3.798032] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail\n'}
+[3.798082] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__struct.hpp\n'}
+[3.798148] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__traits.hpp\n'}
+[3.798227] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__type_support.hpp\n'}
+[3.798306] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__builder.hpp\n'}
+[3.798407] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__type_support.hpp\n'}
+[3.798470] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__traits.hpp\n'}
+[3.798562] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__builder.hpp\n'}
+[3.798667] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__traits.hpp\n'}
+[3.798753] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__type_support.hpp\n'}
+[3.798951] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__builder.hpp\n'}
+[3.799034] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__type_support.hpp\n'}
+[3.799112] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__struct.hpp\n'}
+[3.799160] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__struct.hpp\n'}
+[3.799270] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__struct.hpp\n'}
+[3.799295] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__traits.hpp\n'}
+[3.799358] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__builder.hpp\n'}
+[3.799425] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/joint_state.hpp\n'}
+[3.799499] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs\n'}
+[3.799551] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg\n'}
+[3.799578] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h\n'}
+[3.799629] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail\n'}
+[3.799682] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/dds_fastrtps\n'}
+[3.799733] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[3.799801] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[3.799879] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[3.799956] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[3.800138] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_fastrtps_cpp.so\n'}
+[3.800391] (msgs) StdoutLine: {'line': b'-- Set runtime path of "/home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_fastrtps_cpp.so" to ""\n'}
+[3.800439] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs\n'}
+[3.800507] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg\n'}
+[3.800531] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail\n'}
+[3.800554] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__type_support.cpp\n'}
+[3.800598] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__type_support.cpp\n'}
+[3.800672] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__rosidl_typesupport_introspection_cpp.hpp\n'}
+[3.800755] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__type_support.cpp\n'}
+[3.800833] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__rosidl_typesupport_introspection_cpp.hpp\n'}
+[3.800942] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__rosidl_typesupport_introspection_cpp.hpp\n'}
+[3.801038] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__type_support.cpp\n'}
+[3.801127] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__rosidl_typesupport_introspection_cpp.hpp\n'}
+[3.801238] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_introspection_cpp.so\n'}
+[3.801495] (msgs) StdoutLine: {'line': b'-- Set runtime path of "/home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_introspection_cpp.so" to ""\n'}
+[3.801545] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_cpp.so\n'}
+[3.801768] (msgs) StdoutLine: {'line': b'-- Set runtime path of "/home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_cpp.so" to ""\n'}
+[3.801855] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/environment/pythonpath.sh\n'}
+[3.801917] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/environment/pythonpath.dsv\n'}
+[3.801970] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs-0.0.0-py3.10.egg-info\n'}
+[3.802062] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs-0.0.0-py3.10.egg-info/PKG-INFO\n'}
+[3.802150] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs-0.0.0-py3.10.egg-info/dependency_links.txt\n'}
+[3.802231] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs-0.0.0-py3.10.egg-info/top_level.txt\n'}
+[3.802312] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs-0.0.0-py3.10.egg-info/SOURCES.txt\n'}
+[3.802410] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs\n'}
+[3.802469] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/_msgs_s.ep.rosidl_typesupport_c.c\n'}
+[3.802565] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/libmsgs__rosidl_generator_py.so\n'}
+[3.802720] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[3.802793] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[3.802884] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[3.802979] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/_msgs_s.ep.rosidl_typesupport_fastrtps_c.c\n'}
+[3.803081] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/_msgs_s.ep.rosidl_typesupport_introspection_c.c\n'}
+[3.803171] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/__init__.py\n'}
+[3.803241] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg\n'}
+[3.803295] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_hand_joints.py\n'}
+[3.803390] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_joint_state_s.c\n'}
+[3.803475] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_joint_state.py\n'}
+[3.803555] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_body_joints_s.c\n'}
+[3.803642] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_body_joints.py\n'}
+[3.803736] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_hand_joints_s.c\n'}
+[3.803822] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_arm_joints_s.c\n'}
+[3.803904] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/__init__.py\n'}
+[3.803983] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_arm_joints.py\n'}
+[3.826711] (msgs) StdoutLine: {'line': b"Listing '/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs'...\n"}
+[3.826876] (msgs) StdoutLine: {'line': b"Compiling '/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/__init__.py'...\n"}
+[3.826948] (msgs) StdoutLine: {'line': b"Listing '/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg'...\n"}
+[3.827017] (msgs) StdoutLine: {'line': b"Compiling '/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/__init__.py'...\n"}
+[3.827080] (msgs) StdoutLine: {'line': b"Compiling '/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_arm_joints.py'...\n"}
+[3.827139] (msgs) StdoutLine: {'line': b"Compiling '/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_body_joints.py'...\n"}
+[3.827199] (msgs) StdoutLine: {'line': b"Compiling '/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_hand_joints.py'...\n"}
+[3.827261] (msgs) StdoutLine: {'line': b"Compiling '/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_joint_state.py'...\n"}
+[3.828270] (-) TimerEvent: {}
+[3.829889] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[3.830460] (msgs) StdoutLine: {'line': b'-- Set runtime path of "/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so" to ""\n'}
+[3.830766] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[3.831006] (msgs) StdoutLine: {'line': b'-- Set runtime path of "/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so" to ""\n'}
+[3.831134] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[3.831356] (msgs) StdoutLine: {'line': b'-- Set runtime path of "/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so" to ""\n'}
+[3.831452] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_generator_py.so\n'}
+[3.831651] (msgs) StdoutLine: {'line': b'-- Set runtime path of "/home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_generator_py.so" to ""\n'}
+[3.831749] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/msg/BodyJoints.idl\n'}
+[3.831839] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/msg/ArmJoints.idl\n'}
+[3.831924] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/msg/HandJoints.idl\n'}
+[3.831986] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/msg/JointState.idl\n'}
+[3.832121] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/msg/BodyJoints.msg\n'}
+[3.832179] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/msg/ArmJoints.msg\n'}
+[3.832246] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/msg/HandJoints.msg\n'}
+[3.832347] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/msg/JointState.msg\n'}
+[3.832475] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/ament_index/resource_index/package_run_dependencies/msgs\n'}
+[3.832591] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/ament_index/resource_index/parent_prefix_path/msgs\n'}
+[3.832692] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/environment/ament_prefix_path.sh\n'}
+[3.832784] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/environment/ament_prefix_path.dsv\n'}
+[3.832875] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/environment/path.sh\n'}
+[3.832955] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/environment/path.dsv\n'}
+[3.833042] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/local_setup.bash\n'}
+[3.833128] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/local_setup.sh\n'}
+[3.833223] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/local_setup.zsh\n'}
+[3.833333] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/local_setup.dsv\n'}
+[3.833422] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/package.dsv\n'}
+[3.833549] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/ament_index/resource_index/packages/msgs\n'}
+[3.833687] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_generator_cExport.cmake\n'}
+[3.833790] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_generator_cExport-noconfig.cmake\n'}
+[3.833899] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_typesupport_fastrtps_cExport.cmake\n'}
+[3.834004] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_typesupport_fastrtps_cExport-noconfig.cmake\n'}
+[3.834103] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_introspection_cExport.cmake\n'}
+[3.834201] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_introspection_cExport-noconfig.cmake\n'}
+[3.834306] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_cExport.cmake\n'}
+[3.834404] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_cExport-noconfig.cmake\n'}
+[3.834506] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_generator_cppExport.cmake\n'}
+[3.834607] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_typesupport_fastrtps_cppExport.cmake\n'}
+[3.834733] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake\n'}
+[3.834876] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_introspection_cppExport.cmake\n'}
+[3.834980] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_introspection_cppExport-noconfig.cmake\n'}
+[3.835063] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_cppExport.cmake\n'}
+[3.835145] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_cppExport-noconfig.cmake\n'}
+[3.835241] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_generator_pyExport.cmake\n'}
+[3.835339] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_generator_pyExport-noconfig.cmake\n'}
+[3.835432] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/rosidl_cmake-extras.cmake\n'}
+[3.835526] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[3.835615] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[3.835722] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/ament_cmake_export_targets-extras.cmake\n'}
+[3.835814] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake\n'}
+[3.835910] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[3.836012] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake\n'}
+[3.836116] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgsConfig.cmake\n'}
+[3.836199] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgsConfig-version.cmake\n'}
+[3.836292] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/package.xml\n'}
+[3.839210] (msgs) CommandEnded: {'returncode': 0}
+[3.855914] (msgs) JobEnded: {'identifier': 'msgs', 'rc': 0}
+[3.856168] (-) EventReactorShutdown: {}

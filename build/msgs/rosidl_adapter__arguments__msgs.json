@@ -1,0 +1,9 @@
+{
+  "package_name": "msgs",
+  "non_idl_tuples": [
+    "/home/lin/ros2ws/src/msgs:msg/BodyJoints.msg",
+    "/home/lin/ros2ws/src/msgs:msg/ArmJoints.msg",
+    "/home/lin/ros2ws/src/msgs:msg/HandJoints.msg",
+    "/home/lin/ros2ws/src/msgs:msg/JointState.msg"
+  ]
+}

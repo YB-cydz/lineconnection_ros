@@ -1,0 +1,2 @@
+Invoking command in '/home/lin/ros2ws/build/msgs': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake /home/lin/ros2ws/src/msgs -DCMAKE_INSTALL_PREFIX=/home/lin/ros2ws/install/msgs
+Invoked command in '/home/lin/ros2ws/build/msgs' returned '1': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake /home/lin/ros2ws/src/msgs -DCMAKE_INSTALL_PREFIX=/home/lin/ros2ws/install/msgs

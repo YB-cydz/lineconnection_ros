@@ -1,0 +1,228 @@
+[0.000000] (-) TimerEvent: {}
+[0.000335] (-) JobUnselected: {'identifier': 'alltest'}
+[0.000419] (-) JobUnselected: {'identifier': 'sim'}
+[0.000430] (-) JobUnselected: {'identifier': 'tianyi2_urdf'}
+[0.000440] (msgs) JobQueued: {'identifier': 'msgs', 'dependencies': OrderedDict()}
+[0.000451] (msgs) JobStarted: {'identifier': 'msgs'}
+[0.005614] (msgs) JobProgress: {'identifier': 'msgs', 'progress': 'cmake'}
+[0.006242] (msgs) JobProgress: {'identifier': 'msgs', 'progress': 'build'}
+[0.006802] (msgs) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/lin/ros2ws/build/msgs', '--', '-j16', '-l16'], 'cwd': '/home/lin/ros2ws/build/msgs', 'env': OrderedDict([('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('PYTHON_BASIC_REPL', '1'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CONDA_PROMPT_MODIFIER', '(sim)'), ('LANGUAGE', 'zh_CN:zh:en_US:en'), ('USER', 'lin'), ('LC_TIME', 'zh_CN.UTF-8'), ('HSA_OVERRIDE_GFX_VERSION', '11.0.0'), ('XDG_SESSION_TYPE', 'wayland'), ('GIT_ASKPASS', '/usr/share/code/resources/app/extensions/git/dist/askpass.sh'), ('STM32CubeMX_PATH', '/home/lin/STM32CubeMX'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/rocm/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/lin'), ('CHROME_DESKTOP', 'code.desktop'), ('CONDA_SHLVL', '2'), ('TERM_PROGRAM_VERSION', '1.117.0'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/code.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('VSCODE_GIT_ASKPASS_MAIN', '/usr/share/code/resources/app/extensions/git/dist/askpass-main.js'), ('MODULES_CMD', '/usr/lib/x86_64-linux-gnu/modulecmd.tcl'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('VSCODE_GIT_ASKPASS_NODE', '/usr/share/code/code'), ('MANAGERPID', '2075'), ('PYDEVD_DISABLE_FILE_VALIDATION', '1'), ('SYSTEMD_EXEC_PID', '2267'), ('BUNDLED_DEBUGPY_PATH', '/home/lin/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/libs/debugpy'), ('VSCODE_PYTHON_AUTOACTIVATE_GUARD', '1'), ('ncnn_DIR', '/home/lin/plate/ncnn/build/install/lib/cmake/ncnn'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('_CE_M', ''), ('_CONDA_ROOT', '/home/lin/anaconda3'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '25751'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'lin'), ('JOURNAL_STREAM', '8:14043'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('CLAUDE_CODE_SSE_PORT', '64642'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'lin'), ('TERM', 'xterm-256color'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('CLANG_GCC_CMSIS_COMPILER', '/opt/st/stm32cubeclt_1.21.0/st-arm-clang'), ('_CE_CONDA', ''), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/lin/.local/bin:/opt/rocm/bin:/home/lin/anaconda3/envs/sim/bin:/home/lin/anaconda3/condabin:/opt/ros/humble/bin:/home/lin/.config/Code/User/globalStorage/github.copilot-chat/debugCommand:/home/lin/.config/Code/User/globalStorage/github.copilot-chat/copilotCli:/home/lin/.local/bin:/opt/st/stm32cubeclt_1.21.0:/opt/st/stm32cubeclt_1.21.0/STM32CubeProgrammer/bin:/opt/st/stm32cubeclt_1.21.0/STLink-gdb-server/bin:/opt/st/stm32cubeclt_1.21.0/CMake/bin:/opt/st/stm32cubeclt_1.21.0/Ninja/bin:/opt/st/stm32cubeclt_1.21.0/st-arm-clang/bin:/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/lin/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/scripts/noConfigScripts'), ('SESSION_MANAGER', 'local/lin-desktop:@/tmp/.ICE-unix/2238,unix/lin-desktop:/tmp/.ICE-unix/2238'), ('INVOCATION_ID', '0263110830194d4fa89fb814ae793ce3'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GDK_BACKEND', 'wayland'), ('DISPLAY', ':0'), ('VSCODE_DEBUGPY_ADAPTER_ENDPOINTS', '/home/lin/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/.noConfigDebugAdapterEndpoints/endpoint-78369c77db7078b7.txt'), ('LD_PRELOAD', '/usr/lib/x86_64-linux-gnu/libpthread.so.0'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('PYTHONSTARTUP', '/home/lin/.config/Code/User/workspaceStorage/02508f431c6811fd045bd50d88bf246d/ms-python.python/pythonrc.py'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('CONDA_PREFIX_1', '/home/lin/anaconda3'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.8CU0S3'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('VSCODE_GIT_IPC_HANDLE', '/run/user/1000/vscode-git-34eef413a4.sock'), ('TERM_PROGRAM', 'vscode'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('ROS_DOMAIN_ID', '0'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('CONDA_PYTHON_EXE', '/home/lin/anaconda3/bin/python'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CONDA_DEFAULT_ENV', 'sim'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('_CONDA_EXE', '/home/lin/anaconda3/bin/conda'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('GCC_TOOLCHAIN_ROOT', '/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin'), ('VSCODE_GIT_ASKPASS_EXTRA_ARGS', ''), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/lin/ros2ws/build/msgs'), ('LOADEDMODULES', ''), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('CONDA_EXE', '/home/lin/anaconda3/bin/conda'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('CONDA_PREFIX', '/home/lin/anaconda3/envs/sim'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('MANPATH', ':'), ('MODULEPATH', '/etc/environment-modules/modules:/usr/share/modules/versions:/usr/share/modules/$MODULE_VERSION/modulefiles:/usr/share/modules/modulefiles'), ('MODULESHOME', '/usr/share/modules'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[0.044650] (msgs) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target msgs__rosidl_generator_c\x1b[0m\n'}
+[0.051509] (msgs) StdoutLine: {'line': b'[  1%] Built target msgs__cpp\n'}
+[0.053404] (msgs) StdoutLine: {'line': b'[ 12%] Built target msgs__rosidl_generator_c\n'}
+[0.059031] (msgs) StdoutLine: {'line': b'[ 12%] Built target ament_cmake_python_copy_msgs\n'}
+[0.059609] (msgs) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target msgs__rosidl_typesupport_introspection_cpp\x1b[0m\n'}
+[0.059754] (msgs) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target msgs__rosidl_typesupport_fastrtps_cpp\x1b[0m\n'}
+[0.059842] (msgs) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target msgs__rosidl_typesupport_cpp\x1b[0m\n'}
+[0.060174] (msgs) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target msgs__rosidl_typesupport_c\x1b[0m\n'}
+[0.060278] (msgs) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target msgs__rosidl_typesupport_introspection_c\x1b[0m\n'}
+[0.061111] (msgs) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target msgs__rosidl_typesupport_fastrtps_c\x1b[0m\n'}
+[0.068570] (msgs) StdoutLine: {'line': b'[ 32%] Built target msgs__rosidl_typesupport_introspection_c\n'}
+[0.068750] (msgs) StdoutLine: {'line': b'[ 34%] Built target msgs__rosidl_typesupport_c\n'}
+[0.069288] (msgs) StdoutLine: {'line': b'[ 45%] Built target msgs__rosidl_typesupport_cpp\n'}
+[0.069430] (msgs) StdoutLine: {'line': b'[ 56%] Built target msgs__rosidl_typesupport_introspection_cpp\n'}
+[0.069863] (msgs) StdoutLine: {'line': b'[ 67%] Built target msgs__rosidl_typesupport_fastrtps_cpp\n'}
+[0.071435] (msgs) StdoutLine: {'line': b'[ 78%] Built target msgs__rosidl_typesupport_fastrtps_c\n'}
+[0.086656] (msgs) StdoutLine: {'line': b'[ 78%] Built target msgs\n'}
+[0.099562] (-) TimerEvent: {}
+[0.104308] (msgs) StdoutLine: {'line': b'[ 80%] Built target msgs__py\n'}
+[0.117464] (msgs) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target msgs__rosidl_generator_py\x1b[0m\n'}
+[0.132747] (msgs) StdoutLine: {'line': b'[ 89%] Built target msgs__rosidl_generator_py\n'}
+[0.141077] (msgs) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target msgs__rosidl_typesupport_introspection_c__pyext\x1b[0m\n'}
+[0.141256] (msgs) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target msgs__rosidl_typesupport_c__pyext\x1b[0m\n'}
+[0.141306] (msgs) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target msgs__rosidl_typesupport_fastrtps_c__pyext\x1b[0m\n'}
+[0.151444] (msgs) StdoutLine: {'line': b'[100%] Built target msgs__rosidl_typesupport_introspection_c__pyext\n'}
+[0.151631] (msgs) StdoutLine: {'line': b'[100%] Built target msgs__rosidl_typesupport_c__pyext\n'}
+[0.151682] (msgs) StdoutLine: {'line': b'[100%] Built target msgs__rosidl_typesupport_fastrtps_c__pyext\n'}
+[0.169503] (msgs) StdoutLine: {'line': b'running egg_info\n'}
+[0.173508] (msgs) StdoutLine: {'line': b'writing msgs.egg-info/PKG-INFO\n'}
+[0.173810] (msgs) StdoutLine: {'line': b'writing dependency_links to msgs.egg-info/dependency_links.txt\n'}
+[0.173979] (msgs) StdoutLine: {'line': b'writing top-level names to msgs.egg-info/top_level.txt\n'}
+[0.186237] (msgs) StdoutLine: {'line': b"reading manifest file 'msgs.egg-info/SOURCES.txt'\n"}
+[0.187025] (msgs) StdoutLine: {'line': b"writing manifest file 'msgs.egg-info/SOURCES.txt'\n"}
+[0.199684] (-) TimerEvent: {}
+[0.207950] (msgs) StdoutLine: {'line': b'[100%] Built target ament_cmake_python_build_msgs_egg\n'}
+[0.220900] (msgs) CommandEnded: {'returncode': 0}
+[0.222092] (msgs) JobProgress: {'identifier': 'msgs', 'progress': 'install'}
+[0.228749] (msgs) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/lin/ros2ws/build/msgs'], 'cwd': '/home/lin/ros2ws/build/msgs', 'env': OrderedDict([('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('PYTHON_BASIC_REPL', '1'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CONDA_PROMPT_MODIFIER', '(sim)'), ('LANGUAGE', 'zh_CN:zh:en_US:en'), ('USER', 'lin'), ('LC_TIME', 'zh_CN.UTF-8'), ('HSA_OVERRIDE_GFX_VERSION', '11.0.0'), ('XDG_SESSION_TYPE', 'wayland'), ('GIT_ASKPASS', '/usr/share/code/resources/app/extensions/git/dist/askpass.sh'), ('STM32CubeMX_PATH', '/home/lin/STM32CubeMX'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/rocm/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/lin'), ('CHROME_DESKTOP', 'code.desktop'), ('CONDA_SHLVL', '2'), ('TERM_PROGRAM_VERSION', '1.117.0'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/code.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('VSCODE_GIT_ASKPASS_MAIN', '/usr/share/code/resources/app/extensions/git/dist/askpass-main.js'), ('MODULES_CMD', '/usr/lib/x86_64-linux-gnu/modulecmd.tcl'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('VSCODE_GIT_ASKPASS_NODE', '/usr/share/code/code'), ('MANAGERPID', '2075'), ('PYDEVD_DISABLE_FILE_VALIDATION', '1'), ('SYSTEMD_EXEC_PID', '2267'), ('BUNDLED_DEBUGPY_PATH', '/home/lin/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/libs/debugpy'), ('VSCODE_PYTHON_AUTOACTIVATE_GUARD', '1'), ('ncnn_DIR', '/home/lin/plate/ncnn/build/install/lib/cmake/ncnn'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('_CE_M', ''), ('_CONDA_ROOT', '/home/lin/anaconda3'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '25751'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'lin'), ('JOURNAL_STREAM', '8:14043'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('CLAUDE_CODE_SSE_PORT', '64642'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'lin'), ('TERM', 'xterm-256color'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('CLANG_GCC_CMSIS_COMPILER', '/opt/st/stm32cubeclt_1.21.0/st-arm-clang'), ('_CE_CONDA', ''), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/lin/.local/bin:/opt/rocm/bin:/home/lin/anaconda3/envs/sim/bin:/home/lin/anaconda3/condabin:/opt/ros/humble/bin:/home/lin/.config/Code/User/globalStorage/github.copilot-chat/debugCommand:/home/lin/.config/Code/User/globalStorage/github.copilot-chat/copilotCli:/home/lin/.local/bin:/opt/st/stm32cubeclt_1.21.0:/opt/st/stm32cubeclt_1.21.0/STM32CubeProgrammer/bin:/opt/st/stm32cubeclt_1.21.0/STLink-gdb-server/bin:/opt/st/stm32cubeclt_1.21.0/CMake/bin:/opt/st/stm32cubeclt_1.21.0/Ninja/bin:/opt/st/stm32cubeclt_1.21.0/st-arm-clang/bin:/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/lin/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/scripts/noConfigScripts'), ('SESSION_MANAGER', 'local/lin-desktop:@/tmp/.ICE-unix/2238,unix/lin-desktop:/tmp/.ICE-unix/2238'), ('INVOCATION_ID', '0263110830194d4fa89fb814ae793ce3'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GDK_BACKEND', 'wayland'), ('DISPLAY', ':0'), ('VSCODE_DEBUGPY_ADAPTER_ENDPOINTS', '/home/lin/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/.noConfigDebugAdapterEndpoints/endpoint-78369c77db7078b7.txt'), ('LD_PRELOAD', '/usr/lib/x86_64-linux-gnu/libpthread.so.0'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('PYTHONSTARTUP', '/home/lin/.config/Code/User/workspaceStorage/02508f431c6811fd045bd50d88bf246d/ms-python.python/pythonrc.py'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('CONDA_PREFIX_1', '/home/lin/anaconda3'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.8CU0S3'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('VSCODE_GIT_IPC_HANDLE', '/run/user/1000/vscode-git-34eef413a4.sock'), ('TERM_PROGRAM', 'vscode'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('ROS_DOMAIN_ID', '0'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('CONDA_PYTHON_EXE', '/home/lin/anaconda3/bin/python'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CONDA_DEFAULT_ENV', 'sim'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('_CONDA_EXE', '/home/lin/anaconda3/bin/conda'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('GCC_TOOLCHAIN_ROOT', '/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin'), ('VSCODE_GIT_ASKPASS_EXTRA_ARGS', ''), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/lin/ros2ws/build/msgs'), ('LOADEDMODULES', ''), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('CONDA_EXE', '/home/lin/anaconda3/bin/conda'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('CONDA_PREFIX', '/home/lin/anaconda3/envs/sim'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('MANPATH', ':'), ('MODULEPATH', '/etc/environment-modules/modules:/usr/share/modules/versions:/usr/share/modules/$MODULE_VERSION/modulefiles:/usr/share/modules/modulefiles'), ('MODULESHOME', '/usr/share/modules'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[0.237171] (msgs) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[0.237414] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/ament_index/resource_index/rosidl_interfaces/msgs\n'}
+[0.237630] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs\n'}
+[0.237786] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg\n'}
+[0.237890] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/joint_state.h\n'}
+[0.237982] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/hand_joints.h\n'}
+[0.238090] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/body_joints.h\n'}
+[0.238134] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/rosidl_generator_c__visibility_control.h\n'}
+[0.238177] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail\n'}
+[0.238220] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__struct.h\n'}
+[0.238261] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__type_support.h\n'}
+[0.238302] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__functions.c\n'}
+[0.238358] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__type_support.h\n'}
+[0.238462] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__functions.c\n'}
+[0.238532] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__struct.h\n'}
+[0.238577] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__functions.c\n'}
+[0.238642] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__functions.h\n'}
+[0.238686] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__functions.h\n'}
+[0.238727] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__type_support.h\n'}
+[0.238767] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__struct.h\n'}
+[0.238809] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__functions.c\n'}
+[0.238852] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__functions.h\n'}
+[0.238924] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__struct.h\n'}
+[0.238967] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__functions.h\n'}
+[0.239009] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__type_support.h\n'}
+[0.239052] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/arm_joints.h\n'}
+[0.239092] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/environment/library_path.sh\n'}
+[0.239132] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/environment/library_path.dsv\n'}
+[0.239174] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_generator_c.so\n'}
+[0.239216] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs\n'}
+[0.239257] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg\n'}
+[0.239298] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/rosidl_typesupport_fastrtps_c__visibility_control.h\n'}
+[0.239404] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail\n'}
+[0.239445] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__rosidl_typesupport_fastrtps_c.h\n'}
+[0.239505] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__rosidl_typesupport_fastrtps_c.h\n'}
+[0.239557] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__rosidl_typesupport_fastrtps_c.h\n'}
+[0.239594] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__rosidl_typesupport_fastrtps_c.h\n'}
+[0.239619] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_fastrtps_c.so\n'}
+[0.239643] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs\n'}
+[0.239679] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg\n'}
+[0.239703] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail\n'}
+[0.239727] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__type_support.c\n'}
+[0.239752] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__type_support.c\n'}
+[0.239799] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__type_support.c\n'}
+[0.239845] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__rosidl_typesupport_introspection_c.h\n'}
+[0.239896] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__rosidl_typesupport_introspection_c.h\n'}
+[0.239939] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__rosidl_typesupport_introspection_c.h\n'}
+[0.239981] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__rosidl_typesupport_introspection_c.h\n'}
+[0.240005] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__type_support.c\n'}
+[0.240029] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h\n'}
+[0.240056] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_introspection_c.so\n'}
+[0.240090] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_c.so\n'}
+[0.240114] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs\n'}
+[0.240138] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg\n'}
+[0.240162] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/body_joints.hpp\n'}
+[0.240186] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/rosidl_generator_cpp__visibility_control.hpp\n'}
+[0.240211] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/hand_joints.hpp\n'}
+[0.240244] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/arm_joints.hpp\n'}
+[0.240269] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail\n'}
+[0.240292] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__struct.hpp\n'}
+[0.240317] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__traits.hpp\n'}
+[0.240342] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__type_support.hpp\n'}
+[0.240384] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__builder.hpp\n'}
+[0.240424] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__type_support.hpp\n'}
+[0.240463] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__traits.hpp\n'}
+[0.240500] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__builder.hpp\n'}
+[0.240531] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__traits.hpp\n'}
+[0.240555] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__type_support.hpp\n'}
+[0.240587] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__builder.hpp\n'}
+[0.240612] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__type_support.hpp\n'}
+[0.240636] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__struct.hpp\n'}
+[0.240663] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__struct.hpp\n'}
+[0.240687] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__struct.hpp\n'}
+[0.240713] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__traits.hpp\n'}
+[0.240739] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__builder.hpp\n'}
+[0.240767] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/joint_state.hpp\n'}
+[0.240793] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs\n'}
+[0.240820] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg\n'}
+[0.240846] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h\n'}
+[0.240872] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail\n'}
+[0.240898] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/dds_fastrtps\n'}
+[0.240924] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[0.240951] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[0.240977] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[0.241003] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[0.241029] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_fastrtps_cpp.so\n'}
+[0.241055] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs\n'}
+[0.241081] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg\n'}
+[0.241107] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail\n'}
+[0.241133] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__type_support.cpp\n'}
+[0.241193] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__type_support.cpp\n'}
+[0.241221] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/arm_joints__rosidl_typesupport_introspection_cpp.hpp\n'}
+[0.241247] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__type_support.cpp\n'}
+[0.241273] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/body_joints__rosidl_typesupport_introspection_cpp.hpp\n'}
+[0.241299] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/joint_state__rosidl_typesupport_introspection_cpp.hpp\n'}
+[0.241326] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__type_support.cpp\n'}
+[0.241355] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/include/msgs/msgs/msg/detail/hand_joints__rosidl_typesupport_introspection_cpp.hpp\n'}
+[0.241382] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_introspection_cpp.so\n'}
+[0.241409] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_typesupport_cpp.so\n'}
+[0.241449] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/environment/pythonpath.sh\n'}
+[0.241475] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/environment/pythonpath.dsv\n'}
+[0.241507] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs-0.0.0-py3.10.egg-info\n'}
+[0.241535] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs-0.0.0-py3.10.egg-info/PKG-INFO\n'}
+[0.241559] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs-0.0.0-py3.10.egg-info/dependency_links.txt\n'}
+[0.241584] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs-0.0.0-py3.10.egg-info/top_level.txt\n'}
+[0.241608] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs-0.0.0-py3.10.egg-info/SOURCES.txt\n'}
+[0.241637] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs\n'}
+[0.241662] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/_msgs_s.ep.rosidl_typesupport_c.c\n'}
+[0.241686] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/libmsgs__rosidl_generator_py.so\n'}
+[0.241710] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[0.241735] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[0.241760] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[0.241785] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/_msgs_s.ep.rosidl_typesupport_fastrtps_c.c\n'}
+[0.241810] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/_msgs_s.ep.rosidl_typesupport_introspection_c.c\n'}
+[0.241835] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/__init__.py\n'}
+[0.241860] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg\n'}
+[0.241885] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_hand_joints.py\n'}
+[0.241909] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_joint_state_s.c\n'}
+[0.241933] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_joint_state.py\n'}
+[0.241957] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_body_joints_s.c\n'}
+[0.241981] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_body_joints.py\n'}
+[0.242005] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_hand_joints_s.c\n'}
+[0.242029] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_arm_joints_s.c\n'}
+[0.242053] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/__init__.py\n'}
+[0.242077] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg/_arm_joints.py\n'}
+[0.260321] (msgs) StdoutLine: {'line': b"Listing '/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs'...\n"}
+[0.260530] (msgs) StdoutLine: {'line': b"Listing '/home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msg'...\n"}
+[0.262976] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[0.263433] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[0.263633] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/python3.10/site-packages/msgs/msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[0.263853] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/lib/libmsgs__rosidl_generator_py.so\n'}
+[0.264069] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/msg/BodyJoints.idl\n'}
+[0.264171] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/msg/ArmJoints.idl\n'}
+[0.264251] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/msg/HandJoints.idl\n'}
+[0.264325] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/msg/JointState.idl\n'}
+[0.264394] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/msg/BodyJoints.msg\n'}
+[0.264460] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/msg/ArmJoints.msg\n'}
+[0.264488] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/msg/HandJoints.msg\n'}
+[0.264550] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/msg/JointState.msg\n'}
+[0.264581] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/ament_index/resource_index/package_run_dependencies/msgs\n'}
+[0.264609] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/ament_index/resource_index/parent_prefix_path/msgs\n'}
+[0.264639] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/environment/ament_prefix_path.sh\n'}
+[0.264667] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/environment/ament_prefix_path.dsv\n'}
+[0.264695] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/environment/path.sh\n'}
+[0.264722] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/environment/path.dsv\n'}
+[0.264749] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/local_setup.bash\n'}
+[0.264776] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/local_setup.sh\n'}
+[0.264802] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/local_setup.zsh\n'}
+[0.264847] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/local_setup.dsv\n'}
+[0.264872] (msgs) StdoutLine: {'line': b'-- Installing: /home/lin/ros2ws/install/msgs/share/msgs/package.dsv\n'}
+[0.264907] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/ament_index/resource_index/packages/msgs\n'}
+[0.264935] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_generator_cExport.cmake\n'}
+[0.264961] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_generator_cExport-noconfig.cmake\n'}
+[0.264989] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_typesupport_fastrtps_cExport.cmake\n'}
+[0.265017] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_typesupport_fastrtps_cExport-noconfig.cmake\n'}
+[0.265044] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_introspection_cExport.cmake\n'}
+[0.265086] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_introspection_cExport-noconfig.cmake\n'}
+[0.265118] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_cExport.cmake\n'}
+[0.265146] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_cExport-noconfig.cmake\n'}
+[0.265175] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_generator_cppExport.cmake\n'}
+[0.265202] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_typesupport_fastrtps_cppExport.cmake\n'}
+[0.265229] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake\n'}
+[0.265278] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_introspection_cppExport.cmake\n'}
+[0.265307] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_introspection_cppExport-noconfig.cmake\n'}
+[0.265347] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_cppExport.cmake\n'}
+[0.265375] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgs__rosidl_typesupport_cppExport-noconfig.cmake\n'}
+[0.265402] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_generator_pyExport.cmake\n'}
+[0.265430] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/export_msgs__rosidl_generator_pyExport-noconfig.cmake\n'}
+[0.265457] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/rosidl_cmake-extras.cmake\n'}
+[0.265497] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[0.265548] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[0.265576] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/ament_cmake_export_targets-extras.cmake\n'}
+[0.265603] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake\n'}
+[0.265631] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[0.265657] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake\n'}
+[0.265684] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgsConfig.cmake\n'}
+[0.265721] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/cmake/msgsConfig-version.cmake\n'}
+[0.265745] (msgs) StdoutLine: {'line': b'-- Up-to-date: /home/lin/ros2ws/install/msgs/share/msgs/package.xml\n'}
+[0.267627] (msgs) CommandEnded: {'returncode': 0}
+[0.282551] (msgs) JobEnded: {'identifier': 'msgs', 'rc': 0}
+[0.283160] (-) EventReactorShutdown: {}

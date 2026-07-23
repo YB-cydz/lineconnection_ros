@@ -1,0 +1,38 @@
+running egg_info
+creating ../../build/sim/sim.egg-info
+writing ../../build/sim/sim.egg-info/PKG-INFO
+writing dependency_links to ../../build/sim/sim.egg-info/dependency_links.txt
+writing entry points to ../../build/sim/sim.egg-info/entry_points.txt
+writing requirements to ../../build/sim/sim.egg-info/requires.txt
+writing top-level names to ../../build/sim/sim.egg-info/top_level.txt
+writing manifest file '../../build/sim/sim.egg-info/SOURCES.txt'
+reading manifest file '../../build/sim/sim.egg-info/SOURCES.txt'
+writing manifest file '../../build/sim/sim.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/lin/ros2ws/build/sim/build
+creating /home/lin/ros2ws/build/sim/build/lib
+creating /home/lin/ros2ws/build/sim/build/lib/sim
+copying sim/sim_node.py -> /home/lin/ros2ws/build/sim/build/lib/sim
+copying sim/joint.py -> /home/lin/ros2ws/build/sim/build/lib/sim
+copying sim/__init__.py -> /home/lin/ros2ws/build/sim/build/lib/sim
+running install
+running install_lib
+creating /home/lin/ros2ws/install/sim/lib/python3.10/site-packages/sim
+copying /home/lin/ros2ws/build/sim/build/lib/sim/sim_node.py -> /home/lin/ros2ws/install/sim/lib/python3.10/site-packages/sim
+copying /home/lin/ros2ws/build/sim/build/lib/sim/joint.py -> /home/lin/ros2ws/install/sim/lib/python3.10/site-packages/sim
+copying /home/lin/ros2ws/build/sim/build/lib/sim/__init__.py -> /home/lin/ros2ws/install/sim/lib/python3.10/site-packages/sim
+byte-compiling /home/lin/ros2ws/install/sim/lib/python3.10/site-packages/sim/sim_node.py to sim_node.cpython-310.pyc
+byte-compiling /home/lin/ros2ws/install/sim/lib/python3.10/site-packages/sim/joint.py to joint.cpython-310.pyc
+byte-compiling /home/lin/ros2ws/install/sim/lib/python3.10/site-packages/sim/__init__.py to __init__.cpython-310.pyc
+running install_data
+creating /home/lin/ros2ws/install/sim/share/ament_index
+creating /home/lin/ros2ws/install/sim/share/ament_index/resource_index
+creating /home/lin/ros2ws/install/sim/share/ament_index/resource_index/packages
+copying resource/sim -> /home/lin/ros2ws/install/sim/share/ament_index/resource_index/packages
+copying package.xml -> /home/lin/ros2ws/install/sim/share/sim
+running install_egg_info
+Copying ../../build/sim/sim.egg-info to /home/lin/ros2ws/install/sim/lib/python3.10/site-packages/sim-0.0.0-py3.10.egg-info
+running install_scripts
+Installing sim_node script to /home/lin/ros2ws/install/sim/lib/sim
+writing list of installed files to '/home/lin/ros2ws/build/sim/install.log'

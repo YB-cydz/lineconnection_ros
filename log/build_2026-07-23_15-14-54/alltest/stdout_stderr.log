@@ -1,0 +1,32 @@
+running egg_info
+creating ../../build/alltest/alltest.egg-info
+writing ../../build/alltest/alltest.egg-info/PKG-INFO
+writing dependency_links to ../../build/alltest/alltest.egg-info/dependency_links.txt
+writing entry points to ../../build/alltest/alltest.egg-info/entry_points.txt
+writing requirements to ../../build/alltest/alltest.egg-info/requires.txt
+writing top-level names to ../../build/alltest/alltest.egg-info/top_level.txt
+writing manifest file '../../build/alltest/alltest.egg-info/SOURCES.txt'
+reading manifest file '../../build/alltest/alltest.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file '../../build/alltest/alltest.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/lin/ros2ws/build/alltest/build
+creating /home/lin/ros2ws/build/alltest/build/lib
+creating /home/lin/ros2ws/build/alltest/build/lib/alltest
+copying alltest/__init__.py -> /home/lin/ros2ws/build/alltest/build/lib/alltest
+running install
+running install_lib
+creating /home/lin/ros2ws/install/alltest/lib/python3.10/site-packages/alltest
+copying /home/lin/ros2ws/build/alltest/build/lib/alltest/__init__.py -> /home/lin/ros2ws/install/alltest/lib/python3.10/site-packages/alltest
+byte-compiling /home/lin/ros2ws/install/alltest/lib/python3.10/site-packages/alltest/__init__.py to __init__.cpython-310.pyc
+running install_data
+creating /home/lin/ros2ws/install/alltest/share/ament_index
+creating /home/lin/ros2ws/install/alltest/share/ament_index/resource_index
+creating /home/lin/ros2ws/install/alltest/share/ament_index/resource_index/packages
+copying resource/alltest -> /home/lin/ros2ws/install/alltest/share/ament_index/resource_index/packages
+copying package.xml -> /home/lin/ros2ws/install/alltest/share/alltest
+running install_egg_info
+Copying ../../build/alltest/alltest.egg-info to /home/lin/ros2ws/install/alltest/lib/python3.10/site-packages/alltest-0.0.0-py3.10.egg-info
+running install_scripts
+writing list of installed files to '/home/lin/ros2ws/build/alltest/install.log'

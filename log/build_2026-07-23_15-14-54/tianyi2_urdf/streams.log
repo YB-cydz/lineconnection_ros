@@ -1,0 +1,160 @@
+[0.158s] Invoking command in '/home/lin/ros2ws/build/tianyi2_urdf': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake /home/lin/ros2ws/robot_model/tianyi2_urdf -DCMAKE_INSTALL_PREFIX=/home/lin/ros2ws/install/tianyi2_urdf
+[0.201s] -- The C compiler identification is GNU 11.4.0
+[0.242s] -- The CXX compiler identification is GNU 11.4.0
+[0.248s] -- Detecting C compiler ABI info
+[0.303s] -- Detecting C compiler ABI info - done
+[0.307s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.307s] -- Detecting C compile features
+[0.307s] -- Detecting C compile features - done
+[0.309s] -- Detecting CXX compiler ABI info
+[0.372s] -- Detecting CXX compiler ABI info - done
+[0.377s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.377s] -- Detecting CXX compile features
+[0.377s] -- Detecting CXX compile features - done
+[0.379s] -- Found ament_cmake: 1.3.13 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.618s] -- Found Python3: /home/lin/anaconda3/envs/sim/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.678s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[0.757s] -- Added test 'flake8' to check Python code syntax and style conventions
+[0.758s] -- Added test 'lint_cmake' to check CMake code style
+[0.758s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[0.762s] -- Added test 'xmllint' to check XML markup files
+[0.763s] -- Configuring done
+[0.765s] -- Generating done
+[0.766s] -- Build files have been written to: /home/lin/ros2ws/build/tianyi2_urdf
+[0.770s] Invoked command in '/home/lin/ros2ws/build/tianyi2_urdf' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake /home/lin/ros2ws/robot_model/tianyi2_urdf -DCMAKE_INSTALL_PREFIX=/home/lin/ros2ws/install/tianyi2_urdf
+[0.771s] Invoking command in '/home/lin/ros2ws/build/tianyi2_urdf': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake --build /home/lin/ros2ws/build/tianyi2_urdf -- -j16 -l16
+[0.807s] Invoked command in '/home/lin/ros2ws/build/tianyi2_urdf' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake --build /home/lin/ros2ws/build/tianyi2_urdf -- -j16 -l16
+[0.808s] Invoking command in '/home/lin/ros2ws/build/tianyi2_urdf': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake --install /home/lin/ros2ws/build/tianyi2_urdf
+[0.815s] -- Install configuration: ""
+[0.816s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/launch
+[0.816s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/launch/display.launch.py
+[0.816s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/launch/display_with_hands.launch.py
+[0.816s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/launch/display_convex.launch.py
+[0.816s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/urdf
+[0.816s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/urdf/tianyi2.0_URDF_convex.urdf
+[0.816s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/urdf/tianyi2.0_URDF.urdf
+[0.816s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/urdf/tianyi2.0_complete_with_hands.xacro
+[0.816s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/urdf/tianyi2.0_URDF.urdf.xacro
+[0.816s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/urdf/tianyi2.0_urdf_with_hands.urdf
+[0.816s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes
+[0.816s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/second_leg_pitch_link.STL
+[0.817s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_thumb_4.STL
+[0.817s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/first_leg_pitch_link.STL
+[0.819s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/camera_head_link.STL
+[0.822s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/shoulder_roll_l_link.STL
+[0.823s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/shoulder_roll_r_link.STL
+[0.824s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_thumb_1.STL
+[0.824s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/wrist_roll_l_link.STL
+[0.824s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_thumb_4.STL
+[0.825s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/shoulder_yaw_l_link.STL
+[0.828s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/R_base_link.STL
+[0.830s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/head_yaw_link.STL
+[0.830s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_index_1.STL
+[0.831s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_ring_1.STL
+[0.831s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/elbow_yaw_l_link.STL
+[0.836s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/wrist_pitch_l_link.STL
+[0.838s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_thumb_3.STL
+[0.839s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_middle_1.STL
+[0.839s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_tcp_link.STL
+[0.841s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_tcp_link.STL
+[0.843s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_little_1.STL
+[0.844s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_middle_2.STL
+[0.844s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_thumb_3.STL
+[0.844s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_index_2.STL
+[0.845s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/L_base_link.STL
+[0.848s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/shoulder_pitch_r_link.STL
+[0.850s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_little_2.STL
+[0.851s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/wrist_roll_r_link.STL
+[0.851s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/shoulder_pitch_l_link.STL
+[0.853s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/head_pitch_link.STL
+[0.855s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/wrist_pitch_r_link.STL
+[0.856s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_thumb_1.STL
+[0.856s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_thumb_2.STL
+[0.857s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/head_roll_link.STL
+[0.861s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_middle_2.STL
+[0.861s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_index_2.STL
+[0.861s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_little_2.STL
+[0.862s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_middle_1.STL
+[0.862s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/elbow_yaw_r_link.STL
+[0.867s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_thumb_2.STL
+[0.867s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/shoulder_yaw_r_link.STL
+[0.871s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_ring_2.STL
+[0.872s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_ring_1.STL
+[0.872s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/base.STL
+[0.875s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/waist_pitch_link.STL
+[0.880s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/left_ring_2.STL
+[0.880s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_index_1.STL
+[0.880s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/waist_yaw_link.STL
+[0.882s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/right_little_1.STL
+[0.882s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/elbow_pitch_r_link.STL
+[0.883s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes/elbow_pitch_l_link.STL
+[0.884s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex
+[0.884s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/second_leg_pitch_link.STL
+[0.885s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_thumb_4.STL
+[0.885s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/first_leg_pitch_link.STL
+[0.885s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/camera_head_link.STL
+[0.885s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/shoulder_roll_l_link.STL
+[0.885s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/shoulder_roll_r_link.STL
+[0.885s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_thumb_1.STL
+[0.886s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/wrist_roll_l_link.STL
+[0.886s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_thumb_4.STL
+[0.886s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/shoulder_yaw_l_link.STL
+[0.886s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/R_base_link.STL
+[0.886s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/head_yaw_link.STL
+[0.886s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_index_1.STL
+[0.886s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_ring_1.STL
+[0.886s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/elbow_yaw_l_link.STL
+[0.887s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/wrist_pitch_l_link.STL
+[0.887s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_thumb_3.STL
+[0.887s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_middle_1.STL
+[0.887s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_tcp_link.STL
+[0.887s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_tcp_link.STL
+[0.887s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_little_1.STL
+[0.887s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_middle_2.STL
+[0.888s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_thumb_3.STL
+[0.888s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_index_2.STL
+[0.888s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/L_base_link.STL
+[0.888s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/shoulder_pitch_r_link.STL
+[0.888s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_little_2.STL
+[0.888s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/wrist_roll_r_link.STL
+[0.888s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/shoulder_pitch_l_link.STL
+[0.889s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/head_pitch_link.STL
+[0.889s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/wrist_pitch_r_link.STL
+[0.889s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_thumb_1.STL
+[0.889s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_thumb_2.STL
+[0.889s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/head_roll_link.STL
+[0.889s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_middle_2.STL
+[0.889s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_index_2.STL
+[0.890s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_little_2.STL
+[0.890s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_middle_1.STL
+[0.890s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/elbow_yaw_r_link.STL
+[0.890s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_thumb_2.STL
+[0.890s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/shoulder_yaw_r_link.STL
+[0.890s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_ring_2.STL
+[0.891s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_ring_1.STL
+[0.891s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/base.STL
+[0.891s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/waist_pitch_link.STL
+[0.891s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/left_ring_2.STL
+[0.891s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_index_1.STL
+[0.891s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/waist_yaw_link.STL
+[0.891s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/right_little_1.STL
+[0.892s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/elbow_pitch_r_link.STL
+[0.892s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/meshes_convex/elbow_pitch_l_link.STL
+[0.892s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/config
+[0.892s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/config/display.rviz
+[0.892s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/ament_index/resource_index/package_run_dependencies/tianyi2_urdf
+[0.892s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/ament_index/resource_index/parent_prefix_path/tianyi2_urdf
+[0.893s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/environment/ament_prefix_path.sh
+[0.893s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/environment/ament_prefix_path.dsv
+[0.893s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/environment/path.sh
+[0.893s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/environment/path.dsv
+[0.893s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/local_setup.bash
+[0.893s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/local_setup.sh
+[0.893s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/local_setup.zsh
+[0.893s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/local_setup.dsv
+[0.893s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/package.dsv
+[0.893s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/ament_index/resource_index/packages/tianyi2_urdf
+[0.894s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/cmake/tianyi2_urdfConfig.cmake
+[0.894s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/cmake/tianyi2_urdfConfig-version.cmake
+[0.894s] -- Installing: /home/lin/ros2ws/install/tianyi2_urdf/share/tianyi2_urdf/package.xml
+[0.896s] Invoked command in '/home/lin/ros2ws/build/tianyi2_urdf' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble CONDA_PROMPT_MODIFIER=(sim) /usr/bin/cmake --install /home/lin/ros2ws/build/tianyi2_urdf

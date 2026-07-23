@@ -1,0 +1,13 @@
+Metadata-Version: 2.1
+Name: sim
+Version: 0.0.0
+Summary: MuJoCo simulation engine with joint control and RGB-D camera
+Home-page: UNKNOWN
+Maintainer: lin
+Maintainer-email: 2152685808@qq.com
+License: Apache-2.0
+Platform: UNKNOWN
+Provides-Extra: test
+
+UNKNOWN
+

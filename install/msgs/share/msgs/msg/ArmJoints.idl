@@ -1,0 +1,27 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from msgs/msg/ArmJoints.msg
+// generated code does not contain a copyright notice
+
+
+module msgs {
+  module msg {
+    @verbatim (language="comment", text=
+      "单条手臂关节 (7 DOF)" "\n"
+      "对应 JointController JOINT_GROUPS[\"Left Arm\"] / [\"Right Arm\"]")
+    struct ArmJoints {
+      float shoulder_pitch;
+
+      float shoulder_roll;
+
+      float shoulder_yaw;
+
+      float elbow_pitch;
+
+      float elbow_yaw;
+
+      float wrist_pitch;
+
+      float wrist_roll;
+    };
+  };
+};

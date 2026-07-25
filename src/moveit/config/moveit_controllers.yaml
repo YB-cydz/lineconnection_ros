@@ -1,6 +1,6 @@
-# MoveIt trajectory-execution + controller manager config.
-# action_ns is bare ("follow_joint_trajectory"); moveit_simple_controller_manager
-# combines it as <controller_name>/follow_joint_trajectory → /<controller_name>/follow_joint_trajectory.
+# MoveIt 轨迹执行 + 控制器管理器配置。
+# action_ns 为裸名（"follow_joint_trajectory"）；moveit_simple_controller_manager
+# 将其组合为 <controller_name>/follow_joint_trajectory → /<controller_name>/follow_joint_trajectory。
 trajectory_execution:
   allowed_execution_duration_scaling: 1.2
   allowed_goal_duration_margin: 0.5

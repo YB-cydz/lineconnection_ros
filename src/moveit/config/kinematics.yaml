@@ -1,6 +1,6 @@
-# IK solver per planning group. KDL is the no-dependency default;
-# swap for TRAC-IK (trac_ik_kinematics_plugin/TRAC_IKKinematicsPlugin) if installed
-# and a faster/position-only solver is desired.
+# 各规划组的 IK 求解器配置。KDL 是默认的零依赖求解器；
+# 如需安装 TRAC-IK（trac_ik_kinematics_plugin/TRAC_IKKinematicsPlugin），
+# 可替换以获得更快、更鲁棒的求解。
 left_arm:
   kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
   kinematics_solver_search_resolution: 0.005

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""MoveIt2 demo launch for the tianyi2 dual-arm robot.
+"""天一二号双臂机器人 MoveIt2 演示启动文件。
 
-Brings up:
-  * ``move_group`` (planning + execution on mock hardware)
-  * ``ros2_control_node`` (mock_components/GenericSystem) + controller spawners
-  * ``robot_state_publisher`` (TF from /joint_states)
-  * ``rviz2`` (robot model + planning scene + planned trajectory)
-  * ``planning_node`` (topic-driven planner: /moveit/<arm>/target_pose -> move_group)
+启动以下节点:
+  * ``move_group``（规划 + 模拟硬件执行）
+  * ``ros2_control_node``（mock_components/GenericSystem）+ 控制器加载器
+  * ``robot_state_publisher``（从 /joint_states 发布 TF）
+  * ``rviz2``（机器人模型 + 规划场景 + 规划轨迹）
+  * ``planning_node``（话题驱动规划器：/moveit/<arm>/target_pose -> move_group）
 
-Usage:
+用法:
     ros2 launch moveit moveit_demo.launch.py
 
-Prerequisite: build tianyi2_urdf (provides URDF + meshes via package://) and moveit.
+前提：先构建 tianyi2_urdf（通过 package:// 提供 URDF + 网格文件）和 moveit。
 """
 
 import os
@@ -30,19 +30,22 @@ def generate_launch_description():
 
     moveit_config = (
         MoveItConfigsBuilder("tianyi2", package_name="moveit")
-        .robot_description(file_path="config/tianyi2.urdf.xacro")
-        .robot_description_semantic(file_path="config/tianyi2.srdf")
-        .trajectory_execution(file_path="config/moveit_controllers.yaml")
+        .robot_description(
+            file_path=os.path.join(moveit_share, "config", "tianyi2.urdf.xacro"))
+        .robot_description_semantic(
+            file_path=os.path.join(moveit_share, "config", "tianyi2.srdf"))
+        .trajectory_execution(
+            file_path=os.path.join(moveit_share, "config", "moveit_controllers.yaml"))
         .planning_pipelines(pipelines=["ompl"])
         .to_moveit_configs()
     )
 
     rviz_arg = DeclareLaunchArgument(
-        "rviz", default_value="true", description="Launch RViz"
+        "rviz", default_value="true", description="是否启动 RViz"
     )
     plan_only_arg = DeclareLaunchArgument(
         "plan_only", default_value="false",
-        description="planning_node: plan-only (true) or plan+execute on mock (false)",
+        description="planning_node: true=仅规划, false=规划+模拟执行",
     )
 
     # ── move_group ──
@@ -54,7 +57,7 @@ def generate_launch_description():
         arguments=["--ros-args", "--log-level", "info"],
     )
 
-    # ── robot_state_publisher (TF) ──
+    # ── robot_state_publisher（TF 发布） ──
     robot_state_publisher = Node(
         package="robot_state_publisher",
         executable="robot_state_publisher",
@@ -63,7 +66,7 @@ def generate_launch_description():
         parameters=[moveit_config.robot_description],
     )
 
-    # ── ros2_control (mock hardware) ──
+    # ── ros2_control（模拟硬件） ──
     ros2_controllers_path = os.path.join(moveit_share, "config", "ros2_controllers.yaml")
     ros2_control_node = Node(
         package="controller_manager",
@@ -88,7 +91,7 @@ def generate_launch_description():
         arguments=["right_arm_controller", "-c", "/controller_manager"],
     )
 
-    # ── static world -> base (identity), so RViz has a stable fixed frame ──
+    # ── 静态 world -> base 变换（单位变换），使 RViz 有稳定的固定坐标系 ──
     static_tf = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
@@ -113,9 +116,7 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration("rviz")),
     )
 
-    # ── topic-driven planner ──
-    # The entry point's shebang is /usr/bin/python3 (ROS python 3.10), which can
-    # import rclpy/moveit_msgs when ROS is sourced — no prefix needed.
+    # ── 话题驱动规划器 ──
     planning_node = Node(
         package="moveit",
         executable="planning_node",

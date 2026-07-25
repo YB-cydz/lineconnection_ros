@@ -1,6 +1,7 @@
-# ros2_control config (consumed by the `ros2_control_node`).
-# Two independent JointTrajectoryControllers (one per arm) over the mock
-# mock_components/GenericSystem hardware, plus a joint state broadcaster.
+# ros2_control 配置（由 `ros2_control_node` 消费）。
+# 通过 mock_components/GenericSystem 模拟硬件，
+# 配置两个独立的 JointTrajectoryController（每臂一个）
+# 以及一个 joint_state_broadcaster。
 controller_manager:
   ros__parameters:
     update_rate: 100  # Hz

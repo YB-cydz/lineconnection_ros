@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Helpers to build a MoveGroup action goal for an end-effector pose target.
+"""构建末端执行器位姿目标的 MoveGroup action goal 辅助函数。
 
-These construct the ``Constraints`` (position + orientation) that tell MoveIt
-"move this link's origin to this pose". Field names verified against the
-installed ``moveit_msgs``/``shape_msgs`` definitions (Humble).
+这些函数构建 ``Constraints``（位置 + 方向），告诉 MoveIt
+"将此连杆的原点移动到此位姿"。字段名称已对照 Humble 版本
+已安装的 ``moveit_msgs``/``shape_msgs`` 消息定义进行验证。
 """
 
 from __future__ import annotations
@@ -27,20 +27,20 @@ def build_pose_constraints(
     position_tolerance: float,
     orientation_tolerance: float,
 ) -> Constraints:
-    """Build a Constraints message requiring ``tip_link`` to reach ``target``.
+    """构建要求 ``tip_link`` 到达 ``target`` 的 Constraints 消息。
 
-    Position is constrained to a small sphere (radius ``position_tolerance``) at
-    the target point; orientation is constrained within ``orientation_tolerance``
-    on each axis. ``target.header.frame_id`` may be any TF frame known to MoveIt;
-    it is transformed to the group's planning frame internally.
+    位置约束为以目标点为中心、``position_tolerance`` 为半径的小球体；
+    方向约束在每个轴上允许 ``orientation_tolerance`` 的容差。
+    ``target.header.frame_id`` 可以是 MoveIt 已知的任何 TF 坐标系，
+    内部会自动转换到规划组的规划坐标系。
     """
     constraints = Constraints()
 
-    # ── Position constraint: tiny sphere at the target point ──
+    # ── 位置约束：目标点处的小球体 ──
     pos = PositionConstraint()
     pos.header = target.header
     pos.link_name = tip_link
-    pos.target_point_offset = Vector3(x=0.0, y=0.0, z=0.0)  # constrain the link origin
+    pos.target_point_offset = Vector3(x=0.0, y=0.0, z=0.0)  # 约束连杆原点
 
     sphere = SolidPrimitive()
     sphere.type = SolidPrimitive.SPHERE
@@ -57,7 +57,7 @@ def build_pose_constraints(
     pos.weight = 1.0
     constraints.position_constraints = [pos]
 
-    # ── Orientation constraint ──
+    # ── 方向约束 ──
     ori = OrientationConstraint()
     ori.header = target.header
     ori.link_name = tip_link
@@ -87,7 +87,7 @@ def build_motion_plan_request(
     max_velocity_scaling: float = 0.5,
     max_acceleration_scaling: float = 0.5,
 ) -> MotionPlanRequest:
-    """Assemble a MotionPlanRequest for a single pose goal."""
+    """为单个位姿目标组装 MotionPlanRequest。"""
     request = MotionPlanRequest()
     request.group_name = group_name
     request.planner_id = planner_id
@@ -100,7 +100,7 @@ def build_motion_plan_request(
         build_pose_constraints(tip_link, target, position_tolerance, orientation_tolerance)
     ]
 
-    # OMPL wants non-zero workspace bounds; give it a generous box.
+    # OMPL 需要非零的工作空间边界；提供一个宽松的包围盒。
     workspace = WorkspaceParameters()
     workspace.header.frame_id = planning_frame
     workspace.min_corner = Vector3(x=-2.0, y=-2.0, z=-2.0)

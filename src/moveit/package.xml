@@ -3,7 +3,7 @@
 <package format="3">
   <name>moveit</name>
   <version>0.0.0</version>
-  <description>MoveIt2 dual-arm planner for tianyi2: reads target end-effector poses from topics and plans in RViz.</description>
+  <description>天一二号双臂机器人 MoveIt2 规划器：从话题接收末端执行器目标位姿，在 RViz 中规划执行。</description>
   <maintainer email="2152685808@qq.com">lin</maintainer>
   <license>Apache-2.0</license>
 

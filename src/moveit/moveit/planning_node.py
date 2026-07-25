@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
-"""Topic-driven MoveIt planner for the tianyi2 dual-arm robot.
+"""天一二号双臂机器人话题驱动 MoveIt 规划器。
 
-Subscribes to left/right end-effector target poses and asks ``move_group`` to plan
-(and, by default, execute on the mock hardware) to reach them. Publishes the
-resulting joint trajectory per arm — the seam a future sim/real execution bridge
-would subscribe to.
+订阅左右末端执行器的目标位姿，请求 ``move_group`` 规划（默认在模拟硬件上执行），
+并将规划出的关节轨迹发布出去——供未来的仿真/真实执行桥接模块订阅。
 
-Topics (all under ``/moveit/`` to avoid clashing with the sim pipeline's
-``/joint_command`` / ``/joint_states`` / ``/hand_state`` / ``/camera/*``):
+话题（均位于 ``/moveit/`` 命名空间下，避免与仿真管线的
+``/joint_command`` / ``/joint_states`` / ``/hand_state`` / ``/camera/*`` 冲突）:
 
-  Subscribed:
+  订阅:
     /moveit/left_arm/target_pose   (geometry_msgs/PoseStamped)
     /moveit/right_arm/target_pose  (geometry_msgs/PoseStamped)
-  Published:
+  发布:
     /moveit/<arm>/planned_trajectory (trajectory_msgs/JointTrajectory)
     /moveit/<arm>/plan_status        (std_msgs/String)
 
-The start state comes from a :class:`StateSource` (default: move_group's current
-state). See ``state_source.py`` for the sim/real extension point.
+起始状态来自 :class:`StateSource`（默认为 move_group 的当前状态）。
+参见 ``state_source.py`` 获取仿真/真实机器人的扩展接口。
 """
 
 from __future__ import annotations
@@ -30,6 +28,7 @@ from moveit_msgs.action import MoveGroup
 from moveit_msgs.msg import MoveItErrorCodes
 from rclpy.action import ActionClient
 from rclpy.node import Node
+from rclpy.task import Future
 from std_msgs.msg import String
 from trajectory_msgs.msg import JointTrajectory
 
@@ -39,6 +38,7 @@ from moveit.state_source import CurrentStateSource, StateSource
 
 @dataclass
 class _ArmState:
+    """单臂规划状态：规划组、末端连杆、发布器及队列锁。"""
     group: str
     tip: str
     pub_traj: object  # rclpy Publisher
@@ -49,12 +49,12 @@ class _ArmState:
 
 
 class PlanningNode(Node):
-    """Plans to PoseStamped targets via the MoveGroup action."""
+    """通过 MoveGroup action 规划到 PoseStamped 目标位姿。"""
 
     def __init__(self) -> None:
         super().__init__("moveit_planner")
 
-        # ── Parameters ──
+        # ── 参数声明 ──
         self.declare_parameter("planning_frame", "base")
         self.declare_parameter("plan_only", False)
         self.declare_parameter("planner_id", "")
@@ -83,16 +83,16 @@ class PlanningNode(Node):
         self._max_vel = float(self.get_parameter("max_velocity_scaling").value)
         self._max_acc = float(self.get_parameter("max_acceleration_scaling").value)
 
-        # ── Start-state source (extension point) ──
+        # ── 起始状态源（扩展接口） ──
         self._state_source: StateSource = CurrentStateSource()
 
-        # ── MoveGroup action client ──
-        # In MoveIt2 the move_group node serves moveit_msgs/action/MoveGroup at
-        # action name "move_action" (verify with: ros2 node info /move_group).
+        # ── MoveGroup action 客户端 ──
+        # MoveIt2 中 move_group 节点在 action 名称 "move_action" 下
+        # 提供 moveit_msgs/action/MoveGroup（可用 ros2 node info /move_group 验证）。
         action_name = self.get_parameter("move_group_action").value
         self._ac = ActionClient(self, MoveGroup, action_name)
 
-        # ── Per-arm state ──
+        # ── 单臂状态 ──
         self._arms: dict[str, _ArmState] = {}
         for side in ("left", "right"):
             group = self.get_parameter(f"{side}_group").value
@@ -101,44 +101,55 @@ class PlanningNode(Node):
             arm = _ArmState(
                 group=group,
                 tip=tip,
-                pub_traj=self.create_publisher(JointTrajectory,
-                                               f"/moveit/{side}_arm/planned_trajectory", 10),
-                pub_status=self.create_publisher(String,
-                                                f"/moveit/{side}_arm/plan_status", 10),
+                pub_traj=self.create_publisher(
+                    JointTrajectory,
+                    f"/moveit/{side}_arm/planned_trajectory",
+                    10,
+                ),
+                pub_status=self.create_publisher(
+                    String,
+                    f"/moveit/{side}_arm/plan_status",
+                    10,
+                ),
             )
             self._arms[side] = arm
-            self.create_subscription(PoseStamped, topic,
-                                     lambda msg, s=side: self._on_target(s, msg), 10)
+            self.create_subscription(
+                PoseStamped, topic,
+                lambda msg, s=side: self._on_target(s, msg),
+                10,
+            )
             self.get_logger().info(
-                f"[{side}] group='{group}' tip='{tip}' <- {topic}")
+                f"[{side}] 规划组='{group}' 末端='{tip}' <- {topic}")
 
         self.get_logger().info(
-            f"planning_frame='{self._planning_frame}' plan_only={self._plan_only} "
-            f"planner_id='{self._planner_id}'")
+            f"规划坐标系='{self._planning_frame}' 仅规划={self._plan_only} "
+            f"规划器ID='{self._planner_id}'")
 
-    # ── Target ingestion ──
+    # ── 目标接收 ──
 
     def _on_target(self, side: str, msg: PoseStamped) -> None:
-        # Default the frame if the publisher left it empty.
+        """收到目标位姿：若空闲则立即规划，否则将最新目标入队。"""
+        # 若发布者未设置坐标系，则使用默认规划坐标系
         if not msg.header.frame_id:
             msg.header.frame_id = self._planning_frame
         arm = self._arms[side]
         with arm.lock:
             if arm.in_flight:
-                arm.pending = msg  # latest target wins; processed when current finishes
-                self.get_logger().info(f"[{side}] busy — target queued")
+                arm.pending = msg  # 最新目标覆盖旧目标；当前规划完成后处理
+                self.get_logger().info(f"[{side}] 忙碌中 — 目标已入队")
                 return
             arm.in_flight = True
         self._plan(side, msg)
 
-    # ── Planning ──
+    # ── 规划 ──
 
     def _plan(self, side: str, target: PoseStamped) -> None:
+        """构建规划请求并异步发送到 move_group。"""
         arm = self._arms[side]
         if not self._ac.wait_for_server(timeout_sec=2.0):
             self.get_logger().warn(
-                f"[{side}] move_group action not ready — dropping target "
-                "(is move_group running?)")
+                f"[{side}] move_group action 未就绪 — 丢弃目标 "
+                "（move_group 是否在运行？）")
             self._finish(side)
             return
 
@@ -162,18 +173,21 @@ class PlanningNode(Node):
         goal.planning_options.replan = False
 
         self.get_logger().info(
-            f"[{side}] planning to {arm.tip} @ "
+            f"[{side}] 正在规划到 {arm.tip} @ "
             f"({target.pose.position.x:.3f}, {target.pose.position.y:.3f}, "
-            f"{target.pose.position.z:.3f}) in frame '{target.header.frame_id}'")
+            f"{target.pose.position.z:.3f}) 坐标系 '{target.header.frame_id}'")
 
         future = self._ac.send_goal_async(goal)
         future.add_done_callback(
             lambda f, s=side, t=target: self._goal_response_cb(s, t, f))
 
-    def _goal_response_cb(self, side: str, target: PoseStamped, future) -> None:
+    def _goal_response_cb(
+        self, side: str, target: PoseStamped, future: Future
+    ) -> None:
+        """move_group 对目标请求的响应回调。"""
         goal_handle = future.result()
         if goal_handle is None or not goal_handle.accepted:
-            self.get_logger().warn(f"[{side}] goal rejected by move_group")
+            self.get_logger().warn(f"[{side}] 目标被 move_group 拒绝")
             self._publish_status(side, "REJECTED")
             self._finish(side)
             return
@@ -181,13 +195,14 @@ class PlanningNode(Node):
         result_future.add_done_callback(
             lambda f, s=side: self._result_cb(s, f))
 
-    def _result_cb(self, side: str, future) -> None:
+    def _result_cb(self, side: str, future: Future) -> None:
+        """规划结果回调：发布规划的轨迹或失败状态。"""
         arm = self._arms[side]
-        # future.result() is the GetResult service response; .result is the
-        # actual MoveGroup.Result (with error_code / planned_trajectory).
+        # future.result() 是 GetResult 服务响应；.result 是实际的
+        # MoveGroup.Result（包含 error_code / planned_trajectory）。
         response = future.result()
         if response is None or response.result is None:
-            self.get_logger().error(f"[{side}] no result from move_group")
+            self.get_logger().error(f"[{side}] move_group 未返回结果")
             self._publish_status(side, "NO_RESULT")
             self._finish(side)
             return
@@ -199,18 +214,22 @@ class PlanningNode(Node):
             arm.pub_traj.publish(traj)
             self._publish_status(side, "SUCCESS")
             self.get_logger().info(
-                f"[{side}] SUCCESS — {len(traj.points)} waypoints, "
-                f"{len(traj.joint_names)} joints")
+                f"[{side}] 成功 — {len(traj.points)} 个路径点, "
+                f"{len(traj.joint_names)} 个关节")
         else:
             self._publish_status(side, f"FAILED:{code}")
             self.get_logger().warn(
-                f"[{side}] planning failed (error_code={code})")
+                f"[{side}] 规划失败 (error_code={code})")
         self._finish(side)
 
-    # ── Bookkeeping ──
+    # ── 状态管理 ──
 
     def _finish(self, side: str) -> None:
-        """Clear in_flight and kick off any queued target."""
+        """清除 in_flight 标记并启动处理任何已入队的目标。
+
+        注意：必须原子性地检查和设置 ``in_flight``，防止与新到达
+        ``_on_target`` 调用的竞态条件（后者也会设置 ``in_flight``）。
+        """
         arm = self._arms[side]
         with arm.lock:
             arm.in_flight = False
@@ -218,10 +237,15 @@ class PlanningNode(Node):
             arm.pending = None
         if pending is not None:
             with arm.lock:
+                if arm.in_flight:
+                    # 已有新目标正在处理，重新入队等待
+                    arm.pending = pending
+                    return
                 arm.in_flight = True
             self._plan(side, pending)
 
     def _publish_status(self, side: str, text: str) -> None:
+        """发布规划状态字符串。"""
         msg = String()
         msg.data = text
         self._arms[side].pub_status.publish(msg)

@@ -10,6 +10,9 @@
   <depend>rclpy</depend>
   <depend>geometry_msgs</depend>
   <depend>msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>std_msgs</depend>
   <depend>urdf_parser_py</depend>
   <depend>python3-numpy</depend>
   <depend>python3-scipy</depend>

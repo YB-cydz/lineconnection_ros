@@ -27,6 +27,8 @@ setup(
     entry_points={
         'console_scripts': [
             'grab_node = planner.grab_node:main',
+            'joint_state_relay = planner.joint_state_relay:main',
+            'trajectory_executor = planner.trajectory_executor:main',
         ],
     },
 )

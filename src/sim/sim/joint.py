@@ -108,7 +108,7 @@ class JointController:
         )
 
         # 发布 /joint_states
-        self._pub = node.create_publisher(JointState, "/joint_states", 10)
+        self._pub = node.create_publisher(JointState, "/sim/joint_states", 10)
         period = 1.0 / state_rate
         self._timer = node.create_timer(period, self._publish_joint_state)
 

@@ -75,15 +75,14 @@ ros2 run testall joint_control_test
 ```
 
 ### 规划器
-规划器读取topic"/left_arm/target_pose"和"/right_arm/target_pose"，计算后发布"/joint_command"，将设置的手臂末端位姿解算为每个关节的目标角度
-规划器测试
+从一个简单的逆解改为使用moveit2,moveit效果可以在rviz中独立演示，也可以桥接入mujoco，桥接节点将/sim/joint_states转化为moveit需要的/joint_states，/moveit/arm/planned_trajectory转化为/joint_command控制仿真
+moveit测试
 ```
 source install/setup.bash
-ros2 launch planner planner.launch.py
+ros2 launch moveit moveit_demo.launch.py
 ```
-再开一个终端
+moveit+mujoco测试
 ```
 source install/setup.bash
-ros2 run testall planner_test
+ros2 launch planner moveit_sim.launch.py
 ```
-![imgs/planner.png](imgs/planner.png)

@@ -65,7 +65,7 @@ class GrabNode(Node):
 
         # 订阅当前关节状态 (用于保持身体/手臂/左手关节不变)
         self._sub_state = self.create_subscription(
-            JointState, "/joint_states", self._on_joint_state, 10,
+            JointState, "/sim/joint_states", self._on_joint_state, 10,
         )
 
         # 发布关节指令

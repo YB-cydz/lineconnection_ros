@@ -26,7 +26,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'planner_node = planner.planner_node:main',
+            'grab_node = planner.grab_node:main',
         ],
     },
 )

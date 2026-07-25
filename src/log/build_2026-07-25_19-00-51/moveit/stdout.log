@@ -1,0 +1,58 @@
+running egg_info
+creating ../build/moveit/moveit.egg-info
+writing ../build/moveit/moveit.egg-info/PKG-INFO
+writing dependency_links to ../build/moveit/moveit.egg-info/dependency_links.txt
+writing entry points to ../build/moveit/moveit.egg-info/entry_points.txt
+writing requirements to ../build/moveit/moveit.egg-info/requires.txt
+writing top-level names to ../build/moveit/moveit.egg-info/top_level.txt
+writing manifest file '../build/moveit/moveit.egg-info/SOURCES.txt'
+reading manifest file '../build/moveit/moveit.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file '../build/moveit/moveit.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/lin/ros2ws/src/build/moveit/build
+creating /home/lin/ros2ws/src/build/moveit/build/lib
+creating /home/lin/ros2ws/src/build/moveit/build/lib/moveit
+copying moveit/planning_node.py -> /home/lin/ros2ws/src/build/moveit/build/lib/moveit
+copying moveit/__init__.py -> /home/lin/ros2ws/src/build/moveit/build/lib/moveit
+copying moveit/move_group_goal.py -> /home/lin/ros2ws/src/build/moveit/build/lib/moveit
+copying moveit/state_source.py -> /home/lin/ros2ws/src/build/moveit/build/lib/moveit
+running install
+running install_lib
+creating /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit
+copying /home/lin/ros2ws/src/build/moveit/build/lib/moveit/planning_node.py -> /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit
+copying /home/lin/ros2ws/src/build/moveit/build/lib/moveit/__init__.py -> /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit
+copying /home/lin/ros2ws/src/build/moveit/build/lib/moveit/move_group_goal.py -> /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit
+copying /home/lin/ros2ws/src/build/moveit/build/lib/moveit/state_source.py -> /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit
+byte-compiling /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit/planning_node.py to planning_node.cpython-310.pyc
+byte-compiling /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit/move_group_goal.py to move_group_goal.cpython-310.pyc
+byte-compiling /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit/state_source.py to state_source.cpython-310.pyc
+running install_data
+creating /home/lin/ros2ws/src/install/moveit/share/ament_index
+creating /home/lin/ros2ws/src/install/moveit/share/ament_index/resource_index
+creating /home/lin/ros2ws/src/install/moveit/share/ament_index/resource_index/packages
+copying resource/moveit -> /home/lin/ros2ws/src/install/moveit/share/ament_index/resource_index/packages
+copying package.xml -> /home/lin/ros2ws/src/install/moveit/share/moveit
+creating /home/lin/ros2ws/src/install/moveit/share/moveit/config
+copying config/ros2_controllers.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+copying config/tianyi2.ros2_control.xacro -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+copying config/pilz_cartesian_limits.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+copying config/tianyi2.urdf.xacro -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+copying config/ompl_planning.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+copying config/initial_positions.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+copying config/moveit_controllers.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+copying config/moveit.rviz -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+copying config/kinematics.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+copying config/tianyi2.srdf -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+copying config/joint_limits.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+creating /home/lin/ros2ws/src/install/moveit/share/moveit/launch
+copying launch/moveit_demo.launch.py -> /home/lin/ros2ws/src/install/moveit/share/moveit/launch
+creating /home/lin/ros2ws/src/install/moveit/share/moveit/scripts
+copying scripts/generate_config.py -> /home/lin/ros2ws/src/install/moveit/share/moveit/scripts
+running install_egg_info
+Copying ../build/moveit/moveit.egg-info to /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit-0.0.0-py3.10.egg-info
+running install_scripts
+Installing planning_node script to /home/lin/ros2ws/src/install/moveit/lib/moveit
+writing list of installed files to '/home/lin/ros2ws/src/build/moveit/install.log'

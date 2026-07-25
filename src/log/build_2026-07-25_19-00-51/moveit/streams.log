@@ -1,0 +1,60 @@
+[0.349s] Invoking command in '/home/lin/ros2ws/src/moveit': CONDA_PROMPT_MODIFIER=(sim) PYTHONPATH=/home/lin/ros2ws/src/build/moveit/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/moveit build --build-base /home/lin/ros2ws/src/build/moveit/build install --record /home/lin/ros2ws/src/build/moveit/install.log --single-version-externally-managed install_data
+[0.475s] running egg_info
+[0.475s] creating ../build/moveit/moveit.egg-info
+[0.475s] writing ../build/moveit/moveit.egg-info/PKG-INFO
+[0.475s] writing dependency_links to ../build/moveit/moveit.egg-info/dependency_links.txt
+[0.475s] writing entry points to ../build/moveit/moveit.egg-info/entry_points.txt
+[0.475s] writing requirements to ../build/moveit/moveit.egg-info/requires.txt
+[0.475s] writing top-level names to ../build/moveit/moveit.egg-info/top_level.txt
+[0.475s] writing manifest file '../build/moveit/moveit.egg-info/SOURCES.txt'
+[0.476s] reading manifest file '../build/moveit/moveit.egg-info/SOURCES.txt'
+[0.476s] adding license file 'LICENSE'
+[0.477s] writing manifest file '../build/moveit/moveit.egg-info/SOURCES.txt'
+[0.477s] running build
+[0.477s] running build_py
+[0.477s] creating /home/lin/ros2ws/src/build/moveit/build
+[0.477s] creating /home/lin/ros2ws/src/build/moveit/build/lib
+[0.477s] creating /home/lin/ros2ws/src/build/moveit/build/lib/moveit
+[0.477s] copying moveit/planning_node.py -> /home/lin/ros2ws/src/build/moveit/build/lib/moveit
+[0.477s] copying moveit/__init__.py -> /home/lin/ros2ws/src/build/moveit/build/lib/moveit
+[0.477s] copying moveit/move_group_goal.py -> /home/lin/ros2ws/src/build/moveit/build/lib/moveit
+[0.477s] copying moveit/state_source.py -> /home/lin/ros2ws/src/build/moveit/build/lib/moveit
+[0.477s] running install
+[0.477s] running install_lib
+[0.478s] creating /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit
+[0.478s] copying /home/lin/ros2ws/src/build/moveit/build/lib/moveit/planning_node.py -> /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit
+[0.478s] copying /home/lin/ros2ws/src/build/moveit/build/lib/moveit/__init__.py -> /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit
+[0.478s] copying /home/lin/ros2ws/src/build/moveit/build/lib/moveit/move_group_goal.py -> /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit
+[0.478s] copying /home/lin/ros2ws/src/build/moveit/build/lib/moveit/state_source.py -> /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit
+[0.478s] byte-compiling /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit/planning_node.py to planning_node.cpython-310.pyc
+[0.479s] byte-compiling /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit/__init__.py to __init__.cpython-310.pyc
+[0.479s] byte-compiling /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit/move_group_goal.py to move_group_goal.cpython-310.pyc
+[0.480s] byte-compiling /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit/state_source.py to state_source.cpython-310.pyc
+[0.480s] running install_data
+[0.480s] creating /home/lin/ros2ws/src/install/moveit/share/ament_index
+[0.480s] creating /home/lin/ros2ws/src/install/moveit/share/ament_index/resource_index
+[0.480s] creating /home/lin/ros2ws/src/install/moveit/share/ament_index/resource_index/packages
+[0.480s] copying resource/moveit -> /home/lin/ros2ws/src/install/moveit/share/ament_index/resource_index/packages
+[0.480s] copying package.xml -> /home/lin/ros2ws/src/install/moveit/share/moveit
+[0.480s] creating /home/lin/ros2ws/src/install/moveit/share/moveit/config
+[0.480s] copying config/ros2_controllers.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+[0.480s] copying config/tianyi2.ros2_control.xacro -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+[0.480s] copying config/pilz_cartesian_limits.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+[0.480s] copying config/tianyi2.urdf.xacro -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+[0.481s] copying config/ompl_planning.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+[0.481s] copying config/initial_positions.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+[0.481s] copying config/moveit_controllers.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+[0.481s] copying config/moveit.rviz -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+[0.481s] copying config/kinematics.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+[0.481s] copying config/tianyi2.srdf -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+[0.481s] copying config/joint_limits.yaml -> /home/lin/ros2ws/src/install/moveit/share/moveit/config
+[0.481s] creating /home/lin/ros2ws/src/install/moveit/share/moveit/launch
+[0.481s] copying launch/moveit_demo.launch.py -> /home/lin/ros2ws/src/install/moveit/share/moveit/launch
+[0.481s] creating /home/lin/ros2ws/src/install/moveit/share/moveit/scripts
+[0.481s] copying scripts/generate_config.py -> /home/lin/ros2ws/src/install/moveit/share/moveit/scripts
+[0.481s] running install_egg_info
+[0.482s] Copying ../build/moveit/moveit.egg-info to /home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages/moveit-0.0.0-py3.10.egg-info
+[0.482s] running install_scripts
+[0.494s] Installing planning_node script to /home/lin/ros2ws/src/install/moveit/lib/moveit
+[0.494s] writing list of installed files to '/home/lin/ros2ws/src/build/moveit/install.log'
+[0.512s] Invoked command in '/home/lin/ros2ws/src/moveit' returned '0': CONDA_PROMPT_MODIFIER=(sim) PYTHONPATH=/home/lin/ros2ws/src/build/moveit/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/lin/ros2ws/src/install/moveit/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/moveit build --build-base /home/lin/ros2ws/src/build/moveit/build install --record /home/lin/ros2ws/src/build/moveit/install.log --single-version-externally-managed install_data

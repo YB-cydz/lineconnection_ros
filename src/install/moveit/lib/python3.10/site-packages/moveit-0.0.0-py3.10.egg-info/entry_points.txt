@@ -1,0 +1,3 @@
+[console_scripts]
+planning_node = moveit.planning_node:main
+

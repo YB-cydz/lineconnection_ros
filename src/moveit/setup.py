@@ -33,6 +33,7 @@ setup(
     entry_points={
         'console_scripts': [
             'planning_node = moveit.planning_node:main',
+            'scene_setup = moveit.scene_objects:main',
         ],
     },
 )

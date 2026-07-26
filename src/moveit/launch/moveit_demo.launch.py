@@ -116,6 +116,14 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration("rviz")),
     )
 
+    # ── 场景障碍物（桌子等） ──
+    scene_setup = Node(
+        package="moveit",
+        executable="scene_setup",
+        name="scene_setup",
+        output="screen",
+    )
+
     # ── 话题驱动规划器 ──
     planning_node = Node(
         package="moveit",
@@ -134,6 +142,7 @@ def generate_launch_description():
         left_arm_controller_spawner,
         right_arm_controller_spawner,
         static_tf,
+        scene_setup,
         rviz_node,
         planning_node,
     ])

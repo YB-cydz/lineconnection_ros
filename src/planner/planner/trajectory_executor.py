@@ -6,6 +6,7 @@
 
 订阅:
     /moveit/<arm>/planned_trajectory (JointTrajectory) — 规划出的关节轨迹
+    /move_group/display_planned_path  (DisplayTrajectory) — 拦截 move_group Plan 结果
     /sim/joint_states               (msgs/JointState)  — MuJoCo 当前关节状态
 
 发布:
@@ -15,6 +16,7 @@
 参数:
     left_trajectory_topic  (string, 默认 "/moveit/left_arm/planned_trajectory")
     right_trajectory_topic (string, 默认 "/moveit/right_arm/planned_trajectory")
+    display_planned_path_topic (string, 默认 "/move_group/display_planned_path")
     joint_state_topic      (string, 默认 "/sim/joint_states")
     command_topic          (string, 默认 "/joint_command")
     execution_rate         (float,  默认 50.0 Hz)
@@ -28,6 +30,7 @@ from rclpy.node import Node
 from rclpy.duration import Duration
 from std_msgs.msg import String
 from trajectory_msgs.msg import JointTrajectory
+from moveit_msgs.msg import DisplayTrajectory
 
 import rclpy
 
@@ -90,12 +93,15 @@ class TrajectoryExecutor(Node):
         self.declare_parameter("joint_state_topic", "/sim/joint_states")
         self.declare_parameter("command_topic", "/joint_command")
         self.declare_parameter("execution_rate", 50.0)
+        self.declare_parameter("display_planned_path_topic",
+                               "/move_group/display_planned_path")
 
         left_traj_topic = self.get_parameter("left_trajectory_topic").value
         right_traj_topic = self.get_parameter("right_trajectory_topic").value
         joint_state_topic = self.get_parameter("joint_state_topic").value
         command_topic = self.get_parameter("command_topic").value
         exec_rate = self.get_parameter("execution_rate").value
+        display_topic = self.get_parameter("display_planned_path_topic").value
 
         # ── 每臂状态 ──
         self._arms: dict[str, _ArmExec] = {
@@ -118,6 +124,9 @@ class TrajectoryExecutor(Node):
         )
         self._sub_state = self.create_subscription(
             MsgsJointState, joint_state_topic, self._on_joint_state, 10,
+        )
+        self._sub_display_path = self.create_subscription(
+            DisplayTrajectory, display_topic, self._on_display_trajectory, 10,
         )
 
         # ── 发布 ──
@@ -172,6 +181,41 @@ class TrajectoryExecutor(Node):
             f"时长 {total_sec:.2f}s"
         )
         self._publish_status(side, "EXECUTING")
+
+    def _on_display_trajectory(self, msg: DisplayTrajectory):
+        """拦截 move_group 的 Plan 结果，自动送入执行管线。
+
+        DisplayTrajectory.trajectory 是 RobotTrajectory 数组，
+        每个 RobotTrajectory 包含一个 JointTrajectory，
+        根据关节名自动判断左右臂。一个消息中可能同时包含
+        左右双臂的轨迹。
+        """
+        if not msg.trajectory:
+            self.get_logger().warn("收到空的 DisplayTrajectory，已忽略")
+            return
+
+        for robot_traj in msg.trajectory:
+            jt = robot_traj.joint_trajectory
+            if not jt.points or not jt.joint_names:
+                self.get_logger().warn("DisplayTrajectory 中子轨迹为空，跳过")
+                continue
+
+            # 根据关节名判断侧别
+            side = None
+            for jname in jt.joint_names:
+                s, _ = _joint_name_to_attr(jname)
+                if s is not None:
+                    side = s
+                    break  # 第一个可识别的关节决定侧别
+
+            if side is None:
+                self.get_logger().warn(
+                    f"无法识别轨迹侧别，关节: {jt.joint_names}，已跳过")
+                continue
+
+            self.get_logger().info(
+                f"[{side}] 从 /move_group/display_planned_path 拦截到轨迹")
+            self._on_trajectory(side, jt)
 
     def _on_joint_state(self, msg: MsgsJointState):
         """缓存 MuJoCo 当前状态。"""

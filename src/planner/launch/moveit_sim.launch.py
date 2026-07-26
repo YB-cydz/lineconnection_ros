@@ -165,7 +165,15 @@ def generate_launch_description():
         }],
     )
 
-    # ── 7. 话题驱动规划器 ───────────────────────────────────────────
+    # ── 7. 场景障碍物（桌子等） ───────────────────────────────────────
+    scene_setup = Node(
+        package="moveit",
+        executable="scene_setup",
+        name="scene_setup",
+        output="screen",
+    )
+
+    # ── 8. 话题驱动规划器 ───────────────────────────────────────────
     planning_node = Node(
         package="moveit",
         executable="planning_node",
@@ -174,7 +182,7 @@ def generate_launch_description():
         parameters=[{"plan_only": True}],
     )
 
-    # ── 8. RViz ──────────────────────────────────────────────────────
+    # ── 9. RViz ──────────────────────────────────────────────────────
     rviz_config = os.path.join(moveit_share, "config", "moveit.rviz")
     rviz_node = Node(
         package="rviz2",
@@ -201,6 +209,7 @@ def generate_launch_description():
         static_tf,
         joint_state_relay,
         trajectory_executor,
+        scene_setup,
         planning_node,
         rviz_node,
     ])

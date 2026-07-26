@@ -182,7 +182,16 @@ def generate_launch_description():
         parameters=[{"plan_only": True}],
     )
 
-    # ── 9. RViz ──────────────────────────────────────────────────────
+    # ── 9. 手臂位姿初始化 ───────────────────────────────────────────
+    planner_share = get_package_share_directory("planner")
+    arm_init_node = Node(
+        package="planner",
+        executable="arm_init_node",
+        name="arm_init",
+        output="screen",
+    )
+
+    # ── 10. RViz ──────────────────────────────────────────────────────
     rviz_config = os.path.join(moveit_share, "config", "moveit.rviz")
     rviz_node = Node(
         package="rviz2",
@@ -211,5 +220,6 @@ def generate_launch_description():
         trajectory_executor,
         scene_setup,
         planning_node,
+        arm_init_node,
         rviz_node,
     ])

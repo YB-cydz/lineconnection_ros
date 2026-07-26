@@ -86,5 +86,5 @@ moveit+mujoco测试
 source install/setup.bash
 ros2 launch planner moveit_sim.launch.py
 ```
-moveit+mujoco测试时可以在rviz里点击plan直接在mujoco完成规划运动到目标位姿，也可以发布话题规划。
+moveit+mujoco测试时可以在rviz里点击plan&execute直接在mujoco完成规划运动到目标位姿，也可以发布话题规划。
 ![imgs/planner.png](imgs/planner.png)

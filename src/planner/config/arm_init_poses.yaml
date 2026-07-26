@@ -1,0 +1,17 @@
+arm_init:
+  ros__parameters:
+    delay_s: 5.0
+    left_pos_x: 0.592
+    left_pos_y: 0.354
+    left_pos_z: 0.833
+    left_rot_x: -0.027
+    left_rot_y: -0.708
+    left_rot_z: -0.047
+    left_rot_w: 0.704
+    right_pos_x: 0.612
+    right_pos_y: -0.369
+    right_pos_z: 0.949
+    right_rot_x: -0.102
+    right_rot_y: -0.601
+    right_rot_z: 0.485
+    right_rot_w: 0.627

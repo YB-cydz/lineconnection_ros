@@ -14,6 +14,8 @@ setup(
         ('share/' + package_name, ['package.xml']),
         (os.path.join('share', package_name, 'launch'),
          glob('launch/*.launch.py')),
+        (os.path.join('share', package_name, 'config'),
+         glob('config/*.yaml')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -29,6 +31,7 @@ setup(
             'grab_node = planner.grab_node:main',
             'joint_state_relay = planner.joint_state_relay:main',
             'trajectory_executor = planner.trajectory_executor:main',
+            'arm_init_node = planner.arm_init_node:main',
         ],
     },
 )

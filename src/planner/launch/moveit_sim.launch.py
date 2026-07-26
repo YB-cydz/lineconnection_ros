@@ -143,11 +143,8 @@ def generate_launch_description():
         executable="joint_state_relay",
         name="joint_state_relay",
         output="screen",
-        parameters=[{
-            "input_topic": "/sim/joint_states",
-            "output_topic": "/joint_states",
-            "publish_rate": 50.0,
-        }],
+        prefix=_find_python(),
+        parameters=[{"publish_rate": 50.0}],
     )
 
     # ── 6. 轨迹执行器 ───────────────────────────────────────────────
@@ -156,11 +153,8 @@ def generate_launch_description():
         executable="trajectory_executor",
         name="trajectory_executor",
         output="screen",
+        prefix=_find_python(),
         parameters=[{
-            "left_trajectory_topic": "/moveit/left_arm/planned_trajectory",
-            "right_trajectory_topic": "/moveit/right_arm/planned_trajectory",
-            "joint_state_topic": "/sim/joint_states",
-            "command_topic": "/joint_command",
             "execution_rate": LaunchConfiguration("execution_rate"),
         }],
     )
@@ -182,16 +176,7 @@ def generate_launch_description():
         parameters=[{"plan_only": True}],
     )
 
-    # ── 9. 手臂位姿初始化 ───────────────────────────────────────────
-    planner_share = get_package_share_directory("planner")
-    arm_init_node = Node(
-        package="planner",
-        executable="arm_init_node",
-        name="arm_init",
-        output="screen",
-    )
-
-    # ── 10. RViz ──────────────────────────────────────────────────────
+    # ── 9. RViz ──────────────────────────────────────────────────────
     rviz_config = os.path.join(moveit_share, "config", "moveit.rviz")
     rviz_node = Node(
         package="rviz2",
@@ -220,6 +205,5 @@ def generate_launch_description():
         trajectory_executor,
         scene_setup,
         planning_node,
-        arm_init_node,
         rviz_node,
     ])

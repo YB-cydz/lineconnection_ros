@@ -1,0 +1,27 @@
+right_hand:
+  closed:
+    thumb_1: 0.575
+    thumb_2: 0.206
+    thumb_3: 0.366
+    thumb_4: 0.0
+    index_1: 0.582
+    index_2: 0.675
+    middle_1: 0.0
+    middle_2: 0.0
+    ring_1: 0.0
+    ring_2: 0.0
+    little_1: 0.0
+    little_2: 0.0
+  open:
+    thumb_1: 0.0
+    thumb_2: 0.0
+    thumb_3: 0.0
+    thumb_4: 0.0
+    index_1: 0.0
+    index_2: 0.0
+    middle_1: 0.0
+    middle_2: 0.0
+    ring_1: 0.0
+    ring_2: 0.0
+    little_1: 0.0
+    little_2: 0.0

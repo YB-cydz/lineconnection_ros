@@ -1,35 +1,34 @@
 #!/usr/bin/env python3
 """MuJoCo 关节状态中继节点。
 
-将 MuJoCo 仿真发布的 ``msgs/JointState`` 转换为 MoveIt 和
+将 MuJoCo 仿真发布的 5 路拆分子消息聚合为 MoveIt 和
 ``robot_state_publisher`` 需要的 ``sensor_msgs/JointState``。
 
 订阅:
-    /sim/joint_states (msgs/JointState) — MuJoCo 原始关节状态
+    /sim/joint_states/body        (BodyJoints)
+    /sim/joint_states/left_arm    (ArmJoints)
+    /sim/joint_states/right_arm   (ArmJoints)
+    /sim/joint_states/left_hand   (HandJoints)
+    /sim/joint_states/right_hand  (HandJoints)
 
 发布:
     /joint_states (sensor_msgs/JointState) — 扁平化的关节名+位置数组
 
 参数:
-    input_topic   (string, 默认 "/sim/joint_states")
-    output_topic  (string, 默认 "/joint_states")
-    publish_rate  (float,  默认 50.0 Hz)
+    publish_rate  (float, 默认 50.0 Hz)
 """
-
-import threading
 
 from sensor_msgs.msg import JointState as SensorJointState
 import rclpy
 from rclpy.node import Node
 
-from msgs.msg import JointState as MsgsJointState
+from msgs.msg import BodyJoints, ArmJoints, HandJoints
 
 
 # ── 关节消息字段 → 实际关节名称映射 ──────────────────────────────
-# 与 sim/joint.py 中的映射表保持同步。
-# 此处内联定义以避免 import sim.joint → 间接依赖 mujoco。
+# 与 sim/joint.py 保持同步。
 
-BODY_MSG_FIELDS = [  # msg attribute name → actual joint name
+BODY_MSG_FIELDS = [
     ("first_leg_pitch",   "first_leg_pitch_joint"),
     ("second_leg_pitch",  "second_leg_pitch_joint"),
     ("waist_pitch",       "waist_pitch_joint"),
@@ -66,116 +65,96 @@ HAND_MSG_FIELDS = [
 
 
 def _build_joint_name_list():
-    """从 sim/joint.py 的映射表构建完整的 41 关节名列表（与 MuJoCo 顺序一致）。"""
     names = []
-
-    # Body (7)
     for _, jname in BODY_MSG_FIELDS:
         names.append(jname)
-
-    # Left arm (7)
     for _, jname_tpl in ARM_MSG_FIELDS:
         names.append(jname_tpl.format(side="l"))
-
-    # Right arm (7)
     for _, jname_tpl in ARM_MSG_FIELDS:
         names.append(jname_tpl.format(side="r"))
-
-    # Left hand (12)
     for _, jname_tpl in HAND_MSG_FIELDS:
         names.append(jname_tpl.format(side="left"))
-
-    # Right hand (12)
     for _, jname_tpl in HAND_MSG_FIELDS:
         names.append(jname_tpl.format(side="right"))
-
     return names
 
 
-def _extract_positions(msg: MsgsJointState):
-    """从 msgs/JointState 提取所有关节位置为扁平列表。"""
-    positions = []
-
-    # Body
-    for attr, _ in BODY_MSG_FIELDS:
-        positions.append(float(getattr(msg.body, attr, 0.0)))
-
-    # Left arm
-    for attr, _ in ARM_MSG_FIELDS:
-        positions.append(float(getattr(msg.left_arm, attr, 0.0)))
-
-    # Right arm
-    for attr, _ in ARM_MSG_FIELDS:
-        positions.append(float(getattr(msg.right_arm, attr, 0.0)))
-
-    # Left hand
-    for attr, _ in HAND_MSG_FIELDS:
-        positions.append(float(getattr(msg.left_hand, attr, 0.0)))
-
-    # Right hand
-    for attr, _ in HAND_MSG_FIELDS:
-        positions.append(float(getattr(msg.right_hand, attr, 0.0)))
-
-    return positions
-
-
 class JointStateRelay(Node):
-    """将 msgs/JointState 转换为 sensor_msgs/JointState 并转发。"""
+    """聚合 5 路拆分状态 → sensor_msgs/JointState。"""
 
     def __init__(self):
         super().__init__("joint_state_relay")
 
-        # 参数
-        self.declare_parameter("input_topic", "/sim/joint_states")
-        self.declare_parameter("output_topic", "/joint_states")
         self.declare_parameter("publish_rate", 50.0)
-
-        input_topic = self.get_parameter("input_topic").value
-        output_topic = self.get_parameter("output_topic").value
         publish_rate = self.get_parameter("publish_rate").value
 
-        # 关节名列表（只构建一次）
         self._joint_names = _build_joint_name_list()
-        self._lock = threading.Lock()
-        self._latest: MsgsJointState | None = None
 
-        # 订阅 MuJoCo 原始状态
-        self._sub = self.create_subscription(
-            MsgsJointState, input_topic, self._on_state, 10,
-        )
+        # ── 缓存各组件最新状态 ──
+        self._body: BodyJoints | None = None
+        self._left_arm: ArmJoints | None = None
+        self._right_arm: ArmJoints | None = None
+        self._left_hand: HandJoints | None = None
+        self._right_hand: HandJoints | None = None
 
-        # 发布 sensor_msgs/JointState
-        self._pub = self.create_publisher(SensorJointState, output_topic, 10)
+        # ── 订阅 5 路 ──
+        self._sub_body = self.create_subscription(
+            BodyJoints, "/sim/joint_states/body",
+            lambda m: setattr(self, "_body", m), 10)
+        self._sub_left_arm = self.create_subscription(
+            ArmJoints, "/sim/joint_states/left_arm",
+            lambda m: setattr(self, "_left_arm", m), 10)
+        self._sub_right_arm = self.create_subscription(
+            ArmJoints, "/sim/joint_states/right_arm",
+            lambda m: setattr(self, "_right_arm", m), 10)
+        self._sub_left_hand = self.create_subscription(
+            HandJoints, "/sim/joint_states/left_hand",
+            lambda m: setattr(self, "_left_hand", m), 10)
+        self._sub_right_hand = self.create_subscription(
+            HandJoints, "/sim/joint_states/right_hand",
+            lambda m: setattr(self, "_right_hand", m), 10)
 
-        # 定时转换发布
+        # ── 发布聚合状态 ──
+        self._pub = self.create_publisher(SensorJointState, "/joint_states", 10)
         period = 1.0 / publish_rate
         self._timer = self.create_timer(period, self._publish)
 
         self.get_logger().info(
-            f"关节状态中继已就绪 | {input_topic} -> {output_topic} "
+            f"关节状态中继已就绪 | 5 路 -> /joint_states "
             f"({publish_rate} Hz, {len(self._joint_names)} 关节)"
         )
 
-    def _on_state(self, msg: MsgsJointState):
-        """缓存最新状态。"""
-        with self._lock:
-            self._latest = msg
+    def _extract_positions(self) -> list[float] | None:
+        """从 5 路缓存中提取所有关节位置。任一组件未就绪则返回 None。"""
+        if any(x is None for x in (
+            self._body, self._left_arm, self._right_arm,
+            self._left_hand, self._right_hand,
+        )):
+            return None
+
+        positions = []
+        for attr, _ in BODY_MSG_FIELDS:
+            positions.append(float(getattr(self._body, attr, 0.0)))
+        for attr, _ in ARM_MSG_FIELDS:
+            positions.append(float(getattr(self._left_arm, attr, 0.0)))
+        for attr, _ in ARM_MSG_FIELDS:
+            positions.append(float(getattr(self._right_arm, attr, 0.0)))
+        for attr, _ in HAND_MSG_FIELDS:
+            positions.append(float(getattr(self._left_hand, attr, 0.0)))
+        for attr, _ in HAND_MSG_FIELDS:
+            positions.append(float(getattr(self._right_hand, attr, 0.0)))
+        return positions
 
     def _publish(self):
-        """定时转换并发布。"""
-        with self._lock:
-            msg = self._latest
-
-        if msg is None:
+        positions = self._extract_positions()
+        if positions is None:
             return
 
         out = SensorJointState()
         out.header.stamp = self.get_clock().now().to_msg()
         out.header.frame_id = ""
         out.name = self._joint_names
-        out.position = _extract_positions(msg)
-        # velocity 和 effort 留空，move_group/robot_state_publisher 不需要
-
+        out.position = positions
         self._pub.publish(out)
 
 

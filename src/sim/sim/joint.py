@@ -2,36 +2,35 @@
 """
 关节控制器（由 SimNode 持有的普通类，不再是独立 ROS 2 节点）
 ============================================================
-订阅 /joint_command (msgs/JointState)，写入 MuJoCo data.qpos。
-发布 /joint_states  (msgs/JointState)，读取当前 data.qpos。
 
-消息共用 msgs/JointState:
-    JointState
-     ├─ body        (BodyJoints)  — 头腰部 7 关节
-     ├─ left_arm    (ArmJoints)   — 左臂 7 关节
-     ├─ right_arm   (ArmJoints)   — 右臂 7 关节
-     ├─ left_hand   (HandJoints)  — 左手 12 关节
-     └─ right_hand  (HandJoints)  — 右手 12 关节
+将指令和状态拆分为 5 个独立话题，各组件可独立控制/监听。
 
-参数 (通过 SimNode 声明):
-    joint_state_rate  - 关节状态发布频率 Hz (默认: 50)
+指令（→ MuJoCo data.qpos）:
+    /joint_command/body        (BodyJoints)
+    /joint_command/left_arm    (ArmJoints)
+    /joint_command/right_arm   (ArmJoints)
+    /joint_command/left_hand   (HandJoints)
+    /joint_command/right_hand  (HandJoints)
+
+状态（← MuJoCo data.qpos）:
+    /sim/joint_states/body        (BodyJoints)
+    /sim/joint_states/left_arm    (ArmJoints)
+    /sim/joint_states/right_arm   (ArmJoints)
+    /sim/joint_states/left_hand   (HandJoints)
+    /sim/joint_states/right_hand  (HandJoints)
 """
 
 import numpy as np
 import mujoco
 
-# ── 自定义消息 (需先 colcon build msgs) ──────────────
-try:
-    from msgs.msg import JointState, BodyJoints, ArmJoints, HandJoints
-except ImportError:
-    JointState = None  # type: ignore
+from msgs.msg import BodyJoints, ArmJoints, HandJoints
 
 
 # ============================================================
 # 消息字段 → 实际关节名称映射
 # ============================================================
 
-BODY_MSG_FIELDS = [  # msg attribute name → actual joint name
+BODY_MSG_FIELDS = [
     ("first_leg_pitch",   "first_leg_pitch_joint"),
     ("second_leg_pitch",  "second_leg_pitch_joint"),
     ("waist_pitch",       "waist_pitch_joint"),
@@ -68,59 +67,61 @@ HAND_MSG_FIELDS = [
 
 
 class JointController:
-    """关节指令接收 + 状态发布器（普通类，由 SimNode 持有）
-
-    订阅 /joint_command → 写入 MuJoCo data.qpos
-    发布 /joint_states  ← 读取 MuJoCo data.qpos
-    不持有锁 —— 约定只通过本类的订阅回调写入角度。
-    """
+    """订阅 5 路指令 → 写入 MuJoCo qpos；读取 qpos → 发布 5 路状态。"""
 
     def __init__(self, model, data, node):
-        """
-        Args:
-            model: MuJoCo MjModel
-            data:  MuJoCo MjData
-            node:  rclpy.node.Node — 用于创建 sub / pub / timer
-        """
-        if JointState is None:
-            node.get_logger().error(
-                "msgs 未安装! 请先编译:\n"
-                "  cd ~/ros2ws && colcon build --packages-select msgs\n"
-                "  source install/setup.bash"
-            )
-            raise ImportError("msgs")
-
         self._model = model
         self._data  = data
         self._node  = node
 
-        # 构建 joint name → (qpos_addr, dof_addr, range) 映射 (只做一次)
+        # 关节映射 (name → (qpos_addr, dof_addr, lo, hi))
         self._joint_info: dict[str, tuple[int, int, float, float]] = {}
         self._build_joint_map()
 
-        # 参数: 关节状态发布频率
+        # 参数
         node.declare_parameter("joint_state_rate", 50)
         state_rate = node.get_parameter("joint_state_rate").value
 
-        # 订阅 /joint_command
-        self._sub = node.create_subscription(
-            JointState, "/joint_command", self._on_joint_command, 10,
-        )
+        # ── 指令订阅 (5 路) ──
+        self._sub_body = node.create_subscription(
+            BodyJoints, "/joint_command/body",
+            self._write_body, 10)
+        self._sub_left_arm = node.create_subscription(
+            ArmJoints, "/joint_command/left_arm",
+            lambda m: self._write_arm(m, "l"), 10)
+        self._sub_right_arm = node.create_subscription(
+            ArmJoints, "/joint_command/right_arm",
+            lambda m: self._write_arm(m, "r"), 10)
+        self._sub_left_hand = node.create_subscription(
+            HandJoints, "/joint_command/left_hand",
+            lambda m: self._write_hand(m, "left"), 10)
+        self._sub_right_hand = node.create_subscription(
+            HandJoints, "/joint_command/right_hand",
+            lambda m: self._write_hand(m, "right"), 10)
 
-        # 发布 /joint_states
-        self._pub = node.create_publisher(JointState, "/sim/joint_states", 10)
+        # ── 状态发布 (5 路) ──
+        self._pub_body = node.create_publisher(
+            BodyJoints, "/sim/joint_states/body", 10)
+        self._pub_left_arm = node.create_publisher(
+            ArmJoints, "/sim/joint_states/left_arm", 10)
+        self._pub_right_arm = node.create_publisher(
+            ArmJoints, "/sim/joint_states/right_arm", 10)
+        self._pub_left_hand = node.create_publisher(
+            HandJoints, "/sim/joint_states/left_hand", 10)
+        self._pub_right_hand = node.create_publisher(
+            HandJoints, "/sim/joint_states/right_hand", 10)
+
+        # 定时发布
         period = 1.0 / state_rate
         self._timer = node.create_timer(period, self._publish_joint_state)
 
         node.get_logger().info(
-            f"关节控制器已就绪 | "
-            f"订阅: /joint_command | 发布: /joint_states ({state_rate} Hz)"
+            f"关节控制器已就绪 | 5 路指令入, 5 路状态出 ({state_rate} Hz)"
         )
 
-    # ---- 关节映射 ----
+    # ── 关节映射 ──
 
     def _build_joint_map(self):
-        """遍历 model 中所有铰链关节，建立 name → (qpos_addr, dof_addr, lo, hi)"""
         for jnt_id in range(self._model.njnt):
             name = mujoco.mj_id2name(self._model, mujoco.mjtObj.mjOBJ_JOINT, jnt_id)
             if name is None:
@@ -133,18 +134,15 @@ class JointController:
             hi = float(self._model.jnt_range[jnt_id][1])
             self._joint_info[name] = (qpos_addr, dof_addr, lo, hi)
 
-    # ---- 读写 data.qpos ----
+    # ── 读写 data.qpos ──
 
     def _read_joint(self, name: str) -> float:
-        """读取 data.qpos 中指定关节的当前角度"""
         info = self._joint_info.get(name)
         if info is None:
             return 0.0
-        qpos_addr = info[0]
-        return float(self._data.qpos[qpos_addr])
+        return float(self._data.qpos[info[0]])
 
     def _write_joint(self, name: str, angle: float):
-        """直接写入 data.qpos"""
         info = self._joint_info.get(name)
         if info is None:
             return
@@ -152,85 +150,53 @@ class JointController:
         clamped = float(np.clip(angle, lo, hi))
         self._data.qpos[qpos_addr] = clamped
         self._data.qvel[dof_addr]  = 0.0
-        # 同步 ctrl 防止 actuator 反驱
         act_id = mujoco.mj_name2id(self._model, mujoco.mjtObj.mjOBJ_ACTUATOR, name)
         if act_id >= 0:
             self._data.ctrl[act_id] = clamped
 
-    # ---- 构造消息 ----
+    # ── 指令写入 ──
 
-    def _build_joint_state_msg(self):
-        """从当前 data.qpos 构造 JointState 消息"""
-        msg = JointState()
-
-        # Body
-        msg.body = BodyJoints()
+    def _write_body(self, msg: BodyJoints):
         for attr, jname in BODY_MSG_FIELDS:
-            setattr(msg.body, attr, self._read_joint(jname))
+            self._write_joint(jname, getattr(msg, attr, 0.0))
 
-        # Left arm
-        msg.left_arm = ArmJoints()
-        for attr, jname_tpl in ARM_MSG_FIELDS:
-            setattr(msg.left_arm, attr,
-                    self._read_joint(jname_tpl.format(side="l")))
-
-        # Right arm
-        msg.right_arm = ArmJoints()
-        for attr, jname_tpl in ARM_MSG_FIELDS:
-            setattr(msg.right_arm, attr,
-                    self._read_joint(jname_tpl.format(side="r")))
-
-        # Left hand
-        msg.left_hand = HandJoints()
-        for attr, jname_tpl in HAND_MSG_FIELDS:
-            setattr(msg.left_hand, attr,
-                    self._read_joint(jname_tpl.format(side="left")))
-
-        # Right hand
-        msg.right_hand = HandJoints()
-        for attr, jname_tpl in HAND_MSG_FIELDS:
-            setattr(msg.right_hand, attr,
-                    self._read_joint(jname_tpl.format(side="right")))
-
-        return msg
-
-    # ---- 回调 ----
-
-    def _on_joint_command(self, msg):
-        """收到 JointState 指令 → 直接写入 data.qpos"""
-        # Body (头腰部)
-        for attr, jname in BODY_MSG_FIELDS:
-            self._write_joint(jname, getattr(msg.body, attr, 0.0))
-
-        # Left arm
+    def _write_arm(self, msg: ArmJoints, side: str):
         for attr, jname_tpl in ARM_MSG_FIELDS:
             self._write_joint(
-                jname_tpl.format(side="l"),
-                getattr(msg.left_arm, attr, 0.0),
+                jname_tpl.format(side=side),
+                getattr(msg, attr, 0.0),
             )
 
-        # Right arm
-        for attr, jname_tpl in ARM_MSG_FIELDS:
-            self._write_joint(
-                jname_tpl.format(side="r"),
-                getattr(msg.right_arm, attr, 0.0),
-            )
-
-        # Left hand
+    def _write_hand(self, msg: HandJoints, side: str):
         for attr, jname_tpl in HAND_MSG_FIELDS:
             self._write_joint(
-                jname_tpl.format(side="left"),
-                getattr(msg.left_hand, attr, 0.0),
+                jname_tpl.format(side=side),
+                getattr(msg, attr, 0.0),
             )
 
-        # Right hand
-        for attr, jname_tpl in HAND_MSG_FIELDS:
-            self._write_joint(
-                jname_tpl.format(side="right"),
-                getattr(msg.right_hand, attr, 0.0),
-            )
+    # ── 状态发布 ──
 
     def _publish_joint_state(self):
-        """定时发布当前关节角度到 /joint_states"""
-        msg = self._build_joint_state_msg()
-        self._pub.publish(msg)
+        self._pub_body.publish(self._build_body_msg())
+        self._pub_left_arm.publish(self._build_arm_msg("l"))
+        self._pub_right_arm.publish(self._build_arm_msg("r"))
+        self._pub_left_hand.publish(self._build_hand_msg("left"))
+        self._pub_right_hand.publish(self._build_hand_msg("right"))
+
+    def _build_body_msg(self) -> BodyJoints:
+        msg = BodyJoints()
+        for attr, jname in BODY_MSG_FIELDS:
+            setattr(msg, attr, self._read_joint(jname))
+        return msg
+
+    def _build_arm_msg(self, side: str) -> ArmJoints:
+        msg = ArmJoints()
+        for attr, jname_tpl in ARM_MSG_FIELDS:
+            setattr(msg, attr, self._read_joint(jname_tpl.format(side=side)))
+        return msg
+
+    def _build_hand_msg(self, side: str) -> HandJoints:
+        msg = HandJoints()
+        for attr, jname_tpl in HAND_MSG_FIELDS:
+            setattr(msg, attr, self._read_joint(jname_tpl.format(side=side)))
+        return msg

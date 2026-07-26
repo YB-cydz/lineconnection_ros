@@ -86,5 +86,26 @@ moveit+mujoco测试
 source install/setup.bash
 ros2 launch planner moveit_sim.launch.py
 ```
+```
+source install/setup.bash
+ros2 run testall ee_pose_test
+```
 moveit+mujoco测试时可以在rviz里点击plan&execute直接在mujoco完成规划运动到目标位姿，也可以发布话题规划。
 ![imgs/planner.png](imgs/planner.png)
+  
+手臂位姿初始化(先启动moveit+mujoco测试)
+```
+source install/setup.bash
+ros2 run planner arm_init_node
+```
+
+手部抓取动作
+```
+source install/setup.bash
+ros2 run planner grab_node
+```
+```
+source install/setup.bash
+ros2 run testall hand_state_test
+```
+![imgs/motion.png](imgs/motion.png)

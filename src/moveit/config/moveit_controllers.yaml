@@ -4,14 +4,14 @@ moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControll
 
 moveit_simple_controller_manager:
   controller_names:
-    - moveit_left_arm_controller
-    - moveit_right_arm_controller
+    - left_arm_controller
+    - right_arm_controller
     - moveit_left_hand_controller
     - moveit_right_hand_controller
     - moveit_head_controller
     - moveit_trunk_controller
 
-  moveit_left_arm_controller:
+  left_arm_controller:
     type: FollowJointTrajectory
     action_ns: follow_joint_trajectory
     default: true
@@ -23,7 +23,7 @@ moveit_simple_controller_manager:
       - elbow_yaw_l_joint
       - wrist_pitch_l_joint
       - wrist_roll_l_joint
-  moveit_right_arm_controller:
+  right_arm_controller:
     type: FollowJointTrajectory
     action_ns: follow_joint_trajectory
     default: true

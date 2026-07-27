@@ -92,6 +92,12 @@ ros2 run testall ee_pose_test
 ```
 moveit+mujoco测试时可以在rviz里点击plan&execute直接在mujoco完成规划运动到目标位姿，也可以发布话题规划。
 ![imgs/planner.png](imgs/planner.png)
+
+MoveIt2 直接规划测试（不通过话题，直接调用 `pymoveit2.MoveIt2` 规划并执行），支持关节空间和笛卡尔空间两种模式：
+```
+source install/setup.bash
+ros2 run testall moveit_test
+```
   
 手臂位姿初始化(先启动moveit+mujoco测试)
 ```

@@ -22,6 +22,8 @@ import mujoco
 from mujoco import viewer as mujoco_viewer
 import rclpy
 from rclpy.node import Node
+import yaml
+from ament_index_python.packages import get_package_share_directory
 
 from sim.camera import DepthRenderer, CameraPublisher
 from sim.joint import JointController
@@ -44,15 +46,47 @@ class SimNode(Node):
     def __init__(self):
         super().__init__("sim_node")
 
-        # 声明参数
-        self.declare_parameter("model_path", "")
-        self.declare_parameter("physics_rate", 500)
-        self.declare_parameter("gui", True)
-        self.declare_parameter("camera_name", "head_rgbd")
-        self.declare_parameter("camera_width", 640)
-        self.declare_parameter("camera_height", 480)
-        self.declare_parameter("depth_near", 0.2)
-        self.declare_parameter("depth_far", 3.0)
+        # ---- 从 YAML 加载参数默认值 ----
+        sim_share = get_package_share_directory("sim")
+        yaml_path = os.path.join(sim_share, "config", "sim_params.yaml")
+        yaml_params = {}
+        if os.path.exists(yaml_path):
+            with open(yaml_path, "r") as f:
+                yaml_params = yaml.safe_load(f) or {}
+            self.get_logger().info(f"已加载配置文件: {yaml_path}")
+        else:
+            self.get_logger().warn(f"配置文件不存在: {yaml_path}，使用内置默认值")
+
+        # 声明所有参数（优先使用 YAML 值，回退到内置默认值）
+        # --- 仿真核心 ---
+        self.declare_parameter("model_path",
+            yaml_params.get("model_path", ""))
+        self.declare_parameter("physics_rate",
+            yaml_params.get("physics_rate", 500))
+        self.declare_parameter("gui",
+            yaml_params.get("gui", True))
+
+        # --- 摄像头 ---
+        self.declare_parameter("camera_name",
+            yaml_params.get("camera_name", "head_rgbd"))
+        self.declare_parameter("camera_width",
+            yaml_params.get("camera_width", 640))
+        self.declare_parameter("camera_height",
+            yaml_params.get("camera_height", 480))
+        self.declare_parameter("depth_near",
+            yaml_params.get("depth_near", 0.2))
+        self.declare_parameter("depth_far",
+            yaml_params.get("depth_far", 3.0))
+        self.declare_parameter("publish_rate",
+            yaml_params.get("publish_rate", 30))
+        self.declare_parameter("frame_id",
+            yaml_params.get("frame_id", "head_rgbd"))
+        self.declare_parameter("display",
+            yaml_params.get("display", True))
+
+        # --- 关节状态 ---
+        self.declare_parameter("joint_state_rate",
+            yaml_params.get("joint_state_rate", 50))
 
         model_path    = self.get_parameter("model_path").value
         physics_rate  = self.get_parameter("physics_rate").value
@@ -65,8 +99,12 @@ class SimNode(Node):
 
         # ---- 加载模型 ----
         if not model_path:
-            self.get_logger().error("请设置 model_path 参数!")
-            raise ValueError("model_path 未设置")
+            # 默认路径：workspace 根目录下的 robot_model/scene_with_robot.xml
+            ws_root = os.path.abspath(
+                os.path.join(sim_share, "..", "..", "..", "..")
+            )
+            model_path = os.path.join(ws_root, "robot_model", "scene_with_robot.xml")
+            self.get_logger().info(f"未指定模型路径，使用默认: {model_path}")
         if not os.path.exists(model_path):
             self.get_logger().error(f"模型文件不存在: {model_path}")
             self.get_logger().error("请先运行: python3 src/convert/merge_scene.py")

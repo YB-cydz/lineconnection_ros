@@ -127,11 +127,7 @@ class CameraPublisher:
         self._renderer = renderer
         self._node     = node
 
-        # 参数
-        node.declare_parameter("publish_rate", 30)
-        node.declare_parameter("frame_id", "head_rgbd")
-        node.declare_parameter("display", True)
-
+        # 参数（已由 SimNode 统一从 YAML 声明，此处直接读取）
         publish_rate   = node.get_parameter("publish_rate").value
         self._frame_id = node.get_parameter("frame_id").value
         self._display  = node.get_parameter("display").value

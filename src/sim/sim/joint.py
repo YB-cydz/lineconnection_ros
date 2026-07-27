@@ -78,8 +78,7 @@ class JointController:
         self._joint_info: dict[str, tuple[int, int, float, float]] = {}
         self._build_joint_map()
 
-        # 参数
-        node.declare_parameter("joint_state_rate", 50)
+        # 参数（已由 SimNode 统一从 YAML 声明，此处直接读取）
         state_rate = node.get_parameter("joint_state_rate").value
 
         # ── 指令订阅 (5 路) ──

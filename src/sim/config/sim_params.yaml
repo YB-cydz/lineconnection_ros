@@ -1,0 +1,26 @@
+# MuJoCo 仿真参数配置
+# 由 sim_node 通过 get_package_share_directory("sim") 自行读取
+# model_path 为空字符串时自动解析为 workspace 根目录下的 robot_model/scene_with_robot.xml
+
+model_path: ""
+
+# 物理仿真频率 (Hz)
+physics_rate: 500
+
+# MuJoCo 图形界面
+gui: true
+
+# 摄像头参数
+camera_name: "head_rgbd"
+camera_width: 640
+camera_height: 480
+depth_near: 0.2
+depth_far: 3.0
+
+# 摄像头发布频率 (Hz) 与显示
+publish_rate: 30
+frame_id: "head_rgbd"
+display: true
+
+# 关节状态发布频率 (Hz)
+joint_state_rate: 50

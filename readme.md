@@ -109,3 +109,24 @@ source install/setup.bash
 ros2 run testall hand_state_test
 ```
 ![imgs/motion.png](imgs/motion.png)
+
+### 强化学习 (SAC)
+
+使用 SAC (Soft Actor-Critic) 训练双臂机器人完成 USB-A 线缆插入充电头任务。RL 输出末端位姿增量，经 MoveIt IK 求解（带碰撞检测）后由底层执行。奖励函数包含接近、抓取、对齐、插入、平滑、掉落、碰撞 7 个分量，参数可在 `config/reward_params.yaml` 中调整。
+
+**Reward 测试工具**（手动操作验证奖励函数）：
+```bash
+ros2 launch rl rl_test.launch.py
+```
+
+**训练**（无 GUI，快速）：
+```bash
+ros2 launch rl rl_train.launch.py gui:=false rviz:=false
+```
+
+**可视化训练**（MuJoCo GUI + 实时 reward 曲线）：
+```bash
+ros2 launch rl rl_vis.launch.py
+```
+
+奖励参数调优：编辑 `src/rl/config/reward_params.yaml` 后运行测试工具并按 `Ctrl+R` 热加载。

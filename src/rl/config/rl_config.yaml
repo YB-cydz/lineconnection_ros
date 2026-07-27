@@ -1,0 +1,45 @@
+# ============================================================
+# 强化学习训练配置
+# ============================================================
+
+# ── 环境 ──
+env:
+  control_rate: 10            # RL 控制频率 Hz
+  max_episode_steps: 200      # 最大步数（20秒 @10Hz）
+  camera_width: 84            # 图像 resize 宽度
+  camera_height: 84            # 图像 resize 高度
+  target_charger: "charger_00" # 目标任务：充电头
+  target_cable: "cable_00"    # 目标任务：线缆
+  action_scale_pos: 0.03      # EE 位置增量范围 (m)
+  action_scale_rot: 0.1       # EE 旋转增量范围 (rad)
+  ik_timeout: 0.1             # IK 等待超时 (秒)
+  plan_fail_penalty: -5.0     # 规划失败惩罚值（鼓励输出可达目标）
+
+# ── SAC 代理 ──
+sac:
+  learning_rate: 0.0003
+  buffer_size: 200000
+  learning_starts: 1000
+  batch_size: 256
+  tau: 0.005
+  gamma: 0.99
+  train_freq: 4
+  gradient_steps: 1
+  ent_coef: "auto"
+  target_entropy: "auto"
+  policy_kwargs:
+    net_arch:
+      pi: [256, 128]
+      qf: [256, 128]
+    features_dim: 256
+    image_latent_dim: 512
+
+# ── 训练 ──
+train:
+  total_timesteps: 2000000
+  checkpoint_freq: 50000
+  summary_every: 10           # 每 N 回合打印训练摘要
+  log_dir: "models/tensorboard"
+
+# ── 设备 ──
+device: "cuda"                # "cuda" 或 "cpu"

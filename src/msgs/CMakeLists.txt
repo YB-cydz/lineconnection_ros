@@ -13,6 +13,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/ArmJoints.msg"
   "msg/HandJoints.msg"
   "msg/JointState.msg"
+  "msg/SceneObjects.msg"
+  "msg/ContactForces.msg"
   DEPENDENCIES
 )
 

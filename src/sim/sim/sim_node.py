@@ -25,6 +25,10 @@ from rclpy.node import Node
 
 from sim.camera import DepthRenderer, CameraPublisher
 from sim.joint import JointController
+from sim.object_publisher import ObjectPublisher
+from sim.contact_publisher import ContactPublisher
+
+from std_srvs.srv import Trigger
 
 
 class SimNode(Node):
@@ -94,6 +98,18 @@ class SimNode(Node):
         # ---- 摄像头发布器 ----
         self.camera_pub = CameraPublisher(self.model, self.data, self.renderer, self)
 
+        # ---- 物体位姿发布器 ----
+        self.object_pub = ObjectPublisher(self.model, self.data, self)
+
+        # ---- 接触力发布器 ----
+        self.contact_pub = ContactPublisher(self.model, self.data, self)
+
+        # ---- 场景重置服务 ----
+        self._initial_qpos = self.data.qpos.copy()
+        self._initial_qvel = self.data.qvel.copy()
+        self._reset_srv = self.create_service(
+            Trigger, "/sim/reset", self._on_reset)
+
         # ---- 物理步进定时器 ----
         period = 1.0 / physics_rate
         self._timer = self.create_timer(period, self._physics_step)
@@ -110,6 +126,20 @@ class SimNode(Node):
             f"{physics_rate} Hz | camera={camera_name} fov={fov_msg} "
             f"{camera_width}x{camera_height}"
         )
+
+    # ---- 场景重置 ----
+
+    def _on_reset(self, request, response):
+        """重置 MuJoCo 仿真到初始状态。"""
+        self.data.qpos[:] = self._initial_qpos
+        self.data.qvel[:] = self._initial_qvel
+        self.data.time = 0.0
+        mujoco.mj_forward(self.model, self.data)
+        self._step_counter = 0
+        self.get_logger().info("场景已重置")
+        response.success = True
+        response.message = "场景已重置到初始状态"
+        return response
 
     # ---- 物理步进 ----
 

@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: tianyi2_urdf
+    relative_path: urdf/tianyi2.0_urdf_with_hands.urdf
+  srdf:
+    relative_path: config/tianyi2.0_complete.srdf
+  package_settings:
+    author_name: SYi777
+    author_email: jyh1621839418@163.com
+    generated_timestamp: 1784465059

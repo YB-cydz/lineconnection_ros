@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-抓握手部控制节点
+手势控制节点
 ================
 订阅手部状态话题 (0=打开, 1=闭合), 独立控制右手手指关节,
 发布到 /joint_command/right_hand。
 
-只发布右手手部指令，不影响其他组件。
-手部关节角度从 ``config/grab_hand_poses.yaml`` 读取。
+只发布右手手部指令，不影响其他组件，以后也可以扩展左手的手势。
+手部关节角度从 ``config/gesture_poses.yaml`` 读取。
 """
 
 import os
@@ -22,14 +22,15 @@ from msgs.msg import HandJoints
 
 def _load_hand_config() -> dict:
     planner_share = get_package_share_directory("planner")
-    yaml_path = os.path.join(planner_share, "config", "grab_hand_poses.yaml")
+    yaml_path = os.path.join(planner_share, "config", "gesture_poses.yaml")
     with open(yaml_path, "r") as f:
         config = yaml.safe_load(f)
     return config["right_hand"]
 
 
-class GrabNode(Node):
-    """抓握手部控制节点
+
+class GestureNode(Node):
+    """手势控制节点
 
     订阅:
       /hand_state  (Int8) — 0=打开, 1=闭合
@@ -39,7 +40,7 @@ class GrabNode(Node):
     """
 
     def __init__(self):
-        super().__init__("grab_node")
+        super().__init__("gesture_node")
 
         hand_config = _load_hand_config()
         self._closed_positions: dict[str, float] = hand_config["closed"]
@@ -55,7 +56,7 @@ class GrabNode(Node):
         self._pub_hand = self.create_publisher(
             HandJoints, "/joint_command/right_hand", 10)
 
-        self.get_logger().info("抓握节点已就绪, 等待手部状态...")
+        self.get_logger().info("手势节点已就绪, 等待手部状态...")
 
     def _on_hand_state(self, msg: Int8):
         if msg.data == 0:
@@ -77,7 +78,7 @@ class GrabNode(Node):
 
 def main(args=None):
     rclpy.init(args=args)
-    node = GrabNode()
+    node = GestureNode()
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

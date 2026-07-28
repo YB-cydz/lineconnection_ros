@@ -14,6 +14,7 @@ RL 环境在每次 reset 时调用此服务重新初始化手臂位姿。
 
 import os
 
+from ament_index_python.packages import get_package_share_directory
 from geometry_msgs.msg import Pose, PoseStamped, Point, Quaternion
 from std_srvs.srv import Trigger
 import rclpy
@@ -27,24 +28,9 @@ class ArmInitNode(Node):
     def __init__(self):
         super().__init__("arm_init")
 
-        # 默认配置文件路径（多项回退）
-        this_file = os.path.abspath(__file__)
-        default_config = ""
-        for p in [
-            # 1. 源码目录（__file__ → .../build/planner/planner → ws/src/planner/config/）
-            os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
-                os.path.dirname(this_file)))), "src", "planner", "config",
-                "arm_init_poses.yaml"),
-            # 2. ament share 目录
-            os.path.join(
-                os.path.dirname(os.path.dirname(this_file)),
-                "share", "planner", "config", "arm_init_poses.yaml"),
-        ]:
-            if os.path.exists(p):
-                default_config = p
-                break
-        if not default_config:
-            self.get_logger().error(f"找不到 arm_init_poses.yaml! (file={this_file})")
+        # 通过 ament index 定位配置文件（不以 __file__ 推算）
+        default_config = os.path.join(
+            get_package_share_directory("planner"), "config", "arm_init_poses.yaml")
         self.declare_parameter("config_file", default_config)
         self.declare_parameter("delay_s", 3.0)
 

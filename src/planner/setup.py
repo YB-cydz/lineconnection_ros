@@ -28,7 +28,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'grab_node = planner.grab_node:main',
+            'gesture_node = planner.gesture_node:main',
             'arm_init_node = planner.arm_init_node:main',
         ],
     },

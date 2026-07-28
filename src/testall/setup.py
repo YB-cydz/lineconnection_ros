@@ -26,9 +26,8 @@ setup(
     entry_points={
         'console_scripts': [
             'joint_control_test = testall.joint_control_test:main',
-            'ee_pose_test = testall.ee_pose_test:main',
-            'hand_state_test = testall.hand_state_test:main',
             'moveit_test = testall.moveit_test:main',
+            'gesture_test = testall.gesture_test:main',
         ],
     },
 )

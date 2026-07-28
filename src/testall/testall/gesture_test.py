@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-手部状态交互测试
-=================
-终端交互式控制右手抓握，发布 /hand_state (Int8)。
+手势控制交互测试
+===============
+终端交互式控制右手抓握，发布 /gesture_state (Int8)。
 
 用法:
-    ros2 run testall hand_state_test
+    ros2 run testall gesture_test
 
 命令:
     open / 0      打开右手
@@ -22,19 +22,19 @@ import rclpy
 from rclpy.node import Node
 
 
-class HandStateTest(Node):
+class GestureTest(Node):
     """交互式手部状态发布节点"""
 
     def __init__(self):
-        super().__init__("hand_state_test")
-        self._pub = self.create_publisher(Int8, "/hand_state", 10)
+        super().__init__("gesture_test")
+        self._pub = self.create_publisher(Int8, "/gesture_state", 10)
         self.get_logger().info("手部状态测试已就绪, 输入 help 查看命令")
 
     def publish(self, state: int):
         msg = Int8(data=state)
         self._pub.publish(msg)
         name = "闭合" if state == 1 else "打开"
-        self.get_logger().info(f"/hand_state={state} ({name})")
+        self.get_logger().info(f"/gesture_state={state} ({name})")
         print(f"  右手 → {name}")
 
     @staticmethod
@@ -48,7 +48,7 @@ class HandStateTest(Node):
 """)
 
 
-def spin_thread(node: HandStateTest, stop_event: threading.Event):
+def spin_thread(node: GestureTest, stop_event: threading.Event):
     executor = rclpy.executors.SingleThreadedExecutor()
     executor.add_node(node)
     while not stop_event.is_set():
@@ -58,7 +58,7 @@ def spin_thread(node: HandStateTest, stop_event: threading.Event):
 
 def main(args=None):
     rclpy.init(args=args)
-    node = HandStateTest()
+    node = GestureTest()
     stop = threading.Event()
     thread = threading.Thread(target=spin_thread, args=(node, stop), daemon=True)
     thread.start()

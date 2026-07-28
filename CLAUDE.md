@@ -23,10 +23,10 @@
 |----|------|------|
 | `msgs` | CMake | 自定义 ROS 消息：`JointState`（含 BodyJoints/ArmJoints/HandJoints 子消息） |
 | `sim` | Python | MuJoCo 仿真引擎：加载 MJCF、物理循环、关节控制、RGB-D 相机 |
-| `moveit` | Python | MoveIt2 规划器：RViz 独立演示、话题驱动规划（MoveGroup action）、场景障碍物 |
-| `planner` | Python | 桥接层：`joint_state_relay`（5路状态→`/joint_states`）、`trajectory_executor`（JointTrajectory→臂部指令，含 FollowJointTrajectory action server）、`grab_node`（手部控制）、`arm_init_node`（双臂初始化位姿） |
+| `moveit` | CMake | MoveIt2 规划器：话题驱动规划（`plan_node` → MoveGroup action）、场景障碍物（`scene_objects_node`）、RViz 可视化 |
+| `planner` | Python | 桥接层：`joint_state_relay`（5路状态→`/joint_states`）、`trajectory_executor`（JointTrajectory→臂部指令，含 FollowJointTrajectory action server）、`grab_node`（手部控制）、`arm_init_node`（双臂初始化位姿）、`bridge_node`（MuJoCo↔MoveIt 双向桥接） |
 | `convert` | Python | 离线工具：URDF↔MJCF 转换、场景+机器人合并 |
-| `testall` | Python | 测试脚本：`joint_control_test`（关节控制）、`ee_pose_test`（末端位姿）、`hand_state_test`（手部状态） |
+| `testall` | Python | 测试脚本：`joint_control_test`（关节控制）、`moveit_test`（末端位姿→MoveIt）、`gesture_test`（手部状态） |
 | `rl` | — | 强化学习（待实现） |
 
 包间依赖：`msgs` ← `sim` ← `planner`，`moveit` 独立（依赖外部 moveit_msgs/tianyi2_urdf）。`planner` 桥接 `sim` ↔ `moveit`，不修改两边的内部逻辑。
@@ -57,15 +57,14 @@
 
 ### MoveIt 规划话题
 
-- `/moveit/<left_arm|right_arm>/target_pose` (`PoseStamped`) — 目标末端位姿
-- `/moveit/<arm>/planned_trajectory` (`JointTrajectory`) — 规划结果
-- `/moveit/<arm>/plan_status` (`String`) — 执行状态
-- `<arm>_controller/follow_joint_trajectory` — MoveIt 调用轨迹执行的 action，由 `trajectory_executor` 提供
+- `left_arm/target_pose`, `right_arm/target_pose` (`PoseStamped`) — 双臂末端目标位姿，由 `arm_init_node` 发布，`plan_node` 订阅后转为 MoveGroup action
+- `/collision_object` (`CollisionObject`) — 场景障碍物，由 `scene_objects_node` 发布
+- `<arm>_controller/follow_joint_trajectory` — MoveIt 调用轨迹执行的 action，由 ros2_control `joint_trajectory_controller` 提供
 
 ### 其他
 
 - `/camera/rgb`, `/camera/depth`, `/camera/camera_info` — 头部 RGB-D 相机输出
-- `/hand_state` (`Int8`) — 手部开合控制（0=开，1=闭），由 `grab_node` 订阅
+- `/gesture_state` (`Int8`) — 手部开合控制（0=开，1=闭），由 `gesture_node` 订阅
 
 ## 关键文件
 
@@ -73,7 +72,9 @@
 - 机器人 MJCF：`robot_model/tianyi2_with_camera.xml`
 - 自定义消息定义：`src/msgs/msg/` 目录
 - 关节名映射表：`src/sim/sim/joint.py` 中的 `BODY_MSG_FIELDS`/`ARM_MSG_FIELDS`/`HAND_MSG_FIELDS`，`src/planner/planner/joint_state_relay.py` 中有同步副本
-- YAML 配置：`src/planner/config/arm_init_poses.yaml`（双臂初始化位姿）、`src/planner/config/grab_hand_poses.yaml`（手部关节角度）
+- YAML 配置：`src/planner/config/arm_init_poses.yaml`（双臂初始化位姿）、`src/planner/config/grab_hand_poses.yaml`（手部关节角度）、`src/moveit/config/scene_objects.yaml`（场景障碍物）
+- MoveIt 脚本：`src/moveit/scripts/plan_node.py`（话题→MoveGroup action）、`src/moveit/scripts/scene_objects_node.py`（障碍物发布）
+- MoveIt 启动：`src/moveit/launch/plan.launch.py`（move_group + ros2_control + RViz + plan_node + scene_objects）
 
 ## 构建与启动
 
@@ -87,15 +88,15 @@ source install/setup.bash
 
 - 场景准备：`python3 src/convert/merge_scene.py`
 - 独立仿真：`ros2 launch sim sim.launch.py`
-- 独立 MoveIt：`ros2 launch moveit moveit_demo.launch.py`
+- 独立 MoveIt：`ros2 launch moveit plan.launch.py`
 - 联合运行：`ros2 launch planner moveit_sim.launch.py`
 
 ### 测试节点
 
 ```bash
 ros2 run testall joint_control_test    # 交互式关节控制
-ros2 run testall ee_pose_test          # 交互式末端位姿发布
-ros2 run testall hand_state_test       # 交互式手部状态控制
+ros2 run testall moveit_test          # 交互式 MoveIt 目标位姿发布
+ros2 run testall gesture_test         # 交互式手部状态控制
 ros2 run planner arm_init_node         # 双臂初始化（自动发布预设位姿）
 ```
 

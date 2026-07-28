@@ -33,7 +33,7 @@ class GestureNode(Node):
     """手势控制节点
 
     订阅:
-      /hand_state  (Int8) — 0=打开, 1=闭合
+      /gesture_state  (Int8) — 0=打开, 1=闭合
 
     发布:
       /joint_command/right_hand  (HandJoints) — 右手手指关节指令
@@ -52,13 +52,13 @@ class GestureNode(Node):
         )
 
         self._sub_hand = self.create_subscription(
-            Int8, "/hand_state", self._on_hand_state, 10)
+            Int8, "/gesture_state", self._on_gesture_state, 10)
         self._pub_hand = self.create_publisher(
             HandJoints, "/joint_command/right_hand", 10)
 
         self.get_logger().info("手势节点已就绪, 等待手部状态...")
 
-    def _on_hand_state(self, msg: Int8):
+    def _on_gesture_state(self, msg: Int8):
         if msg.data == 0:
             self.get_logger().info("手部状态: 打开")
             self._publish_hand(closed=False)

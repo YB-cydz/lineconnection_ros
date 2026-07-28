@@ -1,0 +1,9 @@
+# 规划场景静态障碍物配置。
+# scene_objects_node 启动时读取此文件，向 MoveIt 发布障碍物。
+planning_frame: "base"
+objects:
+  table:
+    type: box
+    dimensions: [0.8, 1.2, 0.75]   # x, y, z (m)
+    position: [0.8, 0.0, 0.375]     # x, y, z (m)
+    orientation: [0.0, 0.0, 0.0, 1.0]  # x, y, z, w

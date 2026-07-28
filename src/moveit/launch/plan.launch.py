@@ -97,6 +97,14 @@ def generate_launch_description():
     ld.add_action(left_arm_controller_spawner)
     ld.add_action(right_arm_controller_spawner)
 
+    scene_objects_node = Node(
+        package="moveit",
+        executable="scene_objects_node.py",
+        name="scene_objects_node",
+        output=log_path,
+    )
+    ld.add_action(scene_objects_node)
+
     # RViz: 可视化
     rviz_config = os.path.join(moveit_share, "config", "moveit.rviz")
     rviz_node = Node(

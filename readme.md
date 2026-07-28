@@ -76,21 +76,22 @@ ros2 run testall joint_control_test
 
 ### 规划器
 从一个简单的逆解改为使用moveit2,moveit效果可以在rviz中独立演示，也可以桥接入mujoco，桥接节点将/sim/joint_states转化为moveit需要的/joint_states，/moveit/arm/planned_trajectory转化为/joint_command控制仿真
-moveit测试
+
+moveit独立测试（仅 RViz，不连仿真）
 ```
 source install/setup.bash
-ros2 launch moveit moveit_demo.launch.py
+ros2 launch moveit demo.launch.py
 ```
-moveit+mujoco测试
-```
-source install/setup.bash
-ros2 launch planner moveit_sim.launch.py
-```
+
+moveit+mujoco联合启动（一键启动仿真 + MoveIt + 桥接 + 手臂初始化 + 手势控制）
 ```
 source install/setup.bash
-ros2 run testall ee_pose_test
+ros2 launch planner moveit_sim.launch.py           # 完整启动（含 RViz）
+ros2 launch planner moveit_sim.launch.py rviz:=false  # 无 RViz（训练用）
 ```
-moveit+mujoco测试时可以在rviz里点击plan&execute直接在mujoco完成规划运动到目标位姿，也可以发布话题规划。
+  
+```
+也可以在 RViz 里直接点击 Plan & Execute 规划运动到目标位姿。
 ![imgs/planner.png](imgs/planner.png)
 
 MoveIt2 直接规划测试（不通过话题，直接调用 `pymoveit2.MoveIt2` 规划并执行），支持关节空间和笛卡尔空间两种模式：
@@ -99,22 +100,33 @@ source install/setup.bash
 ros2 run testall moveit_test
 ```
   
-手臂位姿初始化(先启动moveit+mujoco测试)
+手臂位姿初始化（由 moveit_sim 联合启动自动运行，也可单独启动）
 ```
 source install/setup.bash
 ros2 run planner arm_init_node
 ```
 
-手部抓取动作
+手部抓取动作（同上，由 moveit_sim 联合启动自动运行）
 ```
 source install/setup.bash
-ros2 run planner grab_node
+ros2 run planner gesture_node
 ```
 ```
 source install/setup.bash
 ros2 run testall hand_state_test
 ```
 ![imgs/motion.png](imgs/motion.png)
+
+### 桥接节点
+
+`bridge_node` 负责打通 MuJoCo 仿真与 MoveIt/RViz 之间的数据链路，替代 `ros2_control` mock 硬件。功能分为两部分：
+
+1. **状态同步**：订阅 5 路 `/sim/joint_states/*` 自定义话题，聚合为 40 关节的标准 `/joint_states`（`sensor_msgs/JointState`），供 `robot_state_publisher` 更新 TF，使 RViz 中机器人跟随仿真姿态。
+2. **轨迹执行**：提供 `left_arm_controller/follow_joint_trajectory` 和 `right_arm_controller/follow_joint_trajectory` 两个 action server，接收 MoveIt 规划结果后线性插值，逐点发布到 `/joint_command/<arm>` 驱动仿真手臂。
+
+```bash
+ros2 run planner bridge_node
+```
 
 ### 强化学习 (SAC)
 

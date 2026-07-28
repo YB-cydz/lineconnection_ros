@@ -32,15 +32,12 @@ class ArmInitNode(Node):
         default_config = os.path.join(
             get_package_share_directory("planner"), "config", "arm_init_poses.yaml")
         self.declare_parameter("config_file", default_config)
-        self.declare_parameter("delay_s", 3.0)
 
         # 从 YAML 加载位姿并声明参数
         config_file = self.get_parameter("config_file").value
         with open(config_file, "r") as f:
             config = yaml.safe_load(f)
         params = config["arm_init"]["ros__parameters"]
-        self._delay_s = float(params.get("delay_s",
-                              self.get_parameter("delay_s").value))
         for key in ["left_pos_x", "left_pos_y", "left_pos_z",
                     "left_rot_x", "left_rot_y", "left_rot_z", "left_rot_w",
                     "right_pos_x", "right_pos_y", "right_pos_z",
@@ -53,11 +50,10 @@ class ArmInitNode(Node):
         self._pub_right = self.create_publisher(
             PoseStamped, "right_arm/target_pose", 10)
 
-        # ── 启动时自动执行一次 ──
-        self._timer = self.create_timer(self._delay_s, self._publish_and_stop)
+        # ── 启动时立即发布一次（延时由 launch 层控制）──
+        self._timer = self.create_timer(0.0, self._publish_and_stop)
         self.get_logger().info(
-            f"手臂初始化节点已就绪，{self._delay_s}s 后自动发布 | "
-            f"服务: /arm_init/trigger")
+            "手臂初始化节点已就绪 | 服务: /arm_init/trigger")
 
         # ── 触发服务（RL reset 时调用）──
         self._srv = self.create_service(
@@ -96,10 +92,10 @@ class ArmInitNode(Node):
                 f"[{side}] 目标位姿: ({p.x:.3f}, {p.y:.3f}, {p.z:.3f})")
 
     def _publish_and_stop(self):
-        """启动时延迟发布一次后销毁定时器。"""
+        """启动时发布一次后销毁定时器。"""
         self._publish_targets()
         self._timer.cancel()
-        self.get_logger().info("双臂初始化位姿已发布（启动时）")
+        self.get_logger().info("双臂初始化位姿已发布")
 
     # ── 服务回调 ──
 

@@ -207,13 +207,13 @@
 <!-- ========== 地面 ========== -->
 <!-- ============================================================
          桌子 (FIXED)
-         桌面 1.2m×0.8m×0.05m, 顶面高度 z=0.75m
+         桌面 1.2m×0.8m×0.04m, 顶面高度 z=0.75m
          四条腿: 圆柱, 直径0.05m, 长度0.70m
          ============================================================ -->
     <body name="table" pos="0 0 0">
       <!-- 桌面 -->
       <geom name="table_top" class="table_top"
-            size="0.6 0.4 0.04" pos="0 0 0.71"/>
+            size="0.6 0.4 0.02" pos="0 0 0.71"/>
 
       <!-- 四条桌腿 -->
       <geom name="leg_pp" class="table_leg" pos=" 0.5  0.3 0.35"/>
@@ -230,7 +230,7 @@
 <!-- ============================================================ -->
 
     <!-- ===== 插座主体 ===== -->
-    <body name="usb_socket" pos="-0.20000 0.0000 0.75750">
+    <body name="usb_socket" pos="-0.20000 0.0000 0.73750">
       <geom name="socket_block" type="box"
             size="0.11875 0.03625 0.00750"
             rgba="0.25 0.25 0.3 1" contype="1" conaffinity="1"/>
@@ -550,7 +550,7 @@
     </body><!-- usb_socket -->
 
     <!-- ===== USB Cable 00 ===== -->
-    <body name="cable_00" pos="0.48000 0.12000 0.75200" quat="1 0 0 0">
+    <body name="cable_00" pos="0.48000 0.12000 0.73000" quat="1 0 0 0">
       <joint name="cable_00_root" type="free"/>
       <!-- USB-A plug metal shell (12mm depth) -->
       <geom name="usb_a_00_top" class="usb_a_metal"
@@ -608,7 +608,7 @@
     </body><!-- cable_00 -->
 
     <!-- ===== USB Cable 01 ===== -->
-    <body name="cable_01" pos="0.48000 0.10000 0.75200" quat="1 0 0 0">
+    <body name="cable_01" pos="0.48000 0.10000 0.73000" quat="1 0 0 0">
       <joint name="cable_01_root" type="free"/>
       <!-- USB-A plug metal shell (12mm depth) -->
       <geom name="usb_a_01_top" class="usb_a_metal"
@@ -666,7 +666,7 @@
     </body><!-- cable_01 -->
 
     <!-- ===== USB Cable 02 ===== -->
-    <body name="cable_02" pos="0.48000 0.08000 0.75200" quat="1 0 0 0">
+    <body name="cable_02" pos="0.48000 0.08000 0.73000" quat="1 0 0 0">
       <joint name="cable_02_root" type="free"/>
       <!-- USB-A plug metal shell (12mm depth) -->
       <geom name="usb_a_02_top" class="usb_a_metal"
@@ -724,7 +724,7 @@
     </body><!-- cable_02 -->
 
     <!-- ===== USB Cable 03 ===== -->
-    <body name="cable_03" pos="0.48000 0.06000 0.75200" quat="1 0 0 0">
+    <body name="cable_03" pos="0.48000 0.06000 0.73000" quat="1 0 0 0">
       <joint name="cable_03_root" type="free"/>
       <!-- USB-A plug metal shell (12mm depth) -->
       <geom name="usb_a_03_top" class="usb_a_metal"
@@ -782,7 +782,7 @@
     </body><!-- cable_03 -->
 
     <!-- ===== USB Cable 04 ===== -->
-    <body name="cable_04" pos="0.48000 0.04000 0.75200" quat="1 0 0 0">
+    <body name="cable_04" pos="0.48000 0.04000 0.73000" quat="1 0 0 0">
       <joint name="cable_04_root" type="free"/>
       <!-- USB-A plug metal shell (12mm depth) -->
       <geom name="usb_a_04_top" class="usb_a_metal"
@@ -840,7 +840,7 @@
     </body><!-- cable_04 -->
 
     <!-- ===== USB Cable 05 ===== -->
-    <body name="cable_05" pos="0.48000 0.02000 0.75200" quat="1 0 0 0">
+    <body name="cable_05" pos="0.48000 0.02000 0.73000" quat="1 0 0 0">
       <joint name="cable_05_root" type="free"/>
       <!-- USB-A plug metal shell (12mm depth) -->
       <geom name="usb_a_05_top" class="usb_a_metal"
@@ -898,7 +898,7 @@
     </body><!-- cable_05 -->
 
     <!-- ===== USB Cable 06 ===== -->
-    <body name="cable_06" pos="0.48000 0.00000 0.75200" quat="1 0 0 0">
+    <body name="cable_06" pos="0.48000 0.00000 0.73000" quat="1 0 0 0">
       <joint name="cable_06_root" type="free"/>
       <!-- USB-A plug metal shell (12mm depth) -->
       <geom name="usb_a_06_top" class="usb_a_metal"
@@ -956,7 +956,7 @@
     </body><!-- cable_06 -->
 
     <!-- ===== USB Cable 07 ===== -->
-    <body name="cable_07" pos="0.48000 -0.02000 0.75200" quat="1 0 0 0">
+    <body name="cable_07" pos="0.48000 -0.02000 0.73000" quat="1 0 0 0">
       <joint name="cable_07_root" type="free"/>
       <!-- USB-A plug metal shell (12mm depth) -->
       <geom name="usb_a_07_top" class="usb_a_metal"

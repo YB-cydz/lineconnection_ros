@@ -888,16 +888,4 @@
     <disable_collisions link1="wrist_pitch_r_link" link2="wrist_roll_l_link" reason="Never"/>
     <disable_collisions link1="wrist_pitch_r_link" link2="wrist_roll_r_link" reason="Adjacent"/>
     <disable_collisions link1="wrist_roll_l_link" link2="wrist_roll_r_link" reason="Never"/>
-    <!-- Flange collision groups -->
-    <disable_collisions link1="left_flange_link" link2="L_base_link" reason="Adjacent"/>
-    <disable_collisions link1="left_flange_link" link2="left_tcp_link" reason="Adjacent"/>
-    <disable_collisions link1="left_flange_link" link2="wrist_roll_l_link" reason="Never"/>
-    <disable_collisions link1="left_flange_link" link2="wrist_pitch_l_link" reason="Never"/>
-    <disable_collisions link1="left_flange_link" link2="elbow_pitch_l_link" reason="Never"/>
-    <disable_collisions link1="right_flange_link" link2="R_base_link" reason="Adjacent"/>
-    <disable_collisions link1="right_flange_link" link2="right_tcp_link" reason="Adjacent"/>
-    <disable_collisions link1="right_flange_link" link2="wrist_roll_r_link" reason="Never"/>
-    <disable_collisions link1="right_flange_link" link2="wrist_pitch_r_link" reason="Never"/>
-    <disable_collisions link1="right_flange_link" link2="elbow_pitch_r_link" reason="Never"/>
-    <disable_collisions link1="left_flange_link" link2="right_flange_link" reason="Never"/>
 </robot>

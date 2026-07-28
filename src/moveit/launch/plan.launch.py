@@ -16,8 +16,10 @@ from moveit_configs_utils.launches import generate_demo_launch
 from ament_index_python.packages import get_package_share_directory
 import os
 
+log_path = "log" # "screen" or "log"
 
 def generate_launch_description():
+    
     moveit_share = get_package_share_directory("moveit")
 
     moveit_config = (
@@ -49,7 +51,7 @@ def generate_launch_description():
     move_group_node = Node(
         package="moveit_ros_move_group",
         executable="move_group",
-        output="screen",
+        output=log_path,
         parameters=[moveit_config.to_dict()],
     )
     ld.add_action(move_group_node)
@@ -59,7 +61,7 @@ def generate_launch_description():
         package="robot_state_publisher",
         executable="robot_state_publisher",
         name="robot_state_publisher",
-        output="both",
+        output=log_path,
         parameters=[moveit_config.robot_description],
     )
     ld.add_action(robot_state_publisher)
@@ -71,7 +73,7 @@ def generate_launch_description():
         executable="ros2_control_node",
         parameters=[moveit_config.robot_description, ros2_controllers_path],
         remappings=[("/controller_manager/robot_description", "/robot_description")],
-        output="screen",
+        output=log_path,
     )
     ld.add_action(ros2_control_node)
     # 控制器启动器
@@ -101,7 +103,7 @@ def generate_launch_description():
         package="rviz2",
         executable="rviz2",
         name="rviz2",
-        output="log",
+        output=log_path,
         arguments=["-d", rviz_config],
         parameters=[
             moveit_config.robot_description,
@@ -111,5 +113,15 @@ def generate_launch_description():
         ],
     )
     ld.add_action(rviz_node)
+
+    # plan_node: 订阅目标位姿，转化为 MoveGroup action 并发送
+    plan_node = Node(
+        package="moveit",
+        executable="plan_node.py",
+        name="plan_node",
+        output=log_path,
+        # parameters=[moveit_config.to_dict()],
+    )
+    ld.add_action(plan_node)
     
     return ld

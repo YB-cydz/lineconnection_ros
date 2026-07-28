@@ -2,7 +2,7 @@
 """手臂位姿初始化节点。
 
 启动后延迟等待系统就绪，发布预设的左右臂末端目标位姿到
-``/moveit/<arm>/target_pose``，由 ``planning_node`` 触发规划执行。
+``left_arm/target_pose`` / ``right_arm/target_pose``，由 ``plan_node`` 触发规划执行。
 
 同时提供 ``/arm_init/trigger`` 服务（std_srvs/Trigger），
 RL 环境在每次 reset 时调用此服务重新初始化手臂位姿。
@@ -63,9 +63,9 @@ class ArmInitNode(Node):
 
         # ── 发布器 ──
         self._pub_left = self.create_publisher(
-            PoseStamped, "/moveit/left_arm/target_pose", 10)
+            PoseStamped, "left_arm/target_pose", 10)
         self._pub_right = self.create_publisher(
-            PoseStamped, "/moveit/right_arm/target_pose", 10)
+            PoseStamped, "right_arm/target_pose", 10)
 
         # ── 启动时自动执行一次 ──
         self._timer = self.create_timer(self._delay_s, self._publish_and_stop)

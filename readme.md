@@ -82,6 +82,24 @@ moveit独立测试（仅 RViz，不连仿真）
 source install/setup.bash
 ros2 launch moveit demo.launch.py
 ```
+  
+手臂位姿初始化
+```
+source install/setup.bash
+ros2 run planner arm_init_node
+```
+
+### 桥接节点
+
+`bridge_node` 负责打通 MuJoCo 仿真与 MoveIt/RViz 之间的数据链路，替代 `ros2_control` mock 硬件。
+
+### IK 快速求解节点
+
+`ik_node` 是一个轻量级逆运动学求解器，专为强化学习训练设计。与 MoveIt 规划链路不同，它通过加载 MuJoCo 模型直接在本地进行运动学计算（不跑物理仿真），省去 MoveGroup action 的 IPC 开销。
+```
+source install/setup.bash
+ros2 launch planner ik_sim.launch.py
+```
 
 moveit+mujoco联合启动（一键启动仿真 + MoveIt + 桥接 + 手臂初始化 + 手势控制）
 ```
@@ -94,18 +112,6 @@ ros2 launch planner moveit_sim.launch.py rviz:=false  # 无 RViz（训练用）
 也可以在 RViz 里直接点击 Plan & Execute 规划运动到目标位姿。
 ![imgs/planner.png](imgs/planner.png)
 
-MoveIt2 直接规划测试（不通过话题，直接调用 `pymoveit2.MoveIt2` 规划并执行），支持关节空间和笛卡尔空间两种模式：
-```
-source install/setup.bash
-ros2 run testall moveit_test
-```
-  
-手臂位姿初始化（由 moveit_sim 联合启动自动运行，也可单独启动）
-```
-source install/setup.bash
-ros2 run planner arm_init_node
-```
-
 手部抓取动作（同上，由 moveit_sim 联合启动自动运行）
 ```
 source install/setup.bash
@@ -116,35 +122,3 @@ source install/setup.bash
 ros2 run testall hand_state_test
 ```
 ![imgs/motion.png](imgs/motion.png)
-
-### 桥接节点
-
-`bridge_node` 负责打通 MuJoCo 仿真与 MoveIt/RViz 之间的数据链路，替代 `ros2_control` mock 硬件。功能分为两部分：
-
-1. **状态同步**：订阅 5 路 `/sim/joint_states/*` 自定义话题，聚合为 40 关节的标准 `/joint_states`（`sensor_msgs/JointState`），供 `robot_state_publisher` 更新 TF，使 RViz 中机器人跟随仿真姿态。
-2. **轨迹执行**：提供 `left_arm_controller/follow_joint_trajectory` 和 `right_arm_controller/follow_joint_trajectory` 两个 action server，接收 MoveIt 规划结果后线性插值，逐点发布到 `/joint_command/<arm>` 驱动仿真手臂。
-
-```bash
-ros2 run planner bridge_node
-```
-
-### 强化学习 (SAC)
-
-使用 SAC (Soft Actor-Critic) 训练双臂机器人完成 USB-A 线缆插入充电头任务。RL 输出末端位姿增量，经 MoveIt IK 求解（带碰撞检测）后由底层执行。奖励函数包含接近、抓取、对齐、插入、平滑、掉落、碰撞 7 个分量，参数可在 `config/reward_params.yaml` 中调整。
-
-**Reward 测试工具**（手动操作验证奖励函数）：
-```bash
-ros2 launch rl rl_test.launch.py
-```
-
-**训练**（无 GUI，快速）：
-```bash
-ros2 launch rl rl_train.launch.py gui:=false rviz:=false
-```
-
-**可视化训练**（MuJoCo GUI + 实时 reward 曲线）：
-```bash
-ros2 launch rl rl_vis.launch.py
-```
-
-奖励参数调优：编辑 `src/rl/config/reward_params.yaml` 后运行测试工具并按 `Ctrl+R` 热加载。

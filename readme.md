@@ -123,6 +123,23 @@ ros2 run testall hand_state_test
 ```
 ![imgs/motion.png](imgs/motion.png)
 
+### 遥操作
+
+`tele_node` 集成相机采集 / YOLO 人体关键点检测 / 坐标变换，将操作者手臂动作映射为机器人末端目标位姿，发布到 `left_arm/target_pose` 和 `right_arm/target_pose`。支持实时相机和录制视频回放两种模式，可保存遥操作数据为 CSV。
+
+- **相机实时模式（ik_node 求解）：** 用 MuJoCo DLS 逆运动学直接求解关节角，低延迟
+- **视频回放 + MoveIt 规划模式：** 用 MoveIt2 规划链路（plan_node → MoveGroup → bridge_node）替代 ik_node，利用 OMPL 运动规划避免关节限位和碰撞
+
+```bash
+source install/setup.bash
+# 相机实时 + ik_node
+ros2 launch tele teleop.launch.py
+# 视频回放 + ik_node
+ros2 launch tele teleop_video.launch.py video_prefix:=/path/to/tele_rec_xxx
+# 视频回放 + MoveIt 规划（推荐用于数据收集回放）
+ros2 launch tele teleop_moveit_video.launch.py video_prefix:=/path/to/tele_rec_xxx
+```
+
 ### 真实机器人状态中继
 
 `bodyctrl_msgs` 包定义真实机器人电机状态消息（`MotorStatus`/`MotorStatusMsg`），不含 IDL，仅依赖 `std_msgs`。`tianyi` 包中的 `real_robot_relay` 节点订阅 6 路真实机器人话题（头部/腰部/手臂/腿部/左右手），将电机 ID 按 `MotorName` 枚举映射为 URDF 关节名，聚合成标准 `sensor_msgs/JointState` 发布到 `/joint_states`，驱动 RViz 中机器人模型跟随真实机器人运动。

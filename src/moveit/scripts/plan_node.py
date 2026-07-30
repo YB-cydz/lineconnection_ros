@@ -13,7 +13,8 @@ plan + execute（plan_only=false）。
     velocity_scaling  (double, 默认 0.1)  — 速度缩放因子
     accel_scaling     (double, 默认 0.1)  — 加速度缩放因子
     planner_id        (string, 默认 "")   — 规划器 ID（空=使用默认）
-    orientation_tol   (double, 默认 0.1)  — 朝向容差 (rad)
+    allowed_planning_time (double, 默认 0.1) — 单次规划超时 (s)
+    orientation_tol       (double, 默认 0.1) — 朝向容差 (rad)
 """
 
 import rclpy
@@ -142,6 +143,8 @@ class PlanNode(Node):
         goal.request.goal_constraints = [
             _make_goal_constraints(msg, cfg["link"], orientation_tol),
         ]
+
+        goal.request.allowed_planning_time = 0.1
 
         goal.planning_options.plan_only = False
         goal.planning_options.look_around = False

@@ -19,20 +19,12 @@
         /joint_command/left_arm   (ArmJoints)  — 左臂关节指令
         /joint_command/right_arm  (ArmJoints)  — 右臂关节指令
 
-参数:
-    max_delta        (double, 默认 0.1)   — 每步关节角变化上限 (rad)
-    damping          (double, 默认 0.1)   — DLS 阻尼因子
-    max_iterations   (int, 默认 50)       — IK 迭代次数上限
-    tolerance_pos    (double, 默认 0.001) — 位置收敛阈值 (m)
-    tolerance_ori    (double, 默认 0.01)  — 朝向收敛阈值 (rad)
-    nullspace_gain   (double, 默认 0.05)  — 零空间拉回当前姿态的强度
-    position_gain    (double, 默认 1.0)   — 位置误差增益
-    orientation_gain (double, 默认 0.5)   — 朝向误差增益
-"""
+参数从 config/ik_node_params.yaml 读取。"""
 
 import os
 import numpy as np
 import mujoco
+import yaml
 
 from ament_index_python.packages import get_package_share_directory
 from geometry_msgs.msg import PoseStamped
@@ -135,15 +127,21 @@ class IKNode(Node):
         }
         self._state_received = {"left": False, "right": False}
 
-        # ── 参数 ──
-        self.declare_parameter("max_delta", 0.1)
-        self.declare_parameter("damping", 0.1)
-        self.declare_parameter("max_iterations", 50)
-        self.declare_parameter("tolerance_pos", 0.001)
-        self.declare_parameter("tolerance_ori", 0.01)
-        self.declare_parameter("nullspace_gain", 0.05)
-        self.declare_parameter("position_gain", 1.0)
-        self.declare_parameter("orientation_gain", 0.5)
+        # ── 从 YAML 加载参数 ──
+        config_path = os.path.join(
+            get_package_share_directory("planner"),
+            "config", "ik_node_params.yaml")
+        with open(config_path, "r") as f:
+            config = yaml.safe_load(f)
+        params = config["ik_node"]["ros__parameters"]
+        self._max_delta = float(params["max_delta"])
+        self._damping = float(params["damping"])
+        self._max_iterations = int(params["max_iterations"])
+        self._tolerance_pos = float(params["tolerance_pos"])
+        self._tolerance_ori = float(params["tolerance_ori"])
+        self._nullspace_gain = float(params["nullspace_gain"])
+        self._position_gain = float(params["position_gain"])
+        self._orientation_gain = float(params["orientation_gain"])
 
         # ── 状态订阅 ──
         self._sub_left_state = self.create_subscription(
@@ -292,14 +290,14 @@ class IKNode(Node):
                                 tp.orientation.z, tp.orientation.w],
                                dtype=np.float64)
 
-        max_iter = self.get_parameter("max_iterations").value
-        damping = self.get_parameter("damping").value
-        tol_pos = self.get_parameter("tolerance_pos").value
-        tol_ori = self.get_parameter("tolerance_ori").value
-        max_delta = self.get_parameter("max_delta").value
-        ns_gain = self.get_parameter("nullspace_gain").value
-        k_pos = self.get_parameter("position_gain").value
-        k_ori = self.get_parameter("orientation_gain").value
+        max_iter = self._max_iterations
+        damping = self._damping
+        tol_pos = self._tolerance_pos
+        tol_ori = self._tolerance_ori
+        max_delta = self._max_delta
+        ns_gain = self._nullspace_gain
+        k_pos = self._position_gain
+        k_ori = self._orientation_gain
 
         q0 = q.copy()   # 起始姿态，用于零空间约束
 

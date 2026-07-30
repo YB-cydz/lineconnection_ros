@@ -8,3 +8,4 @@ MUJOCO_LOG.TXT
 **.mp4
 **.npz
 **.pt
+Log/**

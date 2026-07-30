@@ -1,0 +1,10 @@
+ik_node:
+  ros__parameters:
+    max_delta: 0.01             # 每步关节角变化上限 (rad)
+    damping: 0.5                # DLS 阻尼因子
+    max_iterations: 100         # IK 迭代次数上限
+    tolerance_pos: 0.01        # 位置收敛阈值 (m)
+    tolerance_ori: 0.01         # 朝向收敛阈值 (rad)
+    nullspace_gain: 0.05        # 零空间拉回当前姿态的强度
+    position_gain: 1.0          # 位置误差增益
+    orientation_gain: 0.5       # 朝向误差增益

@@ -191,6 +191,7 @@ class BridgeNode(Node):
         self._exec_timers: dict[str, rclpy.timer.Timer | None] = {}
         self._active_goals: dict[str, object] = {}  # goal_handle per arm key
         self._traj_data: dict[str, dict] = {}  # trajectory data per arm key
+        self._exec_generation: dict[str, int] = {}  # generation counter per arm key
 
         for ctrl_name, cfg in ARM_CONTROLLER_CONFIG.items():
             self._exec_timers[ctrl_name] = None
@@ -289,7 +290,14 @@ class BridgeNode(Node):
         old_goal = self._active_goals.get(ctrl_name)
         self._cancel_execution(ctrl_name)
         if old_goal is not None:
-            old_goal.abort()
+            try:
+                old_goal.abort()
+            except Exception:
+                pass
+
+        # 递增代数，使旧 _exec_step 回调能检测到被抢占
+        gen = self._exec_generation.get(ctrl_name, 0) + 1
+        self._exec_generation[ctrl_name] = gen
 
         # 注册新 goal，状态: ACCEPTED → EXECUTING
         self._active_goals[ctrl_name] = goal_handle
@@ -347,6 +355,7 @@ class BridgeNode(Node):
             "msg_field_names": msg_field_names,
             "n_joints": n_joints,
             "start_wall": self.get_clock().now(),
+            "generation": gen,
         }
 
         # 启动执行定时器
@@ -374,7 +383,6 @@ class BridgeNode(Node):
         timer = self._exec_timers.get(ctrl_name)
         if timer is not None:
             timer.cancel()
-            timer.destroy()
             self._exec_timers[ctrl_name] = None
 
         self._traj_data[ctrl_name] = None
@@ -389,14 +397,25 @@ class BridgeNode(Node):
         if goal_handle is None or traj_data is None:
             self._cancel_execution(ctrl_name)
             if goal_handle is not None:
-                goal_handle.abort()
+                try:
+                    goal_handle.abort()
+                except Exception:
+                    pass
+            return
+
+        # 检测被新 goal 抢占：代数不匹配则静默退出
+        current_gen = self._exec_generation.get(ctrl_name, 0)
+        if traj_data.get("generation", 0) != current_gen:
             return
 
         # 检查取消
         if goal_handle.is_cancel_requested:
             self.get_logger().info(f"[{ctrl_name}] goal 已取消")
             self._cancel_execution(ctrl_name)
-            goal_handle.canceled()
+            try:
+                goal_handle.canceled()
+            except Exception:
+                pass
             return
 
         # 计算已用时间
@@ -416,7 +435,10 @@ class BridgeNode(Node):
             self.get_logger().info(
                 f"[{ctrl_name}] 轨迹执行完成 ({total_dur:.2f}s)")
             self._cancel_execution(ctrl_name)
-            goal_handle.succeed()
+            try:
+                goal_handle.succeed()
+            except Exception:
+                pass
             return
 
         # 线性插值

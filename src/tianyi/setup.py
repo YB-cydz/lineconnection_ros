@@ -1,3 +1,5 @@
+import os
+from glob import glob
 from setuptools import find_packages, setup
 
 package_name = 'tianyi'
@@ -10,12 +12,16 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        (os.path.join('share', package_name, 'launch'),
+         glob('launch/*.launch.py')),
+        (os.path.join('share', package_name, 'config'),
+         glob('config/*.rviz')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='lin',
     maintainer_email='2152685808@qq.com',
-    description='TODO: Package description',
+    description='Real robot relay and RViz visualization for tianyi2.0 humanoid robot',
     license='Apache-2.0',
     extras_require={
         'test': [
@@ -24,6 +30,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'real_robot_relay = tianyi.real_robot_relay:main',
         ],
     },
 )

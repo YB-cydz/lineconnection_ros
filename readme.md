@@ -122,3 +122,17 @@ source install/setup.bash
 ros2 run testall hand_state_test
 ```
 ![imgs/motion.png](imgs/motion.png)
+
+### 真实机器人状态中继
+
+`bodyctrl_msgs` 包定义真实机器人电机状态消息（`MotorStatus`/`MotorStatusMsg`），不含 IDL，仅依赖 `std_msgs`。`tianyi` 包中的 `real_robot_relay` 节点订阅 6 路真实机器人话题（头部/腰部/手臂/腿部/左右手），将电机 ID 按 `MotorName` 枚举映射为 URDF 关节名，聚合成标准 `sensor_msgs/JointState` 发布到 `/joint_states`，驱动 RViz 中机器人模型跟随真实机器人运动。
+
+```bash
+# 构建
+colcon build --symlink-install --packages-select bodyctrl_msgs tianyi
+source install/setup.bash
+
+# 启动 RViz 可视化（需真实机器人数据源）
+ros2 launch tianyi real_robot_rviz.launch.py
+ros2 launch tianyi real_robot_rviz.launch.py rviz:=false  # 仅 relay
+```

@@ -3,3 +3,8 @@ build/**
 install/**
 log/**
 aaa.txt
+MUJOCO_LOG.TXT
+**.csv
+**.mp4
+**.npz
+**.pt

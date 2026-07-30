@@ -138,7 +138,7 @@ class IKNode(Node):
         # ── 参数 ──
         self.declare_parameter("max_delta", 0.1)
         self.declare_parameter("damping", 0.1)
-        self.declare_parameter("max_iterations", 100)
+        self.declare_parameter("max_iterations", 50)
         self.declare_parameter("tolerance_pos", 0.001)
         self.declare_parameter("tolerance_ori", 0.01)
         self.declare_parameter("nullspace_gain", 0.05)

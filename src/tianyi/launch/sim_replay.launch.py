@@ -54,13 +54,13 @@ def generate_launch_description():
     ld.add_action(sim_node)
 
     # ============================================================
-    # virtual_bridge — 回放指令 → 仿真
+    # sim_bridge_node — 回放指令 → 仿真
     # ============================================================
 
     bridge_node = Node(
         package="tianyi",
-        executable="virtual_bridge",
-        name="virtual_bridge",
+        executable="sim_bridge_node",
+        name="sim_bridge_node",
         output="screen",
         prefix=_find_python(),
         parameters=[{"publish_rate": LaunchConfiguration("publish_rate")}],

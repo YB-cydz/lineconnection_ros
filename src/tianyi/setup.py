@@ -33,7 +33,7 @@ setup(
             'robot_relay_node = tianyi.robot_relay_node:main',
             'motion_record_node = tianyi.motion_record_node:main',
             'motion_replay_node = tianyi.motion_replay_node:main',
-            'virtual_bridge = tianyi.virtual_bridge:main',
+            'sim_bridge_node = tianyi.sim_bridge_node:main',
 
         ],
     },

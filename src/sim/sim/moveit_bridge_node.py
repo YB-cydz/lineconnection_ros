@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""
-桥接节点：打通 MuJoCo 仿真 ↔ MoveIt2/RViz
-============================================
+"""moveit_bridge_node.py — MuJoCo 仿真 ↔ MoveIt2/RViz 桥接节点。
 
 两大功能：
   1. 状态同步（sim → /joint_states）
@@ -134,11 +132,11 @@ ARM_CONTROLLER_CONFIG: dict[str, dict] = {
 # BridgeNode
 # ============================================================
 
-class BridgeNode(Node):
-    """桥接节点：仿真状态同步 + 轨迹执行。"""
+class MoveItBridgeNode(Node):
+    """仿真↔MoveIt 桥接节点：状态同步 + 轨迹执行。"""
 
     def __init__(self):
-        super().__init__("bridge_node")
+        super().__init__("moveit_bridge_node")
 
         # Reentrant 回调组：action server 和 timer 可在不同线程并发
         self._cb_group = ReentrantCallbackGroup()
@@ -219,7 +217,7 @@ class BridgeNode(Node):
             )
 
         self.get_logger().info(
-            f"bridge_node 已就绪 | "
+            f"moveit_bridge_node 已就绪 | "
             f"状态同步 5→1 路 @ {state_rate}Hz | "
             f"轨迹执行 @ {exec_rate}Hz | "
             f"{len(self._joint_names)} 个关节"
@@ -502,7 +500,7 @@ class BridgeNode(Node):
 
 def main(args=None):
     rclpy.init(args=args)
-    node = BridgeNode()
+    node = MoveItBridgeNode()
     executor = rclpy.executors.MultiThreadedExecutor()
     executor.add_node(node)
     try:

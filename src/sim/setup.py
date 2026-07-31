@@ -32,6 +32,7 @@ setup(
     entry_points={
         'console_scripts': [
             'sim_node = sim.sim_node:main',
+            'moveit_bridge_node = sim.moveit_bridge_node:main',
         ],
     },
 )

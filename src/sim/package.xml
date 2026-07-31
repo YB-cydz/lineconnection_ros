@@ -12,6 +12,7 @@
   <depend>std_msgs</depend>
   <depend>std_srvs</depend>
   <depend>msgs</depend>
+  <depend>control_msgs</depend>
   <depend>ros2launch</depend>
   <depend>ament_index_python</depend>
 

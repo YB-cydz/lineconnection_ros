@@ -30,7 +30,6 @@ setup(
         'console_scripts': [
             'gesture_node = planner.gesture_node:main',
             'arm_init_node = planner.arm_init_node:main',
-            'bridge_node = planner.bridge_node:main',
             'ik_node = planner.ik_node:main',
         ],
     },

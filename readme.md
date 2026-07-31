@@ -91,13 +91,13 @@ ros2 run planner arm_init_node
 
 ### 桥接节点
 
-`bridge_node` 负责打通 MuJoCo 仿真与 MoveIt/RViz 之间的数据链路，替代 `ros2_control` mock 硬件。
+`moveit_bridge_node` 负责打通 MuJoCo 仿真与 MoveIt/RViz 之间的数据链路，替代 `ros2_control` mock 硬件。
 
 moveit+mujoco联合启动（一键启动仿真 + MoveIt + 桥接 + 手臂初始化 + 手势控制）
 ```
 source install/setup.bash
-ros2 launch planner moveit_sim.launch.py           # 完整启动（含 RViz）
-ros2 launch planner moveit_sim.launch.py rviz:=false  # 无 RViz（训练用）
+ros2 launch sim moveit_sim.launch.py           # 完整启动（含 RViz）
+ros2 launch sim moveit_sim.launch.py rviz:=false  # 无 RViz（训练用）
 ```
   
 也可以在 RViz 里直接点击 Plan & Execute 规划运动到目标位姿。

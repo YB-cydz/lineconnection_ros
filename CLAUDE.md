@@ -24,9 +24,9 @@
 |----|------|------|
 | `msgs` | CMake | 自定义 ROS 消息（`BodyJoints`/`ArmJoints`/`HandJoints`/`JointState`/`SceneObjects`/`ContactForces`）和服务（`srv/Replay.srv`，int8 index → bool success + string message） |
 | `bodyctrl_msgs` | CMake | 真实机器人底层消息定义（`CmdMotorCtrl`/`CmdSetMotorPosition`/`MotorStatusMsg`/`MotorCtrl`/`SetMotorPosition` 等），与机器人端一致 |
-| `sim` | Python | MuJoCo 仿真引擎：加载 MJCF、物理循环、关节控制（5 路指令/状态）、RGB-D 相机 |
+| `sim` | Python | MuJoCo 仿真引擎：加载 MJCF、物理循环、关节控制（5 路指令/状态）、RGB-D 相机；`moveit_bridge_node`（仿真↔MoveIt 双向桥接：状态同步 + FollowJointTrajectory action 轨迹执行） |
 | `moveit` | CMake | MoveIt2 规划器：话题驱动规划（`plan_node` → MoveGroup action）、场景障碍物（`scene_objects_node`）、RViz 可视化 |
-| `planner` | Python | 桥接层：`joint_state_relay`（5路状态→`/joint_states`）、`trajectory_executor`（JointTrajectory→臂部指令，含 FollowJointTrajectory action server）、`grab_node`（手部控制）、`arm_init_node`（双臂初始化位姿）、`bridge_node`（MuJoCo↔MoveIt 双向桥接） |
+| `planner` | Python | 桥接层：`joint_state_relay`（5路状态→`/joint_states`）、`trajectory_executor`（JointTrajectory→臂部指令，含 FollowJointTrajectory action server）、`grab_node`（手部控制）、`arm_init_node`（双臂初始化位姿） |
 | `tianyi` | Python | 真实机器人集成：`robot_relay_node`（状态→`/joint_states`→RViz）、`motion_record_node`（指令录制为 CSV）、`motion_replay_node`（CSV 多文件回放，服务触发）、`virtual_bridge`（回放指令→仿真控制） |
 | `convert` | Python | 离线工具：URDF↔MJCF 转换、场景+机器人合并 |
 | `testall` | Python | 测试脚本：`joint_control_test`（关节控制）、`moveit_test`（末端位姿→MoveIt）、`gesture_test`（手部状态） |
@@ -112,7 +112,9 @@
 - 回放配置（CSV 列表、loop、speed_scale）：`src/tianyi/config/motion_replay.yaml`
 - YAML 配置：`src/planner/config/arm_init_poses.yaml`（双臂初始化位姿）、`src/planner/config/grab_hand_poses.yaml`（手部关节角度）、`src/moveit/config/scene_objects.yaml`（场景障碍物）
 - MoveIt 脚本：`src/moveit/scripts/plan_node.py`（话题→MoveGroup action）、`src/moveit/scripts/scene_objects_node.py`（障碍物发布）
-- MoveIt 启动：`src/moveit/launch/plan.launch.py`（move_group + ros2_control + RViz + plan_node + scene_objects）
+- MoveIt 独立启动：`src/moveit/launch/plan.launch.py`（move_group + ros2_control + RViz + plan_node + scene_objects）
+- 联合启动：`src/sim/launch/moveit_sim.launch.py`（仿真 + MoveIt + 桥接 + 手臂初始化 + 手势控制）
+- 仿真↔MoveIt 桥接：`src/sim/sim/moveit_bridge_node.py`
 - 天轶真实机器人节点：`src/tianyi/tianyi/robot_relay_node.py`（状态→RViz）、`motion_record_node.py`（录制）、`motion_replay_node.py`（回放）、`virtual_bridge.py`（回放→仿真桥接）
 - 天轶启动：`src/tianyi/launch/real_robot_rviz.launch.py`（真实机器人 RViz）、`src/tianyi/launch/sim_replay.launch.py`（仿真+桥接+回放一键启动）
 
@@ -129,7 +131,7 @@ source install/setup.bash
 - 场景准备：`python3 src/convert/merge_scene.py`
 - 独立仿真：`ros2 launch sim sim.launch.py`
 - 独立 MoveIt：`ros2 launch moveit plan.launch.py`
-- 联合运行：`ros2 launch planner moveit_sim.launch.py`
+- 联合运行：`ros2 launch sim moveit_sim.launch.py`
 - 仿真回放：`ros2 launch tianyi sim_replay.launch.py`
 - 真实机器人 RViz：`ros2 launch tianyi real_robot_rviz.launch.py`
 

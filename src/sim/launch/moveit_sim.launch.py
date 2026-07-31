@@ -4,8 +4,8 @@
   1. sim_node        — MuJoCo 物理仿真（含关节控制、相机、物体/接触力发布）
   2. move_group      — MoveIt2 规划器核心
   3. robot_state_publisher — 发布 TF 树
-  4. bridge_node     — 桥接: /sim/joint_states → /joint_states（状态同步）
-                               + FollowJointTrajectory action → /joint_command（轨迹执行）
+  4. moveit_bridge_node — 桥接: /sim/joint_states → /joint_states（状态同步）
+                                    + FollowJointTrajectory action → /joint_command（轨迹执行）
   5. plan_node       — 订阅目标位姿 → MoveGroup action 规划+执行
   6. scene_objects_node — 向 MoveIt 发布场景障碍物
   7. arm_init_node   — 双臂初始化（发布预设末端位姿）
@@ -13,9 +13,9 @@
   9. RViz            — 可视化（可关闭）
 
 用法:
-    ros2 launch planner moveit_sim.launch.py                    # 完整启动
-    ros2 launch planner moveit_sim.launch.py rviz:=false       # 无 RViz
-    ros2 launch planner moveit_sim.launch.py arm_init_delay:=5.0  # 自定义初始化延时
+    ros2 launch sim moveit_sim.launch.py                    # 完整启动
+    ros2 launch sim moveit_sim.launch.py rviz:=false       # 无 RViz
+    ros2 launch sim moveit_sim.launch.py arm_init_delay:=5.0  # 自定义初始化延时
 """
 
 import os
@@ -122,14 +122,14 @@ def generate_launch_description():
     # 桥接节点（替代 ros2_control）
     # ================================================================
 
-    bridge_node = Node(
-        package="planner",
-        executable="bridge_node",
-        name="bridge_node",
+    moveit_bridge_node = Node(
+        package="sim",
+        executable="moveit_bridge_node",
+        name="moveit_bridge_node",
         output="screen",
         prefix=_find_python(),
     )
-    ld.add_action(bridge_node)
+    ld.add_action(moveit_bridge_node)
 
     # ================================================================
     # 规划节点

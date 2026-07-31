@@ -4,13 +4,13 @@
   1. sim_node        — MuJoCo 物理仿真（含关节控制、相机、物体/接触力发布）
   2. move_group      — MoveIt2 规划器核心
   3. robot_state_publisher — 发布 TF 树
-  4. moveit_bridge_node — 桥接: /sim/joint_states → /joint_states（状态同步）
-                                    + FollowJointTrajectory action → /joint_command（轨迹执行）
-  5. plan_node       — 订阅目标位姿 → MoveGroup action 规划+执行
-  6. scene_objects_node — 向 MoveIt 发布场景障碍物
-  7. arm_init_node   — 双臂初始化（发布预设末端位姿）
-  8. gesture_node    — 手部抓取控制
-  9. RViz            — 可视化（可关闭）
+  4. moveit_bridge_node — 状态同步: /sim/joint_states → /joint_states
+  5. trac_node       — 轨迹执行: FollowJointTrajectory action → /joint_command
+  6. plan_node       — 订阅目标位姿 → MoveGroup action 规划+执行
+  7. scene_objects_node — 向 MoveIt 发布场景障碍物
+  8. arm_init_node   — 双臂初始化（发布预设末端位姿）
+  9. gesture_node    — 手部抓取控制
+  10. RViz           — 可视化（可关闭）
 
 用法:
     ros2 launch sim moveit_sim.launch.py                    # 完整启动
@@ -119,7 +119,7 @@ def generate_launch_description():
     ld.add_action(robot_state_publisher)
 
     # ================================================================
-    # 桥接节点（替代 ros2_control）
+    # 状态桥接节点（仿真 → /joint_states）
     # ================================================================
 
     moveit_bridge_node = Node(
@@ -130,6 +130,19 @@ def generate_launch_description():
         prefix=_find_python(),
     )
     ld.add_action(moveit_bridge_node)
+
+    # ================================================================
+    # 轨迹执行节点（替代 ros2_control trajectory controller）
+    # ================================================================
+
+    trac_node = Node(
+        package="moveit",
+        executable="trac_node.py",
+        name="trac_node",
+        output="screen",
+        prefix=_find_python(),
+    )
+    ld.add_action(trac_node)
 
     # ================================================================
     # 规划节点
@@ -151,7 +164,7 @@ def generate_launch_description():
         output=log_path,
         prefix=_find_python(),
     )
-    ld.add_action(scene_objects_node)
+    #ld.add_action(scene_objects_node)
 
     # ================================================================
     # 初始化 & 手势

@@ -24,8 +24,8 @@
 |----|------|------|
 | `msgs` | CMake | 自定义 ROS 消息（`BodyJoints`/`ArmJoints`/`HandJoints`/`JointState`/`SceneObjects`/`ContactForces`）和服务（`srv/Replay.srv`，int8 index → bool success + string message） |
 | `bodyctrl_msgs` | CMake | 真实机器人底层消息定义（`CmdMotorCtrl`/`CmdSetMotorPosition`/`MotorStatusMsg`/`MotorCtrl`/`SetMotorPosition` 等），与机器人端一致 |
-| `sim` | Python | MuJoCo 仿真引擎：加载 MJCF、物理循环、关节控制（5 路指令/状态）、RGB-D 相机；`moveit_bridge_node`（仿真↔MoveIt 双向桥接：状态同步 + FollowJointTrajectory action 轨迹执行） |
-| `moveit` | CMake | MoveIt2 规划器：话题驱动规划（`plan_node` → MoveGroup action）、场景障碍物（`scene_objects_node`）、RViz 可视化 |
+| `sim` | Python | MuJoCo 仿真引擎：加载 MJCF、物理循环、关节控制（5 路指令/状态）、RGB-D 相机；`moveit_bridge_node`（5路仿真状态→`/joint_states`） |
+| `moveit` | CMake | MoveIt2 规划器：话题驱动规划（`plan_node` → MoveGroup action）、场景障碍物（`scene_objects_node`）、轨迹执行（`trac_node`，FollowJointTrajectory→`/joint_command`）、RViz 可视化 |
 | `planner` | Python | 桥接层：`joint_state_relay`（5路状态→`/joint_states`）、`trajectory_executor`（JointTrajectory→臂部指令，含 FollowJointTrajectory action server）、`grab_node`（手部控制）、`arm_init_node`（双臂初始化位姿） |
 | `tianyi` | Python | 真实机器人集成：`robot_relay_node`（状态→`/joint_states`→RViz）、`motion_record_node`（指令录制为 CSV）、`motion_replay_node`（CSV 多文件回放，服务触发）、`virtual_bridge`（回放指令→仿真控制） |
 | `convert` | Python | 离线工具：URDF↔MJCF 转换、场景+机器人合并 |

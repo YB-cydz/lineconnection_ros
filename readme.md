@@ -91,7 +91,7 @@ ros2 run planner arm_init_node
 
 ### 桥接节点
 
-`moveit_bridge_node` 负责打通 MuJoCo 仿真与 MoveIt/RViz 之间的数据链路，替代 `ros2_control` mock 硬件。
+`moveit_bridge_node` 将仿真状态同步至 `/joint_states`；`trac_node` 接收 MoveIt 规划结果执行轨迹，两节点共同替代 `ros2_control` mock 硬件。
 
 moveit+mujoco联合启动（一键启动仿真 + MoveIt + 桥接 + 手臂初始化 + 手势控制）
 ```

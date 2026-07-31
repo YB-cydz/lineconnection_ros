@@ -1,79 +1,162 @@
 #!/usr/bin/env python3
 """
-手势控制节点
-================
-订阅手部状态话题 (0=打开, 1=闭合), 独立控制右手手指关节,
-发布到 /joint_command/right_hand。
+手势控制节点（6 自由度）
+========================
+订阅 ``GesturesMsg``，根据 gesture_id 查找 YAML 中的 min/max 配置，
+按 range (0~1) 线性插值后发布到双手仿真控制话题。
 
-只发布右手手部指令，不影响其他组件，以后也可以扩展左手的手势。
-手部关节角度从 ``config/gesture_poses.yaml`` 读取。
+6 个受控关节（按 YAML 数组顺序）:
+    thumb_1, thumb_2, index_1, middle_1, ring_1, little_1
+
+其余 6 关节固定为 0:
+    thumb_3, thumb_4, index_2, middle_2, ring_2, little_2
+
+YAML 配置从 ``planner/config/gesture_poses.yaml`` 读取。
+
+话题:
+    订阅:
+        /gesture_cmd  (GesturesMsg) — 手势 ID + 幅度
+    发布:
+        /joint_command/left_hand   (HandJoints)
+        /joint_command/right_hand  (HandJoints)
+
+用法:
+    ros2 run planner gesture_node
 """
 
 import os
-import yaml
+from typing import Dict, List, Optional
 
-from ament_index_python.packages import get_package_share_directory
-from std_msgs.msg import Int8
 import rclpy
+import yaml
+from ament_index_python.packages import get_package_share_directory
 from rclpy.node import Node
 
-from msgs.msg import HandJoints
+from msgs.msg import GesturesMsg, HandJoints
 
 
-def _load_hand_config() -> dict:
-    planner_share = get_package_share_directory("planner")
-    yaml_path = os.path.join(planner_share, "config", "gesture_poses.yaml")
-    with open(yaml_path, "r") as f:
+# ── 6 个受控关节（与 YAML 中 min/max 数组顺序一一对应）──────────
+_ACTIVE_FIELDS: List[str] = [
+    "thumb_1",
+    "thumb_2",
+    "index_1",
+    "middle_1",
+    "ring_1",
+    "little_1",
+]
+
+# ── 固定为 0 的关节 ──────────────────────────────────────────
+_FIXED_ZERO_FIELDS: List[str] = [
+    "thumb_3",
+    "thumb_4",
+    "index_2",
+    "middle_2",
+    "ring_2",
+    "little_2",
+]
+
+
+def _load_gesture_config() -> dict:
+    """从 planner share 目录加载手势配置 YAML。
+
+    返回以 gesture_id 为 key 的字典:
+        {1: {"description": "拿捏", "min": [...], "max": [...]}, ...}
+    """
+    share = get_package_share_directory("planner")
+    path = os.path.join(share, "config", "gesture_poses.yaml")
+    with open(path, "r") as f:
         config = yaml.safe_load(f)
-    return config["right_hand"]
 
+    gestures: dict = {}
+    for entry in config.get("gestures", []):
+        gid = entry["gesture_id"]
+        gestures[gid] = {
+            "description": entry.get("description", ""),
+            "min": entry["min"],
+            "max": entry["max"],
+        }
+    return gestures
 
 
 class GestureNode(Node):
     """手势控制节点
 
-    订阅:
-      /gesture_state  (Int8) — 0=打开, 1=闭合
-
-    发布:
-      /joint_command/right_hand  (HandJoints) — 右手手指关节指令
+    订阅 GesturesMsg，输出指定手势的关节角度到双手。
     """
 
     def __init__(self):
         super().__init__("gesture_node")
 
-        hand_config = _load_hand_config()
-        self._closed_positions: dict[str, float] = hand_config["closed"]
-        self._open_positions: dict[str, float] = hand_config["open"]
-        self.get_logger().info(
-            f"已加载手部关节配置 | "
-            f"闭合 {len(self._closed_positions)} 关节, "
-            f"打开 {len(self._open_positions)} 关节"
-        )
+        # ── 加载手势配置 ──
+        self._gestures: dict = _load_gesture_config()
+        ids = sorted(self._gestures.keys())
+        for gid in ids:
+            g = self._gestures[gid]
+            self.get_logger().info(
+                f"  手势 {gid}: {g['description']}"
+            )
+        self.get_logger().info(f"已加载 {len(self._gestures)} 个手势配置")
 
-        self._sub_hand = self.create_subscription(
-            Int8, "/gesture_state", self._on_gesture_state, 10)
-        self._pub_hand = self.create_publisher(
+        # ── 订阅 ──
+        self._sub = self.create_subscription(
+            GesturesMsg, "/gesture_cmd", self._on_gesture_cmd, 10)
+
+        # ── 发布器（双手）──
+        self._pub_left = self.create_publisher(
+            HandJoints, "/joint_command/left_hand", 10)
+        self._pub_right = self.create_publisher(
             HandJoints, "/joint_command/right_hand", 10)
 
-        self.get_logger().info("手势节点已就绪, 等待手部状态...")
+        self.get_logger().info("手势节点已就绪，等待 /gesture_cmd ...")
 
-    def _on_gesture_state(self, msg: Int8):
-        if msg.data == 0:
-            self.get_logger().info("手部状态: 打开")
-            self._publish_hand(closed=False)
-        elif msg.data == 1:
-            self.get_logger().info("手部状态: 闭合")
-            self._publish_hand(closed=True)
-        else:
-            self.get_logger().warn(f"未知手部状态值: {msg.data} (期望 0 或 1)")
+    # ── 订阅回调 ──
 
-    def _publish_hand(self, closed: bool):
+    def _on_gesture_cmd(self, msg: GesturesMsg) -> None:
+        """处理手势指令。"""
+        # 左手
+        self._process_hand("左手", msg.left_gesture, msg.left_range,
+                           self._pub_left)
+
+        # 右手
+        self._process_hand("右手", msg.right_gesture, msg.right_range,
+                           self._pub_right)
+
+    def _process_hand(self, side_name: str, gesture_id: int, range_val: float,
+                      publisher) -> None:
+        """根据手势 ID 和幅度，构建并发布单只手的 HandJoints 消息。"""
+        gesture = self._gestures.get(gesture_id)
+        if gesture is None:
+            if gesture_id != 0:
+                self.get_logger().warn(
+                    f"{side_name}: 未知手势 ID={gesture_id}",
+                    throttle_duration_sec=3.0,
+                )
+            return
+
+        # 钳位 range 到 [0, 1]
+        t = max(0.0, min(1.0, float(range_val)))
+
+        # 线性插值: min + (max - min) * t
+        min_vals = gesture["min"]
+        max_vals = gesture["max"]
+        interp = [
+            float(min_vals[i]) + (float(max_vals[i]) - float(min_vals[i])) * t
+            for i in range(len(_ACTIVE_FIELDS))
+        ]
+
         msg = HandJoints()
-        positions = self._closed_positions if closed else self._open_positions
-        for attr, value in positions.items():
-            setattr(msg, attr, value)
-        self._pub_hand.publish(msg)
+        for field, val in zip(_ACTIVE_FIELDS, interp):
+            setattr(msg, field, val)
+        for field in _FIXED_ZERO_FIELDS:
+            setattr(msg, field, 0.0)
+
+        publisher.publish(msg)
+
+        self.get_logger().info(
+            f"{side_name}: 手势 {gesture_id} ({gesture['description']}) "
+            f"range={t:.3f}",
+            throttle_duration_sec=1.0,
+        )
 
 
 def main(args=None):

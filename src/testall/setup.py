@@ -28,6 +28,7 @@ setup(
             'joint_control_test = testall.joint_control_test:main',
             'moveit_test = testall.moveit_test:main',
             'gesture_test = testall.gesture_test:main',
+            'motion_record_test = testall.motion_record_test:main',
         ],
     },
 )

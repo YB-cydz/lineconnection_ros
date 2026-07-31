@@ -24,7 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'zmq_arm_relay = tiansuo.zmq_arm_relay:main',
+            'zmq_node = tiansuo.zmq_node:main',
+            'sim_ctrl_node = tiansuo.sim_ctrl_node:main',
         ],
     },
 )

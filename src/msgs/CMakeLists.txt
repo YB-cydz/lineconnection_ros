@@ -15,6 +15,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/JointState.msg"
   "msg/SceneObjects.msg"
   "msg/ContactForces.msg"
+  "msg/TiansuoTeleop.msg"
   "srv/Replay.srv"
   DEPENDENCIES
 )

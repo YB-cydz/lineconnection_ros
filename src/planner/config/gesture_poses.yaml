@@ -1,27 +1,21 @@
-right_hand:
-  closed:
-    thumb_1: 0.575
-    thumb_2: 0.206
-    thumb_3: 0.366
-    thumb_4: 0.0
-    index_1: 0.582
-    index_2: 0.675
-    middle_1: 0.0
-    middle_2: 0.0
-    ring_1: 0.0
-    ring_2: 0.0
-    little_1: 0.0
-    little_2: 0.0
-  open:
-    thumb_1: 0.0
-    thumb_2: 0.0
-    thumb_3: 0.0
-    thumb_4: 0.0
-    index_1: 0.0
-    index_2: 0.0
-    middle_1: 0.0
-    middle_2: 0.0
-    ring_1: 0.0
-    ring_2: 0.0
-    little_1: 0.0
-    little_2: 0.0
+# 手势配置（6 自由度，匹配因时灵巧手实际控制）
+#
+# 关节顺序: [thumb_1, thumb_2, index_1, middle_1, ring_1, little_1]
+# 其余 6 关节 (thumb_3, thumb_4, index_2, middle_2, ring_2, little_2) 固定为 0
+#
+# gesture_id: 手势编号（显式字段，不依赖列表顺序）
+# description: 手势描述
+# min: 张开时各关节值（range=0 时输出此值）
+# max: 闭合时各关节值（range=1 时输出此值）
+#       输出 = min + (max - min) * range
+
+gestures:
+  - gesture_id: 1
+    description: 拿捏
+    min: [0.20, 0.20, 0.0, 0.0, 0.0, 0.0]
+    max: [0.85, 0.55, 0.55, 0.0, 0.0, 0.0]
+
+  - gesture_id: 2
+    description: 握拳
+    min: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    max: [0.85, 0.55, 0.55, 0.55, 0.55, 0.55]

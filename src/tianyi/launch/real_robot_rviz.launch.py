@@ -3,7 +3,7 @@
 启动流程:
   1. static_tf             — world → base 静态变换
   2. robot_state_publisher — 加载 URDF，发布 TF 树
-  3. real_robot_relay     — 订阅 6 路真实机器人话题，发布 /joint_states
+  3. robot_relay_node    — 订阅 6 路真实机器人话题，发布 /joint_states
   4. RViz                  — 可视化机器人模型
 
 用法:
@@ -93,7 +93,7 @@ def generate_launch_description():
 
     relay_node = Node(
         package="tianyi",
-        executable="real_robot_relay",
+        executable="robot_relay_node",
         name="real_robot_relay",
         output="screen",
         prefix=_find_python(),

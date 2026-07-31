@@ -15,7 +15,7 @@ setup(
         (os.path.join('share', package_name, 'launch'),
          glob('launch/*.launch.py')),
         (os.path.join('share', package_name, 'config'),
-         glob('config/*.rviz')),
+         glob('config/*.yaml') + glob('config/*.rviz')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -30,7 +30,11 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'real_robot_relay = tianyi.real_robot_relay:main',
+            'robot_relay_node = tianyi.robot_relay_node:main',
+            'motion_record_node = tianyi.motion_record_node:main',
+            'motion_replay_node = tianyi.motion_replay_node:main',
+            'virtual_bridge = tianyi.virtual_bridge:main',
+
         ],
     },
 )

@@ -1,0 +1,6 @@
+# 回放请求
+int8 index       # CSV 文件索引（0-based）
+---
+# 回放响应
+bool success     # 是否成功开始回放
+string message   # 状态描述

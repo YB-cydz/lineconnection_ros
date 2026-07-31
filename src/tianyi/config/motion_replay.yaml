@@ -1,0 +1,9 @@
+# motion_replay 配置文件
+#
+# csv_files: 回放文件列表（按索引 0,1,2... 顺序）
+# loop: 是否循环回放
+# speed_scale: 回放速度倍率
+
+csv_files: ["recordings/motion_20260731_190823.csv"]
+loop: false
+speed_scale: 1.0

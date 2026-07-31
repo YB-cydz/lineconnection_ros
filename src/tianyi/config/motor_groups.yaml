@@ -1,0 +1,63 @@
+# 电机分组配置 — motion_record / motion_replay / robot_relay 共用
+#
+# 每个 group:
+#   enabled: true/false  — 是否启用该部位
+#   joints (可选):         — motor 型部位，列出 motor_id → 关节名映射
+#     - motor_id: <int>
+#       name: <str>       — CSV 列名 / URDF 关节名
+#   无 joints 则为 hand 型部位（*_hand），motor ID 1-6 隐式映射到手指名:
+#     little / ring / middle / fore / thumb_bend / thumb_rotation
+
+record_fps: 50
+
+groups:
+  head:
+    enabled: true
+    joints:
+      - {motor_id: 1, name: head_roll_joint}
+      - {motor_id: 2, name: head_pitch_joint}
+      - {motor_id: 3, name: head_yaw_joint}
+
+  waist:
+    enabled: false
+    joints:
+      - {motor_id: 31, name: waist_yaw_joint}
+      - {motor_id: 32, name: waist_pitch_joint}
+
+  left_arm:
+    enabled: true
+    joints:
+      - {motor_id: 11, name: shoulder_pitch_l_joint}
+      - {motor_id: 12, name: shoulder_roll_l_joint}
+      - {motor_id: 13, name: shoulder_yaw_l_joint}
+      - {motor_id: 14, name: elbow_pitch_l_joint}
+      - {motor_id: 15, name: elbow_yaw_l_joint}
+      - {motor_id: 16, name: wrist_pitch_l_joint}
+      - {motor_id: 17, name: wrist_roll_l_joint}
+
+  right_arm:
+    enabled: true
+    joints:
+      - {motor_id: 21, name: shoulder_pitch_r_joint}
+      - {motor_id: 22, name: shoulder_roll_r_joint}
+      - {motor_id: 23, name: shoulder_yaw_r_joint}
+      - {motor_id: 24, name: elbow_pitch_r_joint}
+      - {motor_id: 25, name: elbow_yaw_r_joint}
+      - {motor_id: 26, name: wrist_pitch_r_joint}
+      - {motor_id: 27, name: wrist_roll_r_joint}
+
+  left_leg:
+    enabled: false
+    joints:
+      - {motor_id: 51, name: first_leg_pitch_joint}
+      - {motor_id: 52, name: second_leg_pitch_joint}
+
+  right_leg:
+    enabled: false
+    joints: []
+
+  left_hand:
+    enabled: true
+
+  right_hand:
+    enabled: true

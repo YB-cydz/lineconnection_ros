@@ -93,14 +93,6 @@ ros2 run planner arm_init_node
 
 `bridge_node` 负责打通 MuJoCo 仿真与 MoveIt/RViz 之间的数据链路，替代 `ros2_control` mock 硬件。
 
-### IK 快速求解节点
-
-`ik_node` 是一个轻量级逆运动学求解器，专为强化学习训练设计。与 MoveIt 规划链路不同，它通过加载 MuJoCo 模型直接在本地进行运动学计算（不跑物理仿真），省去 MoveGroup action 的 IPC 开销。
-```
-source install/setup.bash
-ros2 launch planner ik_sim.launch.py
-```
-
 moveit+mujoco联合启动（一键启动仿真 + MoveIt + 桥接 + 手臂初始化 + 手势控制）
 ```
 source install/setup.bash
@@ -108,9 +100,10 @@ ros2 launch planner moveit_sim.launch.py           # 完整启动（含 RViz）
 ros2 launch planner moveit_sim.launch.py rviz:=false  # 无 RViz（训练用）
 ```
   
-```
 也可以在 RViz 里直接点击 Plan & Execute 规划运动到目标位姿。
 ![imgs/planner.png](imgs/planner.png)
+
+### 固定手势
 
 手部抓取动作（同上，由 moveit_sim 联合启动自动运行）
 ```
@@ -123,33 +116,36 @@ ros2 run testall hand_state_test
 ```
 ![imgs/motion.png](imgs/motion.png)
 
-### 遥操作
+### 天轶机器人连接
 
-`tele_node` 集成相机采集 / YOLO 人体关键点检测 / 坐标变换，将操作者手臂动作映射为机器人末端目标位姿，发布到 `left_arm/target_pose` 和 `right_arm/target_pose`。支持实时相机和录制视频回放两种模式，可保存遥操作数据为 CSV。
-
-- **相机实时模式（ik_node 求解）：** 用 MuJoCo DLS 逆运动学直接求解关节角，低延迟
-- **视频回放 + MoveIt 规划模式：** 用 MoveIt2 规划链路（plan_node → MoveGroup → bridge_node）替代 ik_node，利用 OMPL 运动规划避免关节限位和碰撞
+`bodyctrl_msgs` 包与机器人上话题相同。连接机器后，`robot_relay_node` 将真实机器人运动映射到rviz上，演示用。
 
 ```bash
 source install/setup.bash
-# 相机实时 + ik_node
-ros2 launch tele teleop.launch.py
-# 视频回放 + ik_node
-ros2 launch tele teleop_video.launch.py video_prefix:=/path/to/tele_rec_xxx
-# 视频回放 + MoveIt 规划（推荐用于数据收集回放）
-ros2 launch tele teleop_moveit_video.launch.py video_prefix:=/path/to/tele_rec_xxx
+ros2 launch tianyi real_robot_rviz.launch.py
 ```
 
-### 真实机器人状态中继
+### 动作录制与回放
 
-`bodyctrl_msgs` 包定义真实机器人电机状态消息（`MotorStatus`/`MotorStatusMsg`），不含 IDL，仅依赖 `std_msgs`。`tianyi` 包中的 `real_robot_relay` 节点订阅 6 路真实机器人话题（头部/腰部/手臂/腿部/左右手），将电机 ID 按 `MotorName` 枚举映射为 URDF 关节名，聚合成标准 `sensor_msgs/JointState` 发布到 `/joint_states`，驱动 RViz 中机器人模型跟随真实机器人运动。
+`motion_record_node` 订阅真实机器人的控制指令话题，保存为 CSV 文件。`motion_replay_node` 读取多个 CSV 路径，通过 `/motion_replay/play`（Int8）接收回放索引，按原始时间间隔将关节指令重建并发布回真实机器人话题。
 
 ```bash
-# 构建
-colcon build --symlink-install --packages-select bodyctrl_msgs tianyi
-source install/setup.bash
+# 录制（需真实机器人驱动运行中）
+ros2 run tianyi motion_record_node
+ros2 service call /motion_record/start std_srvs/srv/Trigger  # 开始录制
+ros2 service call /motion_record/stop std_srvs/srv/Trigger   # 停止并保存
 
-# 启动 RViz 可视化（需真实机器人数据源）
-ros2 launch tianyi real_robot_rviz.launch.py
-ros2 launch tianyi real_robot_rviz.launch.py rviz:=false  # 仅 relay
+# 回放 — 先在 config/motion_replay.yaml 中配置 csv_files 列表，然后:
+ros2 run tianyi motion_replay_node
+ros2 service call /motion_replay/play msgs/srv/Replay "{index: 0}"   # 回放第 0 个文件
+```
+
+`virtual_bridge` 将机器人控制话题转换成仿真控制，用于在仿真中查看录制动作
+
+```bash
+# 一键启动仿真 + 桥接 + 回放
+ros2 launch tianyi sim_replay.launch.py
+
+# 触发回放第 0 个 CSV
+ros2 service call /motion_replay/play msgs/srv/Replay "{index: 0}"
 ```

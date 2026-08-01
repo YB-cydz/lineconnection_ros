@@ -126,11 +126,10 @@ class GestureNode(Node):
         """根据手势 ID 和幅度，构建并发布单只手的 HandJoints 消息。"""
         gesture = self._gestures.get(gesture_id)
         if gesture is None:
-            if gesture_id != 0:
-                self.get_logger().warn(
-                    f"{side_name}: 未知手势 ID={gesture_id}",
-                    throttle_duration_sec=3.0,
-                )
+            self.get_logger().warn(
+                f"{side_name}: 未知手势 ID={gesture_id}",
+                throttle_duration_sec=3.0,
+            )
             return
 
         # 钳位 range 到 [0, 1]

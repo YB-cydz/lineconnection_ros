@@ -88,8 +88,8 @@ def spin_thread(node: GestureTest, stop_event: threading.Event):
 
 # 手势列表（与 gesture_poses.yaml 同步维护）
 GESTURE_LIST = {
-    1: "拿捏",
-    2: "握拳",
+    0: "拿捏",
+    1: "握拳",
 }
 
 

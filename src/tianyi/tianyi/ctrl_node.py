@@ -326,7 +326,7 @@ class CtrlNode(Node):
                 msg = JointState()
                 msg.header.stamp = now
                 msg.name = [str(i) for i in range(1, 7)]
-                msg.position = [float(pos_dict.get(i, 0.0)) for i in range(1, 7)]
+                msg.position = [float(1.0 - pos_dict.get(i, 0.0)) for i in range(1, 7)]
                 pub.publish(msg)
 
 

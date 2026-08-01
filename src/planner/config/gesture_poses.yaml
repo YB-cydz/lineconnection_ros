@@ -10,12 +10,12 @@
 #       输出 = min + (max - min) * range
 
 gestures:
-  - gesture_id: 1
+  - gesture_id: 0
     description: 拿捏
     min: [0.20, 0.20, 0.0, 0.0, 0.0, 0.0]
     max: [0.85, 0.55, 0.55, 0.0, 0.0, 0.0]
 
-  - gesture_id: 2
+  - gesture_id: 1
     description: 握拳
     min: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
     max: [0.85, 0.55, 0.55, 0.55, 0.55, 0.55]

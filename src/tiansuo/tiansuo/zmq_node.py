@@ -122,7 +122,7 @@ class ZMQReceiver(Node):
         super().__init__("zmq_receiver")
 
         # 参数
-        self.declare_parameter("zmq_endpoint", "tcp://192.168.41.100:5001")
+        self.declare_parameter("zmq_endpoint", "tcp://192.168.41.100:5003")
         self.declare_parameter("publish_rate", 50.0)
 
         endpoint = self.get_parameter("zmq_endpoint").value

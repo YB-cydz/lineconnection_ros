@@ -2,34 +2,40 @@
 """
 遥操作数据 → 仿真控制桥接节点
 =============================
-订阅 ``/master_device/state`` (TiansuoTeleop)，
-将臂部关节和腰部数据映射为仿真控制话题。
+订阅 ``/master_device/state`` (TiansuoTeleop)，将遥操作数据映射为
+仿真控制话题和手势指令。
 
 映射规则:
-    left_arm[7]  → /joint_command/left_arm   (ArmJoints)
-    right_arm[7] → /joint_command/right_arm  (ArmJoints)
-    waist        → /joint_command/body        (BodyJoints, waist_yaw)
+    left_arm[7]   → /joint_command/left_arm   (ArmJoints)
+    right_arm[7]  → /joint_command/right_arm  (ArmJoints)
+    waist         → /joint_command/body        (BodyJoints, waist_yaw)
+    scroll + trigger → /gesture_cmd            (GesturesMsg)
+        scroll 值 % num_gestures + 1 → gesture_id
+        trigger 值 (0~1)             → range
 
-暂不处理:
-    - 手部 (left_hand/right_hand)，后续扩展
-    - 按钮/滚轮/摇杆/扳机，后续扩展
+配置从 ``tiansuo/config/sim_ctrl.yaml`` 读取。
 
 话题:
     订阅:
         /master_device/state  (TiansuoTeleop) — 主端设备完整状态
     发布:
-        /joint_command/left_arm   (ArmJoints)  — 左臂 7 关节
-        /joint_command/right_arm  (ArmJoints)  — 右臂 7 关节
-        /joint_command/body       (BodyJoints) — 腰部 (waist_yaw)
+        /joint_command/left_arm   (ArmJoints)   — 左臂 7 关节
+        /joint_command/right_arm  (ArmJoints)   — 右臂 7 关节
+        /joint_command/body       (BodyJoints)  — 腰部 (waist_yaw)
+        /gesture_cmd             (GesturesMsg)  — 手势指令
 
-参数:
-    publish_rate  (float, 默认 50.0) — 仿真指令发布频率 Hz
+用法:
+    ros2 run tiansuo sim_ctrl_node
 """
 
+import os
+
 import rclpy
+import yaml
+from ament_index_python.packages import get_package_share_directory
 from rclpy.node import Node
 
-from msgs.msg import ArmJoints, BodyJoints, TiansuoTeleop
+from msgs.msg import ArmJoints, BodyJoints, GesturesMsg, TiansuoTeleop
 
 
 # ── 臂关节字段顺序（与 ArmJoints.msg 定义、sim/sim/joint.py 一致）────
@@ -44,15 +50,27 @@ ARM_FIELDS = [
 ]
 
 
+def _load_config() -> dict:
+    """从 tiansuo share 目录加载 sim_ctrl.yaml。"""
+    share = get_package_share_directory("tiansuo")
+    path = os.path.join(share, "config", "sim_ctrl.yaml")
+    with open(path, "r") as f:
+        config = yaml.safe_load(f)
+    return config.get("sim_ctrl", {})
+
+
 class SimCtrlNode(Node):
     """遥操作数据 → 仿真控制桥接节点。"""
 
     def __init__(self):
         super().__init__("sim_ctrl_node")
 
-        # ── 参数 ──
-        self.declare_parameter("publish_rate", 50.0)
-        pub_rate = self.get_parameter("publish_rate").value
+        # ── 从 YAML 加载配置 ──
+        config = _load_config()
+        pub_rate = float(config.get("publish_rate", 50.0))
+        self._num_gestures = int(config.get("num_gestures", 2))
+        if self._num_gestures < 1:
+            self._num_gestures = 1
 
         # ── 最新数据缓存 ──
         self._latest: TiansuoTeleop | None = None
@@ -68,6 +86,8 @@ class SimCtrlNode(Node):
             ArmJoints, "/joint_command/right_arm", 10)
         self._pub_body = self.create_publisher(
             BodyJoints, "/joint_command/body", 10)
+        self._pub_gesture = self.create_publisher(
+            GesturesMsg, "/gesture_cmd", 10)
 
         # ── 定时发布 ──
         period = 1.0 / pub_rate
@@ -75,7 +95,8 @@ class SimCtrlNode(Node):
 
         self.get_logger().info(
             f"sim_ctrl_node 已就绪 | "
-            f"/master_device/state → 3 路 sim 指令 @ {pub_rate} Hz"
+            f"/master_device/state → 3 路 sim 指令 + 手势 @ {pub_rate} Hz | "
+            f"手势数={self._num_gestures}"
         )
 
     # ── 订阅回调 ──
@@ -100,6 +121,14 @@ class SimCtrlNode(Node):
         # 身体（仅腰部 yaw）
         self._pub_body.publish(self._build_body_msg(latest.waist))
 
+        # 手势（scroll → ID, trigger → range）
+        self._pub_gesture.publish(self._build_gesture_msg(
+            latest.left_scroll, latest.right_scroll,
+            (latest.left_joystick[0] + 1.0) / 2.0, (latest.right_joystick[0] + 1.0) / 2.0,
+        ))
+
+    # ── 消息构建 ──
+
     def _build_arm_msg(self, joints: list[float]) -> ArmJoints:
         """从 7 元素数组构建 ArmJoints 消息。"""
         msg = ArmJoints()
@@ -110,9 +139,29 @@ class SimCtrlNode(Node):
     def _build_body_msg(self, waist: float) -> BodyJoints:
         """构建 BodyJoints 消息，仅填充 waist_yaw。"""
         msg = BodyJoints()
-        # 其他字段保持默认值 0.0
         msg.waist_yaw = float(waist)
         return msg
+
+    def _build_gesture_msg(self, left_scroll: int, right_scroll: int,
+                           left_trigger: float, right_trigger: float
+                           ) -> GesturesMsg:
+        """从 scroll 和 trigger 构建 GesturesMsg。
+
+        scroll → gesture_id: 限制在 1 ~ num_gestures 范围内
+        trigger (0~1) → range
+        """
+        msg = GesturesMsg()
+
+        msg.left_gesture = self._scroll_to_gesture_id(left_scroll)
+        msg.right_gesture = self._scroll_to_gesture_id(right_scroll)
+        msg.left_range = float(left_trigger)
+        msg.right_range = float(right_trigger)
+
+        return msg
+
+    def _scroll_to_gesture_id(self, scroll: int) -> int:
+        """将 scroll 值映射到手势 ID (0 ~ num_gestures-1)。"""
+        return int(scroll) % self._num_gestures
 
 
 def main(args=None):

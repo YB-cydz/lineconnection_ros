@@ -12,7 +12,7 @@ record_fps: 50
 
 groups:
   head:
-    enabled: true
+    enabled: false
     joints:
       - {motor_id: 1, name: head_roll_joint}
       - {motor_id: 2, name: head_pitch_joint}
@@ -25,7 +25,7 @@ groups:
       - {motor_id: 32, name: waist_pitch_joint}
 
   left_arm:
-    enabled: true
+    enabled: false
     joints:
       - {motor_id: 11, name: shoulder_pitch_l_joint}
       - {motor_id: 12, name: shoulder_roll_l_joint}
@@ -36,7 +36,7 @@ groups:
       - {motor_id: 17, name: wrist_roll_l_joint}
 
   right_arm:
-    enabled: true
+    enabled: false
     joints:
       - {motor_id: 21, name: shoulder_pitch_r_joint}
       - {motor_id: 22, name: shoulder_roll_r_joint}

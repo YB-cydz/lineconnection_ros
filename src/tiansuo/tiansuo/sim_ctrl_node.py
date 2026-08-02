@@ -124,7 +124,7 @@ class SimCtrlNode(Node):
         # 手势（scroll → ID, trigger → range）
         self._pub_gesture.publish(self._build_gesture_msg(
             latest.left_scroll, latest.right_scroll,
-            (latest.left_joystick[0] + 1.0) / 2.0, (latest.right_joystick[0] + 1.0) / 2.0,
+            abs(latest.left_joystick[0]), abs(latest.right_joystick[0]),
         ))
 
     # ── 消息构建 ──

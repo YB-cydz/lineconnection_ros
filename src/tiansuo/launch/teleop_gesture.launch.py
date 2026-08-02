@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """
-天索遥操作 + 仿真联合启动文件
+天索遥操作手势启动文件
 =============================
-启动 zmq_node → sim_ctrl_node → sim_node，形成完整遥操作链路。
 
 节点:
     zmq_node      — ZMQ 接收 → /master_device/state
     sim_ctrl_node — 遥操作数据 → 仿真控制话题 + 手势指令
-    sim_node      — MuJoCo 物理仿真
-
+    ctrl_node     — 仿真控制话题 → 机器控制话题
+    gesture_node  — 手势指令 → 仿真控制话题
 用法:
-    ros2 launch tiansuo teleop_sim.launch.py
+    ros2 launch tiansuo teleop_gesture.launch.py
 """
 
 import os

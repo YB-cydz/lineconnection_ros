@@ -35,6 +35,7 @@ setup(
             'motion_replay_node = tianyi.motion_replay_node:main',
             'sim_bridge_node = tianyi.sim_bridge_node:main',
             'ctrl_node = tianyi.ctrl_node:main',
+            'g2_ctrl_node = tianyi.g2_ctrl_node:main',
 
         ],
     },

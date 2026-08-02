@@ -1,0 +1,33 @@
+# G2 灵巧手手势配置（13 自由度 RH5DG2）
+#
+# 关节顺序（按 xrocs 序号 0~12）:
+#   0: little_root_bend      小拇指指根    965 ∼ 1800
+#   1: ring_root_bend        无名指指根    965 ∼ 1800
+#   2: middle_root_bend      中指指根      965 ∼ 1800
+#   3: middle_side_swing     中指侧摆     -150 ∼ 150
+#   4: index_root_bend       食指指根      965 ∼ 1800
+#   5: index_side_swing      食指侧摆     -150 ∼ 150
+#   6: little_mid_bend       小拇指指中    1050 ∼ 1850
+#   7: ring_mid_bend         无名指指中    1050 ∼ 1850
+#   8: middle_mid_bend       中指指中      1050 ∼ 1850
+#   9: index_mid_bend        食指指中      1050 ∼ 1850
+#  10: thumb_side_swing      大拇指侧摆    600 ∼ 1700
+#  11: thumb_joint1_bend     大拇指第一关节 1000 ∼ 1550
+#  12: thumb_joint2_bend     大拇指第二关节 1450 ∼ 2040
+#
+# gesture_id: 手势编号（显式字段，不依赖列表顺序）
+# description: 手势描述
+# min: 张开时各关节 raw 值（range=0 时输出此值）
+# max: 闭合时各关节 raw 值（range=1 时输出此值）
+#       输出 = min + (max - min) * range
+
+gestures:
+  - gesture_id: 0
+    description: 默认/张开
+    min: [1800, 1800, 1800, 0, 1800, 0, 1850, 1850, 1850, 1850, 1700, 1550, 2040]
+    max: [1800, 1800, 1800, 0, 1800, 0, 1850, 1850, 1850, 1850, 1700, 1550, 2040]
+
+  - gesture_id: 1
+    description: 拿捏
+    min: [1800, 1800, 1800, 0, 1400, 0, 1850, 1850, 1850, 1500, 1100, 1450, 1650]
+    max: [1800, 1800, 1800, 0, 1700, 0, 1850, 1850, 1850, 1650, 1100, 1550, 1840]

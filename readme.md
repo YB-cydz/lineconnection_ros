@@ -149,3 +149,16 @@ ros2 launch tianyi sim_replay.launch.py
 # 触发回放第 0 个 CSV
 ros2 service call /motion_replay/play msgs/srv/Replay "{index: 0}"
 ```
+
+### G2 灵巧手控制
+
+`g2_ctrl_node` 将手势指令映射为 RH5DG2 13 自由度灵巧手的 raw 关节值。订阅 `/gesture_cmd`（`GesturesMsg`），从 `g2_gesture.yaml` 加载手势配置，按幅度线性插值并钳位到各关节 raw 范围后，发布 `SetAngle1` 消息到 `/left_hand/angle_set` 和 `/right_hand/angle_set`。手势定义与 `gesture_node` 兼容，可共用同一 `/gesture_cmd` 话题。
+
+```bash
+# 需先构建 RH5DG2 接口包
+colcon build --packages-select rh5dg2_interfaces
+source install/setup.bash
+
+# 启动 G2 控制节点
+ros2 run tianyi g2_ctrl_node
+```

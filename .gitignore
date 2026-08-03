@@ -7,3 +7,5 @@ MUJOCO_LOG.TXT
 teleop/**
 Log/**
 recordings/**
+code_in_nvidia/**
+datasets/**

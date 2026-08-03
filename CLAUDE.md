@@ -9,6 +9,7 @@
 - **代码保持解耦。** 新功能优先作为独立节点/独立包实现，通过 ROS 2 话题与其他模块通信。每个包应能独立运行和测试，不直接 import 其他包的内部模块（`msgs` 消息定义除外）。桥接逻辑放入独立的桥接包，不混入源包。
 - **非必要不加锁。** rclpy 默认 SingleThreadedExecutor 串行执行所有回调，无并发竞争。
 - **colcon build 不使用 `--symlink-install`**，避免入口脚本 shebang 指向系统 Python 导致找不到 conda 包元数据。
+- **launch 文件中使用 `_find_python` 作为 Node 的 `prefix`**，确保子进程使用 conda 环境的 Python（而非 entry_point 脚本 shebang 指定的系统 Python）。该函数通过 `CONDA_PREFIX` 环境变量定位 conda python3，回退到 `sys.executable`。参照 `src/sim/launch/sim.launch.py` 的实现。
 - **YAML 配置由节点自行读取**（通过 `ament_index` 定位 share 目录），不由 launch 传入。
 - **忽略 `src/tele/` 目录**，不要读取、修改或引用其中的任何文件。
 

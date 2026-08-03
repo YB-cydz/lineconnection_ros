@@ -1,0 +1,22 @@
+/**:
+  ros__parameters:
+    # 平面 RANSAC 距离阈值 (m)，点与桌面平面的最大偏差
+    plane_dist: 0.008
+
+    # 聚类邻域半径 (m)，DBSCAN 的 eps
+    cluster_eps: 0.01
+
+    # 最小聚类点数，少于此值的簇视为噪声
+    cluster_min: 50
+
+    # 桌面以上裁剪高度 (m)，超过此高度的点丢弃（背景天花板等）
+    above_max: 0.3
+
+    # 点云最大距离 (m)，超过此距离的点丢弃（远背景）
+    max_range: 2.0
+
+    # 处理频率 (Hz)
+    process_hz: 5.0
+
+    # 降采样 voxel 大小 (m)
+    voxel_size: 0.002

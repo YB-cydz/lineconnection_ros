@@ -4,4 +4,4 @@ sim_ctrl:
   publish_rate: 50.0
 
   # 手势数量（scroll 值 % num_gestures + 1 → gesture_id）
-  num_gestures: 4
+  num_gestures: 5

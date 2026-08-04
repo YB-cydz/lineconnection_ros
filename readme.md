@@ -1,5 +1,5 @@
-# 人型机器人强化学习控制完成指定任务（线缆连接）
-作者：林宇恒 单位：北京邮电大学具身智能机器人操作实验室 更新日期：2026年7月23日  
+# 天轶2机器人自制功能包
+作者：林宇恒 单位：北京邮电大学具身智能机器人操作实验室 更新日期：2026年8月4日  
 
 ## 环境
 
@@ -23,12 +23,19 @@
 ├── imgs                        // 演示图片  
 ├── robot_model                 // 机器人模型文件  
 ├── src                         // 源码  
+│   ├── bodyctrl_msgs/          // 机器控制相关话题  
+│   ├── rh5dg2_interfaces/      // G2相关话题   
+│   ├── msgs/                   // 该功能包需要的话题  
+│   ├── planner/                // 手臂初始化、DFX手势、简易ik  
+│   ├── moveit/                 // moveit规划     
 │   ├── sim/                    // 仿真环境，包括仿真环境打开、相机读取、关节控制   
 │   ├── convert/                // 模型转换工具  
-│   ├── rl/                     // 强化学习  
-│   └── testall/                // 测试脚本  
-├── worklog                     // 工作日志  
+│   ├── tiansuo/                // 遥操臂  
+│   ├── tianyi/                 // 机器人控制       
+│   ├── camera/                 // 传统视觉测试  
+│   └── testall/                // 测试脚本    
 ├── .gitignore  
+├── CLAUDE.md 
 └── readme.md      
 
 ### 场景搭建
@@ -150,15 +157,13 @@ ros2 launch tianyi sim_replay.launch.py
 ros2 service call /motion_replay/play msgs/srv/Replay "{index: 0}"
 ```
 
-### G2 灵巧手控制
+### 灵巧手控制
 
-`g2_ctrl_node` 将手势指令映射为 RH5DG2 13 自由度灵巧手的 raw 关节值。订阅 `/gesture_cmd`（`GesturesMsg`），从 `g2_gesture.yaml` 加载手势配置，按幅度线性插值并钳位到各关节 raw 范围后，发布 `SetAngle1` 消息到 `/left_hand/angle_set` 和 `/right_hand/angle_set`。手势定义与 `gesture_node` 兼容，可共用同一 `/gesture_cmd` 话题。
-
+DFX手先需要启动bodyctrl，G2手先需要额外启动脚本（双手start_rh5g2_both.sh 右手start_rh5g2_right.sh 如果启动报错则重启机器）  
+DFX手势在planner的gesture_poses.yaml里，如果增加手势数，还需要修改tiansuo的sim_ctrl.yaml；G2手势在tianyi的g2_gesture.yaml（DFX作为默认手，与仿真控制同步，所以在planner包里，为了不引用别的包的yaml，所以额外写了个yaml；G2是临时加的，就随便放了）
 ```bash
-# 需先构建 RH5DG2 接口包
-colcon build --packages-select rh5dg2_interfaces
 source install/setup.bash
-
-# 启动 G2 控制节点
-ros2 run tianyi g2_ctrl_node
+ros2 launch tiansuo teleop_gesture.launch.py # DFX
+ros2 launch tiansuo teleop_g2.launch.py # G2
+ros2 launch tiansuo teleop_all.launch.py # 如果两边手不一样启动这个
 ```

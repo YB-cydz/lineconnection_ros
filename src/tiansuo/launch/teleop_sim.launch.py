@@ -23,6 +23,7 @@ MoveIt 规划组件：每次遥操数据流开始，双臂先由 MoveIt 规划�
     ros2 launch tiansuo teleop_sim.launch.py                  # 默认无 RViz
     ros2 launch tiansuo teleop_sim.launch.py rviz:=true       # 开启 RViz
     ros2 launch tiansuo teleop_sim.launch.py approach_velocity:=0.05  # 更慢接近
+    ros2 launch tiansuo teleop_sim.launch.py delta_velocity:=0.2     # 增量模式速度
 """
 
 import os
@@ -57,6 +58,10 @@ def generate_launch_description():
         "approach_velocity", default_value="0.08",
         description="APPROACH 阶段 MoveIt 速度缩放因子（越小越慢）")
 
+    delta_velocity_arg = DeclareLaunchArgument(
+        "delta_velocity", default_value="0.3",
+        description="按钮增量模式（mode 1/2）MoveIt 速度缩放因子")
+
     log_path = "log"  # "screen" 调试时改为 screen
 
     # ── MoveIt 配置 ──
@@ -77,6 +82,7 @@ def generate_launch_description():
     ld = LaunchDescription()
     ld.add_action(rviz_arg)
     ld.add_action(approach_velocity_arg)
+    ld.add_action(delta_velocity_arg)
 
     # ================================================================
     # 遥操作链路
@@ -185,6 +191,7 @@ def generate_launch_description():
         prefix=_find_python(),
         parameters=[{
             "velocity_scaling": LaunchConfiguration("approach_velocity"),
+            "delta_velocity_scaling": LaunchConfiguration("delta_velocity"),
             "accel_scaling": 0.1,
         }],
     )

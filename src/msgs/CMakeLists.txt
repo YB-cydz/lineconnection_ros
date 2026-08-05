@@ -7,6 +7,8 @@ endif()
 
 find_package(ament_cmake REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/BodyJoints.msg"
@@ -17,8 +19,11 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/ContactForces.msg"
   "msg/TiansuoTeleop.msg"
   "msg/GesturesMsg.msg"
+  "msg/DeltaPoseJoint.msg"
   "srv/Replay.srv"
   DEPENDENCIES
+    geometry_msgs
+    sensor_msgs
 )
 
 ament_package()

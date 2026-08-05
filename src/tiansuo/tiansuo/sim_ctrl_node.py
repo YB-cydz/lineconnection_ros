@@ -10,12 +10,20 @@
     right_arm[7]  → /joint_command/right_arm  (ArmJoints)
     waist         → /joint_command/body        (BodyJoints, waist_yaw)
     scroll + trigger → /gesture_cmd            (GesturesMsg)
-        scroll 值 % num_gestures + 1 → gesture_id
-        trigger 值 (0~1)             → range
+        scroll 值 % num_gestures → gesture_id
+        trigger 值 (0~1)          → range
+
+按钮模式（左右手独立，button[0:3] 上升沿切换，最新按下者胜）:
+    button[0] → 正常遥操作（默认，DIRECT 直控主端臂值）
+    button[1] → 摇杆控制末端位姿 x、y 增量（速度式，基于当前位姿）
+    button[2] → 摇杆控制末端位姿 z 增量和最后一个关节（wrist_roll）增量
+    增量目标经 ``left_arm/delta_pose_joint`` 发往 plan_node 走 MoveIt 规划；
+    从增量模式切回 button[0] 时重新 APPROACH 平滑接近。
 
 控制状态机（approach.enabled 时生效）:
     WAIT      — 等待遥操数据
-    APPROACH  — MoveIt 缓慢接近当前遥操臂值（目标跟随操作者移动）
+    APPROACH  — MoveIt 缓慢接近当前遥操臂值（目标跟随操作者移动，
+                 仅对 mode==0 的臂发送目标；delta 臂保持增量控制）
     DIRECT    — 直接以遥操臂值控制
     每次遥操数据中断超过 gap_timeout 后重新开始，都先 APPROACH。
     approach.enabled = false 时与旧的纯直控行为一致。
@@ -27,12 +35,14 @@
         /master_device/state  (TiansuoTeleop) — 主端设备完整状态
         /joint_states         (JointState)    — 仿真当前状态（到达判定）
     发布:
-        /joint_command/left_arm   (ArmJoints)   — 左臂 7 关节（DIRECT 阶段）
-        /joint_command/right_arm  (ArmJoints)   — 右臂 7 关节（DIRECT 阶段）
+        /joint_command/left_arm   (ArmJoints)   — 左臂 7 关节（DIRECT 且 mode==0）
+        /joint_command/right_arm  (ArmJoints)   — 右臂 7 关节（DIRECT 且 mode==0）
         /joint_command/body       (BodyJoints)  — 腰部 (waist_yaw)
         /gesture_cmd             (GesturesMsg)  — 手势指令
         left_arm/joint_target    (JointState)   — 左臂遥操关节目标（APPROACH 阶段 → plan_node）
         right_arm/joint_target   (JointState)   — 右臂遥操关节目标（APPROACH 阶段 → plan_node）
+        left_arm/delta_pose_joint (DeltaPoseJoint) — 左臂增量目标（mode 1/2 → plan_node）
+        right_arm/delta_pose_joint (DeltaPoseJoint) — 右臂增量目标（mode 1/2 → plan_node）
 
 用法:
     ros2 run tiansuo sim_ctrl_node
@@ -46,7 +56,9 @@ import yaml
 from ament_index_python.packages import get_package_share_directory
 from rclpy.node import Node
 
-from msgs.msg import ArmJoints, BodyJoints, GesturesMsg, TiansuoTeleop
+from msgs.msg import (
+    ArmJoints, BodyJoints, DeltaPoseJoint, GesturesMsg, TiansuoTeleop,
+)
 from sensor_msgs.msg import JointState
 
 
@@ -104,12 +116,32 @@ class SimCtrlNode(Node):
         self._approach_timeout = float(ap.get("timeout", 120.0))
         self._gap_timeout = float(ap.get("gap_timeout", 2.0))
 
+        # ── 按钮增量模式（mode 1/2）配置 ──
+        md = config.get("mode", {})
+        self._delta_rate = float(md.get("delta_rate", 5.0))
+        self._scale_pose = float(md.get("scale_pose", 0.02))
+        self._scale_joint = float(md.get("scale_joint", 0.1))
+        self._joy_deadzone = float(md.get("joystick_deadzone", 0.05))
+        self._pub_deadzone = float(md.get("pub_deadzone", 0.001))
+        if self._delta_rate <= 0:
+            self._delta_rate = 5.0
+
         # ── 状态机 ──
         self._state = ST_WAIT if self._approach_enabled else ST_DIRECT
         self._approach_start: float = 0.0
         self._last_teleop_time: float = 0.0
-        self._last_sent_target: list[float] | None = None
-        self._delivered: bool = False  # joint_target 是否已确认送达 plan_node
+
+        # ── 每臂按钮模式: 0=正常遥操(直控) 1=摇杆xy增量 2=摇杆z+wrist_roll增量 ──
+        self._arm_mode = {"l": 0, "r": 0}
+        self._btn_prev = {"l": [False] * 5, "r": [False] * 5}  # 上升沿缓存
+
+        # ── APPROACH 按臂化状态（仅 mode==0 的臂进入接近）──
+        self._last_sent_target = {"l": None, "r": None}   # 每臂 7 元素列表或 None
+        self._delivered = {"l": False, "r": False}        # 每臂 joint_target 送达标志
+        self._active_approach_arms: set[str] = set()      # 正在接近的臂（必为 mode==0）
+
+        # ── delta 发布节流状态 ──
+        self._delta_last_pub = {"l": None, "r": None}     # (dx,dy,dz,djoint) 或 None
 
         # ── 最新数据缓存 ──
         self._latest: TiansuoTeleop | None = None
@@ -134,10 +166,20 @@ class SimCtrlNode(Node):
             JointState, "left_arm/joint_target", 10)
         self._pub_right_target = self.create_publisher(
             JointState, "right_arm/joint_target", 10)
+        self._pub_delta = {
+            "l": self.create_publisher(
+                DeltaPoseJoint, "left_arm/delta_pose_joint", 10),
+            "r": self.create_publisher(
+                DeltaPoseJoint, "right_arm/delta_pose_joint", 10),
+        }
 
         # ── 定时发布 ──
         period = 1.0 / pub_rate
         self._timer = self.create_timer(period, self._publish_all)
+
+        # ── 增量模式发布定时器 ──
+        self._delta_timer = self.create_timer(
+            1.0 / self._delta_rate, self._publish_delta_all)
 
         # ── approach 检查定时器（到达判定 / 目标跟随 / 超时 / 中断检测）──
         if self._approach_enabled:
@@ -148,15 +190,18 @@ class SimCtrlNode(Node):
             f"sim_ctrl_node 已就绪 | "
             f"/master_device/state → 3 路 sim 指令 + 手势 @ {pub_rate} Hz | "
             f"手势数={self._num_gestures} | "
-            f"approach={self._approach_enabled}"
+            f"approach={self._approach_enabled} | "
+            f"mode_delta={self._delta_rate}Hz"
         )
 
     # ── 订阅回调 ──
 
     def _on_teleop(self, msg: TiansuoTeleop) -> None:
-        """缓存最新遥操作数据；中断后重新开始时进入 APPROACH。"""
+        """缓存最新遥操作数据；检测按钮模式；中断后重新开始时进入 APPROACH。"""
         self._latest = msg
         self._last_teleop_time = time.monotonic()
+
+        self._detect_button_modes(msg)
 
         if self._state == ST_WAIT:
             self._enter_approach()
@@ -166,38 +211,83 @@ class SimCtrlNode(Node):
         for name, pos in zip(msg.name, msg.position):
             self._joint_positions[name] = pos
 
+    # ── 按钮模式检测 ──
+
+    def _detect_button_modes(self, msg: TiansuoTeleop) -> None:
+        """上升沿检测左右手 button[0:3]（索引 0/1/2），最新按下者胜。"""
+        for side, btn in (("l", msg.left_button), ("r", msg.right_button)):
+            for i in range(3):
+                if bool(btn[i]) and not self._btn_prev[side][i]:
+                    self._on_mode_button(side, i)
+            self._btn_prev[side] = [bool(b) for b in btn]
+
+    def _on_mode_button(self, side: str, mode: int) -> None:
+        """按钮切换该臂控制模式；从增量切回 0 时重新 APPROACH 平滑接近。"""
+        if self._arm_mode[side] == mode:
+            return  # 已在该模式，忽略重复按键
+
+        self.get_logger().info(
+            f"button[{mode}] → {side} 臂模式 {self._arm_mode[side]} → {mode}")
+        self._arm_mode[side] = mode
+        self._delta_last_pub[side] = None  # 切换瞬间重置节流，保证首帧必发
+
+        if mode == 0:
+            # 增量 → 正常：重新 MoveIt 平滑接近主端关节值
+            self._enter_approach()
+        else:
+            # 正常/增量 → 增量：该臂退出 APPROACH（增量目标接管）
+            self._active_approach_arms.discard(side)
+            if self._state == ST_APPROACH and not self._active_approach_arms:
+                self._enter_direct()
+
     # ── 状态机 ──
 
     def _enter_approach(self) -> None:
-        """进入 APPROACH：停止直控臂指令，将遥操值作为 MoveIt 目标发布。"""
+        """进入 APPROACH：停止直控臂指令，将遥操值作为 MoveIt 目标发布。
+
+        仅 mode==0 的臂进入接近（delta 臂保持增量控制，不参与接近）。
+        """
         self._state = ST_APPROACH
         self._approach_start = time.monotonic()
-        self._last_sent_target = None
-        self._delivered = False
-        self.get_logger().info("遥操开始 → APPROACH：MoveIt 缓慢接近遥操值…")
+        self._last_sent_target = {"l": None, "r": None}
+        self._delivered = {"l": False, "r": False}
+        self._active_approach_arms = {
+            s for s, m in self._arm_mode.items() if m == 0}
+
+        if not self._active_approach_arms:
+            # 双臂均为增量模式 → 无需接近任何人
+            self._enter_direct()
+            return
+
+        self.get_logger().info(
+            f"遥操开始 → APPROACH（臂 {sorted(self._active_approach_arms)} 接近中）")
         self._send_joint_targets()
 
     def _enter_direct(self) -> None:
         """进入 DIRECT：恢复以遥操值直接控制。"""
         self._state = ST_DIRECT
+        self._active_approach_arms.clear()
         self.get_logger().info("已到达遥操值 → DIRECT 直控")
 
     def _send_joint_targets(self) -> None:
-        """把当前遥操双臂关节值发布为 joint_target（供 plan_node 规划）。"""
+        """把当前遥操关节值发布为 joint_target（仅 APPROACH 中的臂，供 plan_node 规划）。"""
         latest = self._latest
         if latest is None:
             return
 
         left, right = self._teleop_arm_values(latest)
-        msg_l = JointState()
-        msg_l.name = MOVEIT_ARM_JOINTS["l"]
-        msg_l.position = left
-        msg_r = JointState()
-        msg_r.name = MOVEIT_ARM_JOINTS["r"]
-        msg_r.position = right
-        self._pub_left_target.publish(msg_l)
-        self._pub_right_target.publish(msg_r)
-        self._last_sent_target = left + right
+        for side, values in (("l", left), ("r", right)):
+            if side in self._active_approach_arms:
+                self._send_arm_target(side, values)
+
+    def _send_arm_target(self, side: str, values: list[float]) -> None:
+        """发布单臂遥操关节目标，并记录发送值（供跟随/到达判定）。"""
+        msg = JointState()
+        msg.name = MOVEIT_ARM_JOINTS[side]
+        msg.position = list(values)
+        (self._pub_left_target if side == "l"
+         else self._pub_right_target).publish(msg)
+        self._last_sent_target[side] = list(values)
 
     def _check_approach(self) -> None:
         """检查定时器：跟随重发 / 到达判定 / 超时兜底 / 数据中断检测。"""
@@ -207,49 +297,62 @@ class SimCtrlNode(Node):
             latest = self._latest
             if latest is None:
                 return
+            if not self._active_approach_arms:
+                self._enter_direct()
+                return
             left, right = self._teleop_arm_values(latest)
-            target = left + right
+            values = {"l": left, "r": right}
 
             # 1) 超时兜底：规划不可达/无规划方时强制切换直控
             if now - self._approach_start > self._approach_timeout:
                 self.get_logger().warn(
                     f"APPROACH 超过 {self._approach_timeout}s 未到达，"
                     f"强制切换 DIRECT（当前偏差可能较大，注意观察）")
-                self._state = ST_DIRECT
+                self._enter_direct()
                 return
 
-            # 2) 目标送达与跟随：
+            # 2) 目标送达与跟随（逐臂）：
             #    - 首帧丢失（plan_node 未就绪的启动竞态）→ 持续补发直到发现订阅者
             #    - 已发现订阅者但未确认送达 → 再补发一帧（reliable QoS 下
             #      已连接的帧不丢失，此后可放心只按阈值重发）
             #    - 已送达 → 仅当操作者移动超阈值时重发（跟随）
-            subs = self._pub_left_target.get_subscription_count()
-            if self._last_sent_target is None or subs == 0 or not self._delivered:
-                self._send_joint_targets()
-                if subs > 0:
-                    self._delivered = True
-            else:
-                deviation = max(
-                    abs(t - s)
-                    for t, s in zip(target, self._last_sent_target))
-                if deviation > self._retarget_dev:
-                    self._send_joint_targets()
+            for side in list(self._active_approach_arms):
+                pub = self._pub_left_target if side == "l" else self._pub_right_target
+                subs = pub.get_subscription_count()
+                if (self._last_sent_target[side] is None
+                        or subs == 0 or not self._delivered[side]):
+                    self._send_arm_target(side, values[side])
+                    if subs > 0:
+                        self._delivered[side] = True
+                else:
+                    deviation = max(
+                        abs(t - s)
+                        for t, s in zip(values[side], self._last_sent_target[side]))
+                    if deviation > self._retarget_dev:
+                        self._send_arm_target(side, values[side])
 
-            # 3) 到达判定：双臂 14 关节均接近遥操目标
-            names = MOVEIT_ARM_JOINTS["l"] + MOVEIT_ARM_JOINTS["r"]
-            if all(n in self._joint_positions for n in names):
-                error = max(
-                    abs(self._joint_positions[n] - t)
-                    for n, t in zip(names, target))
-                if error < self._tolerance:
-                    self._enter_direct()
+            # 3) 到达判定：APPROACH 中的每臂 7 关节均接近遥操目标
+            if all(self._arm_arrived(side, values[side])
+                   for side in self._active_approach_arms):
+                self._enter_direct()
 
         elif self._state == ST_DIRECT:
             # 遥操数据中断 → 回到 WAIT，下次数据重新 APPROACH
             if now - self._last_teleop_time > self._gap_timeout:
                 self.get_logger().info("遥操数据中断 → WAIT")
                 self._state = ST_WAIT
-                self._last_sent_target = None
+                self._last_sent_target = {"l": None, "r": None}
+                self._active_approach_arms.clear()
+                self._delta_last_pub = {"l": None, "r": None}  # 恢复后首帧必发
+
+    def _arm_arrived(self, side: str, target_values: list[float]) -> bool:
+        """单臂 7 关节是否均接近目标（到达判定）。"""
+        names = MOVEIT_ARM_JOINTS[side]
+        if not all(n in self._joint_positions for n in names):
+            return False
+        return max(
+            abs(self._joint_positions[n] - t)
+            for n, t in zip(names, target_values)) < self._tolerance
 
     # ── 定时发布 ──
 
@@ -258,10 +361,13 @@ class SimCtrlNode(Node):
         if latest is None:
             return
 
-        # 臂指令：APPROACH 阶段不发布（由 trac_node 独占执行 MoveIt 轨迹）
+        # 臂指令：APPROACH 期间不发布（由 trac_node 独占执行 MoveIt 轨迹）；
+        # delta 臂（mode!=0）不发布直控（由 trac_node 执行增量轨迹）
         if self._state != ST_APPROACH:
-            self._pub_left_arm.publish(self._build_arm_msg(latest.left_arm))
-            self._pub_right_arm.publish(self._build_arm_msg(latest.right_arm))
+            if self._arm_mode["l"] == 0:
+                self._pub_left_arm.publish(self._build_arm_msg(latest.left_arm))
+            if self._arm_mode["r"] == 0:
+                self._pub_right_arm.publish(self._build_arm_msg(latest.right_arm))
 
         # 身体（仅腰部 yaw）
         self._pub_body.publish(self._build_body_msg(latest.waist))
@@ -269,8 +375,57 @@ class SimCtrlNode(Node):
         # 手势（scroll → ID, trigger → range）
         self._pub_gesture.publish(self._build_gesture_msg(
             latest.left_scroll, latest.right_scroll,
-            abs(latest.left_joystick[0]), abs(latest.right_joystick[0]),
+            float(latest.left_trigger), float(latest.right_trigger),
         ))
+
+    # ── 增量模式发布（mode 1/2）──
+
+    def _publish_delta_all(self) -> None:
+        """delta 定时器：为增量模式臂发布组合增量目标（节流+死区）。"""
+        latest = self._latest
+        if latest is None or self._state == ST_WAIT:
+            return
+
+        for side in ("l", "r"):
+            if self._arm_mode[side] in (1, 2) and side not in self._active_approach_arms:
+                self._publish_delta_arm(side, self._arm_mode[side], latest)
+
+    def _publish_delta_arm(self, side: str, mode: int, latest: TiansuoTeleop) -> None:
+        """发布单臂增量目标；与上次发布之差小于死区则不发（回中必发一次零）。"""
+        joystick = latest.left_joystick if side == "l" else latest.right_joystick
+        jx = 0.0 if abs(float(joystick[0])) < self._joy_deadzone else float(joystick[0])
+        jy = 0.0 if abs(float(joystick[1])) < self._joy_deadzone else float(joystick[1])
+
+        if mode == 1:
+            # 摇杆[0] → x 增量, 摇杆[1] → y 增量
+            dx, dy, dz, djoint = (
+                jx * self._scale_pose, jy * self._scale_pose, 0.0, 0.0)
+            joint_name = ""
+        else:  # mode == 2
+            # 摇杆[0] → z 增量, 摇杆[1] → 最后一个关节 (wrist_roll) 增量
+            dx, dy, dz, djoint = (
+                0.0, 0.0, jx * self._scale_pose, jy * self._scale_joint)
+            joint_name = f"wrist_roll_{side}_joint"
+
+        prev = self._delta_last_pub[side]
+        if prev is not None and max(
+                abs(dx - prev[0]), abs(dy - prev[1]),
+                abs(dz - prev[2]), abs(djoint - prev[3])) < self._pub_deadzone:
+            return  # 节流；回中时上次非零 → 差大 → 必发一次零增量停住
+
+        msg = DeltaPoseJoint()
+        msg.pose.header.stamp = self.get_clock().now().to_msg()
+        msg.pose.header.frame_id = "base"
+        msg.pose.pose.position.x = dx
+        msg.pose.pose.position.y = dy
+        msg.pose.pose.position.z = dz
+        msg.pose.pose.orientation.w = 1.0  # 单位四元数 = 无旋转增量
+        if joint_name:
+            msg.joints.name = [joint_name]
+            msg.joints.position = [float(djoint)]
+
+        self._pub_delta[side].publish(msg)
+        self._delta_last_pub[side] = (dx, dy, dz, djoint)
 
     # ── 工具方法 ──
 

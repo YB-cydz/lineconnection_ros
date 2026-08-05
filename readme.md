@@ -176,4 +176,12 @@ ros2 launch tiansuo teleop_all.launch.py # 如果两边手不一样启动这个
 ros2 launch tiansuo teleop_sim.launch.py               # 默认无 RViz
 ros2 launch tiansuo teleop_sim.launch.py rviz:=true    # 开启 RViz 查看规划
 ```
+
+### 遥操作按钮模式（增量控制）
+
+左右手 `button[0:3]` 独立切换控制模式（最新按下者胜）：button[0] 正常直控遥操作；button[1] 用摇杆控制末端位姿 x、y 增量；button[2] 用摇杆控制末端位姿 z 增量和最后一个关节（wrist_roll）角度增量。增量目标经 `delta_pose_joint` 由 MoveIt 规划执行（速度缩放 `delta_velocity` 可调），松回摇杆即停；切回 button[0] 时自动重新 APPROACH 平滑返回直控。手势幅度改由扳机（`left_trigger`/`right_trigger`）控制。摇杆映射、死区、比例在 `sim_ctrl.yaml` 的 `mode` 段配置。
+
+```bash
+ros2 launch tiansuo teleop_sim.launch.py delta_velocity:=0.2    # 增量模式速度
+```
   

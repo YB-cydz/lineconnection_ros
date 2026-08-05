@@ -167,4 +167,13 @@ ros2 launch tiansuo teleop_gesture.launch.py # DFX
 ros2 launch tiansuo teleop_g2.launch.py # G2
 ros2 launch tiansuo teleop_all.launch.py # 如果两边手不一样启动这个
 ```
+
+### 遥操作仿真（MoveIt 安全接近）
+
+每次遥操数据流开始（含中断后重新开始），双臂先由 MoveIt 规划一条缓慢轨迹接近当前遥操值（速度缩放 `approach_velocity` 可调），到达后切换为直接遥操直控，避免瞬移 snap 撞到障碍物。接近期间操作者移动主端，目标会跟随重规划；超时则强制切换直控兜底。`sim_ctrl.yaml` 的 `approach` 段可关闭该功能（回到纯直控）。状态切换在 `sim_ctrl_node` 日志可见。
+
+```bash
+ros2 launch tiansuo teleop_sim.launch.py               # 默认无 RViz
+ros2 launch tiansuo teleop_sim.launch.py rviz:=true    # 开启 RViz 查看规划
+```
   

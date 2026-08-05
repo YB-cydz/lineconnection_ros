@@ -164,7 +164,7 @@ def generate_launch_description():
         output=log_path,
         prefix=_find_python(),
     )
-    #ld.add_action(scene_objects_node)
+    ld.add_action(scene_objects_node)
 
     # ================================================================
     # 初始化 & 手势

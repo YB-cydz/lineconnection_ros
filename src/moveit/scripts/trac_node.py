@@ -5,6 +5,11 @@
 接收 MoveIt 规划结果，线性插值后发布到 ``/joint_command/<left_arm|right_arm>``
 驱动仿真手臂运动。
 
+目标终态（succeed/canceled）由 execute 协程统一转换：插值定时器只置位
+_GoalState 标志，协程等待标志后做唯一一次状态转换，避免与 rclpy 的
+自动 abort（execute 回调返回后若目标仍 active 则 abort）并发导致
+SUCCEEDED→ABORT 非法转换崩溃。
+
 话题:
     /joint_command/left_arm       (ArmJoints)    → 发布
     /joint_command/right_arm      (ArmJoints)    → 发布
@@ -17,10 +22,13 @@ Action:
     exec_rate  (double, 默认 100.0) — 轨迹插值执行频率 Hz
 """
 
+from functools import partial
+
 import rclpy
 from rclpy.node import Node
 from rclpy.action import ActionServer, CancelResponse, GoalResponse
 from rclpy.callback_groups import ReentrantCallbackGroup
+from rclpy.task import Future
 
 from control_msgs.action import FollowJointTrajectory
 from builtin_interfaces.msg import Duration
@@ -50,6 +58,20 @@ def _build_traj_joint_to_field(side: str) -> dict[str, str]:
     for field, jname_tpl in ARM_MSG_FIELDS:
         mapping[jname_tpl.format(side=side_code)] = field
     return mapping
+
+
+class _GoalState:
+    """单个轨迹目标的执行状态（execute 协程与插值定时器共享）。
+
+    done_future 由插值定时器在完成/取消时 resolve，用于唤醒
+    execute 协程做终态转换。不能用 asyncio.sleep —— rclpy 的
+    Task 机制没有运行中的 asyncio 事件循环，只能用 rclpy Future。
+    """
+
+    def __init__(self):
+        self.finished = False      # 轨迹插值完成（由 _exec_step 置位）
+        self.cancelled = False     # 收到取消请求（由 _exec_step 置位）
+        self.done_future = Future()
 
 
 # ============================================================
@@ -84,12 +106,14 @@ class TracNode(Node):
         self._exec_rate = exec_rate
         self._exec_timers: dict[str, rclpy.timer.Timer | None] = {}
         self._active_goals: dict[str, object] = {}
+        self._goal_states: dict[str, _GoalState | None] = {}
         self._traj_data: dict[str, dict] = {}
         self._exec_generation: dict[str, int] = {}
 
         for ctrl_name, cfg in ARM_CONTROLLER_CONFIG.items():
             self._exec_timers[ctrl_name] = None
             self._active_goals[ctrl_name] = None
+            self._goal_states[ctrl_name] = None
             self._traj_data[ctrl_name] = None
 
             cfg["traj_to_field"] = _build_traj_joint_to_field(cfg["side"])
@@ -101,7 +125,11 @@ class TracNode(Node):
                 self,
                 FollowJointTrajectory,
                 cfg["action"],
-                execute_callback=lambda _: FollowJointTrajectory.Result(),
+                # 注意：execute 回调必须是真正的协程函数（或用 partial 包装），
+                # 不能用 lambda —— rclpy 的 await_or_execute 用
+                # inspect.iscoroutinefunction 判断，lambda 返回协程对象但不被 await，
+                # 会把未执行的协程当结果返回导致断言崩溃
+                execute_callback=partial(self._on_execute, ctrl_name=ctrl_name),
                 goal_callback=lambda req, c=ctrl_name: self._on_goal(req, c),
                 handle_accepted_callback=lambda gh, c=ctrl_name: self._handle_accepted(gh, c),
                 cancel_callback=lambda req, c=ctrl_name: self._on_cancel(req, c),
@@ -130,7 +158,11 @@ class TracNode(Node):
     def _handle_accepted(self, goal_handle, ctrl_name: str):
         cfg = ARM_CONTROLLER_CONFIG[ctrl_name]
 
+        old_state = self._goal_states.get(ctrl_name)
         old_goal = self._active_goals.get(ctrl_name)
+        if old_state is not None:
+            old_state.finished = True
+            self._resolve_goal_wait(old_state)
         self._cancel_execution(ctrl_name)
         if old_goal is not None:
             try:
@@ -142,6 +174,7 @@ class TracNode(Node):
         self._exec_generation[ctrl_name] = gen
 
         self._active_goals[ctrl_name] = goal_handle
+        self._goal_states[ctrl_name] = _GoalState()
         goal_handle.execute()
         traj = goal_handle.request.trajectory
 
@@ -216,6 +249,45 @@ class TracNode(Node):
             self._exec_timers[ctrl_name] = None
         self._traj_data[ctrl_name] = None
         self._active_goals[ctrl_name] = None
+        self._goal_states[ctrl_name] = None
+
+    @staticmethod
+    def _resolve_goal_wait(state: _GoalState) -> None:
+        """resolve 目标的 done_future，唤醒等待中的 execute 协程。"""
+        try:
+            state.done_future.set_result(None)
+        except Exception:
+            pass  # 已被 resolve（如取消与完成竞态）
+
+    async def _on_execute(self, goal_handle, ctrl_name: str):
+        """execute 协程：目标终态（succeed/canceled）的唯一转换者。
+
+        插值定时器 _exec_step 只置位 _GoalState 标志并 resolve
+        done_future，本协程被唤醒后做唯一一次状态转换。协程返回时
+        目标已处于终态，rclpy 的自动 abort（execute 回调返回后若
+        is_active 仍为真则 abort）不会触发，消除与定时器并发转换
+        导致的 SUCCEEDED→ABORT 非法状态崩溃。
+
+        注意：不能用 asyncio.sleep 轮询 —— rclpy 的 Task 机制没有
+        运行中的 asyncio 事件循环，只能 await rclpy Future。
+        """
+        state = self._goal_states.get(ctrl_name)
+        if state is None:
+            return FollowJointTrajectory.Result()
+
+        await state.done_future
+
+        # 已被新目标取代（is_active=False）：不做转换，终态由接管方处理
+        if not goal_handle.is_active:
+            return FollowJointTrajectory.Result()
+
+        if state.cancelled:
+            self.get_logger().info(f"[{ctrl_name}] 轨迹取消，上报取消")
+            goal_handle.canceled()
+        else:
+            self.get_logger().debug(f"[{ctrl_name}] 轨迹完成，上报成功")
+            goal_handle.succeed()
+        return FollowJointTrajectory.Result()
 
     def _exec_step(self, ctrl_name: str):
         goal_handle = self._active_goals.get(ctrl_name)
@@ -237,11 +309,11 @@ class TracNode(Node):
 
         if goal_handle.is_cancel_requested:
             self.get_logger().info(f"[{ctrl_name}] goal 已取消")
+            state = self._goal_states.get(ctrl_name)
+            if state is not None:
+                state.cancelled = True
+                self._resolve_goal_wait(state)
             self._cancel_execution(ctrl_name)
-            try:
-                goal_handle.canceled()
-            except Exception:
-                pass
             return
 
         elapsed = (self.get_clock().now() - traj_data["start_wall"])
@@ -253,11 +325,11 @@ class TracNode(Node):
         if t >= total_dur:
             self._publish_arm_cmd(cfg, traj_data["joint_indices"], traj_data["positions"][-1])
             self.get_logger().info(f"[{ctrl_name}] 轨迹执行完成 ({total_dur:.2f}s)")
+            state = self._goal_states.get(ctrl_name)
+            if state is not None:
+                state.finished = True
+                self._resolve_goal_wait(state)
             self._cancel_execution(ctrl_name)
-            try:
-                goal_handle.succeed()
-            except Exception:
-                pass
             return
 
         interp_pos = self._interpolate(t, times, traj_data["positions"])

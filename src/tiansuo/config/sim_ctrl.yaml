@@ -5,3 +5,12 @@ sim_ctrl:
 
   # 手势数量（scroll 值 % num_gestures + 1 → gesture_id）
   num_gestures: 5
+
+  # 先 MoveIt 缓慢接近遥操值，再切换直控
+  approach:
+    enabled: true             # false = 回到纯直控（旧行为）
+    tolerance: 0.05           # 到达判定容差 (rad)：双臂 14 关节均在此范围内视为到达
+    retarget_deviation: 0.15  # 遥操目标跟随重发阈值 (rad)：偏差超阈值时重新规划
+    check_period: 0.5         # 到达检查/跟随重发周期 (s)
+    timeout: 120.0            # APPROACH 超时 (s)，超时强制切换直控（兜底）
+    gap_timeout: 2.0          # 遥操数据中断判定 (s)，中断后重新开始先 APPROACH

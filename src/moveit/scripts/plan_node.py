@@ -1,51 +1,94 @@
 #!/usr/bin/env python3
 """plan_node — 话题驱动的 MoveIt 规划执行节点。
 
-订阅指定臂的末端目标位姿话题（PoseStamped），
-转化为 MoveGroup action goal 发送到 ``/move_group``，
-plan + execute（plan_only=false）。
+支持四种输入模式（每种分左右臂）：
 
-话题:
-    left_arm/target_pose   → 左臂末端目标位姿（``left_tcp_link``）
-    right_arm/target_pose  → 右臂末端目标位姿（``right_tcp_link``）
+============ ========================== ====== ============================================
+模式          话题                       消息    说明
+============ ========================== ====== ============================================
+末端绝对位姿  left_arm/target_pose       Pose   ``PositionConstraint`` + ``OrientationConstraint``
+末端位姿增量  left_arm/delta_pose        Pose   查当前末端 TF，世界坐标系叠加后同模式 1
+目标关节角度  left_arm/joint_target      Joint  直接构建 ``JointConstraint`` 列表
+关节角度增量  left_arm/delta_joint       Joint  查 ``/joint_states`` 当前值，叠加后同模式 3
+============ ========================== ====== ============================================
+
+（右臂话题将 ``left_arm`` 换为 ``right_arm``，下同。）
 
 参数:
-    velocity_scaling  (double, 默认 0.1)  — 速度缩放因子
-    accel_scaling     (double, 默认 0.1)  — 加速度缩放因子
-    planner_id        (string, 默认 "")   — 规划器 ID（空=使用默认）
-    allowed_planning_time (double, 默认 0.1) — 单次规划超时 (s)
-    orientation_tol       (double, 默认 0.1) — 朝向容差 (rad)
+    velocity_scaling       (double, 默认 0.1)  — 速度缩放因子
+    acceleration_scaling   (double, 默认 0.1)  — 加速度缩放因子
+    planner_id             (string, 默认 "")   — 规划器 ID（空=使用默认）
+    allowed_planning_time  (double, 默认 0.1)  — 单次规划超时 (s)
+    orientation_tol        (double, 默认 0.01) — 朝向容差 (rad)
+    joint_tolerance        (double, 默认 0.001)— 关节位置容差 (rad)
 """
 
 import rclpy
 from rclpy.node import Node
+from rclpy.time import Time
+from rclpy.duration import Duration
 from rclpy.action import ActionClient
 
-from geometry_msgs.msg import PoseStamped
+from geometry_msgs.msg import PoseStamped, Pose, Quaternion, Point, TransformStamped
+from sensor_msgs.msg import JointState
 from moveit_msgs.action import MoveGroup
 from moveit_msgs.msg import (
     BoundingVolume,
     Constraints,
+    JointConstraint,
     OrientationConstraint,
     PositionConstraint,
 )
 from shape_msgs.msg import SolidPrimitive
 
+import tf2_ros
 
-# 臂配置：订阅话题 → 规划组 / 末端 link
+
+# ═══════════════════════════════════════════════════════════════
+# 臂关节名（与 moveit_bridge_node 中 ARM_MSG_FIELDS 保持一致）
+# ═══════════════════════════════════════════════════════════════
+
+_ARM_JOINT_FIELDS = [
+    "shoulder_pitch",
+    "shoulder_roll",
+    "shoulder_yaw",
+    "elbow_pitch",
+    "elbow_yaw",
+    "wrist_pitch",
+    "wrist_roll",
+]
+
+LEFT_ARM_JOINTS = [f"{name}_l_joint" for name in _ARM_JOINT_FIELDS]
+RIGHT_ARM_JOINTS = [f"{name}_r_joint" for name in _ARM_JOINT_FIELDS]
+
+
+# ═══════════════════════════════════════════════════════════════
+# 臂配置：话题 → 规划组 / 末端 link
+# ═══════════════════════════════════════════════════════════════
+
 ARM_CONFIG = {
     "left_arm": {
-        "topic": "left_arm/target_pose",
+        "pose_topic":       "left_arm/target_pose",
+        "delta_pose_topic": "left_arm/delta_pose",
+        "joint_topic":      "left_arm/joint_target",
+        "delta_joint_topic":"left_arm/delta_joint",
         "group": "left_arm",
-        "link": "left_tcp_link",
+        "link":  "left_tcp_link",
     },
     "right_arm": {
-        "topic": "right_arm/target_pose",
+        "pose_topic":       "right_arm/target_pose",
+        "delta_pose_topic": "right_arm/delta_pose",
+        "joint_topic":      "right_arm/joint_target",
+        "delta_joint_topic":"right_arm/delta_joint",
         "group": "right_arm",
-        "link": "right_tcp_link",
+        "link":  "right_tcp_link",
     },
 }
 
+
+# ═══════════════════════════════════════════════════════════════
+# 辅助函数
+# ═══════════════════════════════════════════════════════════════
 
 def _make_goal_constraints(pose: PoseStamped, link_name: str, orientation_tol: float) -> Constraints:
     """从 PoseStamped 构建 goal_constraints（位置 + 朝向）。
@@ -82,8 +125,70 @@ def _make_goal_constraints(pose: PoseStamped, link_name: str, orientation_tol: f
     )
 
 
+def _make_joint_constraints(
+    joint_names: list[str],
+    positions: list[float],
+    tolerance: float = 0.001,
+) -> Constraints:
+    """从关节名/位置对构建 goal_constraints（关节约束）。"""
+    return Constraints(
+        joint_constraints=[
+            JointConstraint(
+                joint_name=name,
+                position=pos,
+                tolerance_above=tolerance,
+                tolerance_below=tolerance,
+                weight=1.0,
+            )
+            for name, pos in zip(joint_names, positions)
+        ],
+    )
+
+
+def _quat_multiply(q1: Quaternion, q2: Quaternion) -> Quaternion:
+    """四元数乘法 q1 * q2（先应用 q2 再应用 q1）。"""
+    return Quaternion(
+        x=q1.w * q2.x + q1.x * q2.w + q1.y * q2.z - q1.z * q2.y,
+        y=q1.w * q2.y - q1.x * q2.z + q1.y * q2.w + q1.z * q2.x,
+        z=q1.w * q2.z + q1.x * q2.y - q1.y * q2.x + q1.z * q2.w,
+        w=q1.w * q2.w - q1.x * q2.x - q1.y * q2.y - q1.z * q2.z,
+    )
+
+
+def _transform_to_pose(t: TransformStamped) -> Pose:
+    """TransformStamped → Pose。"""
+    return Pose(
+        position=Point(
+            x=t.transform.translation.x,
+            y=t.transform.translation.y,
+            z=t.transform.translation.z,
+        ),
+        orientation=t.transform.rotation,
+    )
+
+
+def _apply_delta_pose(current: Pose, delta: Pose) -> Pose:
+    """在 current 位姿上叠加 world 坐标系增量 delta，返回新位姿。
+
+    位置: new = current + delta
+    朝向: new = delta.orientation * current.orientation（delta 旋转作用于 world 系）
+    """
+    return Pose(
+        position=Point(
+            x=current.position.x + delta.position.x,
+            y=current.position.y + delta.position.y,
+            z=current.position.z + delta.position.z,
+        ),
+        orientation=_quat_multiply(delta.orientation, current.orientation),
+    )
+
+
+# ═══════════════════════════════════════════════════════════════
+# PlanNode
+# ═══════════════════════════════════════════════════════════════
+
 class PlanNode(Node):
-    """订阅目标位姿，转化为 MoveGroup action 并发送。"""
+    """订阅四种目标话题，转化为 MoveGroup action 并发送。"""
 
     def __init__(self):
         super().__init__("plan_node")
@@ -93,6 +198,7 @@ class PlanNode(Node):
         self.declare_parameter("accel_scaling", 0.1)
         self.declare_parameter("planner_id", "")
         self.declare_parameter("orientation_tol", 0.01)
+        self.declare_parameter("joint_tolerance", 0.001)
 
         # ── Action 客户端 ──
         self._action_client = ActionClient(self, MoveGroup, "/move_action")
@@ -101,27 +207,149 @@ class PlanNode(Node):
             self.get_logger().error("move_group action server 未就绪，退出")
             raise RuntimeError("Action server not available")
         self.get_logger().info("已连接 move_group action server")
-        # ── 订阅 ──
-        self._subs = {}
-        for arm, cfg in ARM_CONFIG.items():
-            sub = self.create_subscription(
-                PoseStamped,
-                cfg["topic"],
-                lambda msg, a=arm, c=cfg: self._on_target_pose(msg, a, c),
-                10,
-            )
-            self._subs[arm] = sub
 
-        self.get_logger().info(
-            f"plan_node 已就绪 | "
-            f"left: {ARM_CONFIG['left_arm']['topic']} | "
-            f"right: {ARM_CONFIG['right_arm']['topic']}"
+        # ── TF 缓存与监听（位姿增量模式查询当前末端位姿）──
+        self._tf_buffer = tf2_ros.Buffer()
+        self._tf_listener = tf2_ros.TransformListener(self._tf_buffer, self)
+
+        # ── 当前关节状态缓存（关节增量模式查询当前关节值）──
+        self._joint_positions: dict[str, float] = {}
+        self.create_subscription(
+            JointState, "/joint_states", self._on_joint_state, 10,
         )
 
-    # ── 回调 ──
+        # ── 订阅四种话题 × 双臂 = 8 个订阅 ──
+        self._subs: dict[str, list] = {}
+        for arm, cfg in ARM_CONFIG.items():
+            subs = []
+            # 1) 末端绝对位姿
+            subs.append(self.create_subscription(
+                PoseStamped, cfg["pose_topic"],
+                lambda msg, a=arm, c=cfg: self._on_target_pose(msg, a, c), 10,
+            ))
+            # 2) 末端位姿增量
+            subs.append(self.create_subscription(
+                PoseStamped, cfg["delta_pose_topic"],
+                lambda msg, a=arm, c=cfg: self._on_delta_pose(msg, a, c), 10,
+            ))
+            # 3) 目标关节角度
+            subs.append(self.create_subscription(
+                JointState, cfg["joint_topic"],
+                lambda msg, a=arm, c=cfg: self._on_joint_target(msg, a, c), 10,
+            ))
+            # 4) 关节角度增量
+            subs.append(self.create_subscription(
+                JointState, cfg["delta_joint_topic"],
+                lambda msg, a=arm, c=cfg: self._on_delta_joint(msg, a, c), 10,
+            ))
+            self._subs[arm] = subs
+
+        self.get_logger().info(
+            f"plan_node 已就绪 | 每种模式各 2 路 = 8 个话题 | "
+            f"pose / delta_pose / joint_target / delta_joint"
+        )
+
+    # ── 关节状态缓存 ──────────────────────────────────────────
+
+    def _on_joint_state(self, msg: JointState):
+        """缓存 /joint_states 当前值，供关节增量模式使用。"""
+        for name, pos in zip(msg.name, msg.position):
+            self._joint_positions[name] = pos
+
+    # ── 模式 1：末端绝对位姿 ─────────────────────────────────
 
     def _on_target_pose(self, msg: PoseStamped, arm: str, cfg: dict):
-        """收到目标位姿，构建 goal 并异步发送。"""
+        """收到绝对目标位姿。"""
+        orientation_tol = self._get_orientation_tol()
+        constraints = _make_goal_constraints(msg, cfg["link"], orientation_tol)
+        self._send_goal(arm, cfg, constraints)
+
+    # ── 模式 2：末端位姿增量 ─────────────────────────────────
+
+    def _on_delta_pose(self, msg: PoseStamped, arm: str, cfg: dict):
+        """收到位姿增量（world 坐标系），叠加到当前末端位姿。"""
+        try:
+            transform = self._tf_buffer.lookup_transform(
+                "base", cfg["link"], Time(), timeout=Duration(seconds=0.5),
+            )
+        except tf2_ros.LookupException as e:
+            self.get_logger().warn(
+                f"[{arm}] delta_pose: TF 查询失败 ({e})，跳过"
+            )
+            return
+
+        current_pose = _transform_to_pose(transform)
+        new_pose = _apply_delta_pose(current_pose, msg.pose)
+
+        # 构造 PoseStamped 复用位姿约束逻辑
+        target = PoseStamped()
+        target.header.stamp = self.get_clock().now().to_msg()
+        target.header.frame_id = "base"
+        target.pose = new_pose
+
+        orientation_tol = self._get_orientation_tol()
+        constraints = _make_goal_constraints(target, cfg["link"], orientation_tol)
+
+        p = new_pose.position
+        self.get_logger().info(
+            f"[{arm}] 位姿增量 → ({p.x:.3f}, {p.y:.3f}, {p.z:.3f}) 规划中..."
+        )
+        self._send_goal(arm, cfg, constraints)
+
+    # ── 模式 3：目标关节角度 ─────────────────────────────────
+
+    def _on_joint_target(self, msg: JointState, arm: str, cfg: dict):
+        """收到目标关节角度，直接构建 JointConstraint。"""
+        if not msg.name:
+            self.get_logger().warn(f"[{arm}] joint_target: JointState.name 为空，跳过")
+            return
+
+        joint_tol = self._get_joint_tolerance()
+        constraints = _make_joint_constraints(msg.name, msg.position, joint_tol)
+
+        names_str = ", ".join(
+            f"{n}={p:.3f}" for n, p in zip(msg.name[:3], msg.position[:3])
+        )
+        if len(msg.name) > 3:
+            names_str += ", …"
+        self.get_logger().info(
+            f"[{arm}] 关节目标 ({names_str}) → 规划中..."
+        )
+        self._send_goal(arm, cfg, constraints)
+
+    # ── 模式 4：关节角度增量 ─────────────────────────────────
+
+    def _on_delta_joint(self, msg: JointState, arm: str, cfg: dict):
+        """收到关节角度增量，叠加到当前关节值。"""
+        if not msg.name:
+            self.get_logger().warn(f"[{arm}] delta_joint: JointState.name 为空，跳过")
+            return
+
+        target_names = []
+        target_positions = []
+        for name, delta in zip(msg.name, msg.position):
+            current = self._joint_positions.get(name, 0.0)
+            target_names.append(name)
+            target_positions.append(current + delta)
+
+        joint_tol = self._get_joint_tolerance()
+        constraints = _make_joint_constraints(target_names, target_positions, joint_tol)
+
+        names_str = ", ".join(
+            f"{n}={tp:.3f}(+{d:.3f})"
+            for n, tp, d in zip(target_names[:3], target_positions[:3], msg.position[:3])
+        )
+        if len(msg.name) > 3:
+            names_str += ", …"
+        self.get_logger().info(
+            f"[{arm}] 关节增量 ({names_str}) → 规划中..."
+        )
+        self._send_goal(arm, cfg, constraints)
+
+    # ── 通用：构建 Goal 并异步发送 ────────────────────────────
+
+    def _send_goal(self, arm: str, cfg: dict, constraints: Constraints):
+        """构建 MoveGroup.Goal 并异步发送（四种模式共用）。"""
         goal = MoveGroup.Goal()
 
         goal.request.group_name = cfg["group"]
@@ -135,24 +363,12 @@ class PlanNode(Node):
         goal.request.max_acceleration_scaling_factor = (
             self.get_parameter("accel_scaling").get_parameter_value().double_value
         )
-
-        orientation_tol = (
-            self.get_parameter("orientation_tol").get_parameter_value().double_value
-        )
-
-        goal.request.goal_constraints = [
-            _make_goal_constraints(msg, cfg["link"], orientation_tol),
-        ]
-
         goal.request.allowed_planning_time = 0.1
+
+        goal.request.goal_constraints = [constraints]
 
         goal.planning_options.plan_only = False
         goal.planning_options.look_around = False
-
-        p = msg.pose.position
-        self.get_logger().info(
-            f"[{arm}] 目标位姿 ({p.x:.3f}, {p.y:.3f}, {p.z:.3f}) → 规划中..."
-        )
 
         send_goal_future = self._action_client.send_goal_async(
             goal, feedback_callback=self._on_feedback(arm),
@@ -160,6 +376,8 @@ class PlanNode(Node):
         send_goal_future.add_done_callback(
             lambda f, a=arm: self._on_goal_response(f, a)
         )
+
+    # ── Action 回调（不变）────────────────────────────────────
 
     def _on_goal_response(self, future, arm: str):
         """goal 被 accept/reject 后的回调。"""
@@ -177,8 +395,7 @@ class PlanNode(Node):
         """执行完成后的回调。"""
         result = future.result()
         status = result.result.error_code
-        # MoveItErrorCodes.val: 1=SUCCESS
-        if status.val == 1:
+        if status.val == 1:  # MoveItErrorCodes: 1 = SUCCESS
             self.get_logger().info(f"[{arm}] 执行成功")
         else:
             self.get_logger().error(
@@ -191,6 +408,14 @@ class PlanNode(Node):
             state = feedback_msg.feedback.state
             self.get_logger().debug(f"[{arm}] 状态: {state}")
         return cb
+
+    # ── 参数读取快捷方法 ──────────────────────────────────────
+
+    def _get_orientation_tol(self) -> float:
+        return self.get_parameter("orientation_tol").get_parameter_value().double_value
+
+    def _get_joint_tolerance(self) -> float:
+        return self.get_parameter("joint_tolerance").get_parameter_value().double_value
 
 
 def main(args=None):

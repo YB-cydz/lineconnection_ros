@@ -4,10 +4,11 @@
 =============================
 
 节点:
-    zmq_node      — ZMQ 接收 → /master_device/state
-    sim_ctrl_node — 遥操作数据 → 仿真控制话题 + 手势指令
-    ctrl_node     — 仿真控制话题 → 机器控制话题
-    gesture_node  — 手势指令 → 仿真控制话题
+    zmq_node          — ZMQ 接收 → /master_device/state
+    sim_ctrl_node     — 遥操作数据 → 仿真控制话题 + 手势指令
+    ctrl_node         — 仿真控制话题 → 机器控制话题
+    g2_gesture_node   — 手势指令 → G2 手角度话题
+    f2_gesture_node   — 手势指令 → F2 手仿真控制话题
 用法:
     ros2 launch tiansuo teleop_gesture.launch.py
 """
@@ -46,10 +47,10 @@ def generate_launch_description():
         prefix=_find_python(),
     )
 
-    g2_ctrl_node = Node(
-        package="tianyi",
-        executable="g2_ctrl_node",
-        name="g2_ctrl_node",
+    g2_gesture_node = Node(
+        package="hand",
+        executable="g2_gesture_node",
+        name="g2_gesture_node",
         output="screen",
         prefix=_find_python(),
     )
@@ -62,12 +63,12 @@ def generate_launch_description():
             prefix=_find_python(),
         )
     
-    gesture_node = Node(
-        package="planner",
-        executable="gesture_node",
-        name="gesture_node",
+    f2_gesture_node = Node(
+        package="hand",
+        executable="f2_gesture_node",
+        name="f2_gesture_node",
         output="screen",
         prefix=_find_python(),
     )
 
-    return LaunchDescription([zmq_node, sim_ctrl_node, g2_ctrl_node, ctrl_node, gesture_node])
+    return LaunchDescription([zmq_node, sim_ctrl_node, g2_gesture_node, ctrl_node, f2_gesture_node])

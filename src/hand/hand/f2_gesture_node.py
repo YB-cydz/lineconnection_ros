@@ -11,7 +11,7 @@
 其余 6 关节固定为 0:
     thumb_3, thumb_4, index_2, middle_2, ring_2, little_2
 
-YAML 配置从 ``planner/config/gesture_poses.yaml`` 读取。
+YAML 配置从 ``hand/config/f2_gestures.yaml`` 读取。
 
 话题:
     订阅:
@@ -21,7 +21,7 @@ YAML 配置从 ``planner/config/gesture_poses.yaml`` 读取。
         /joint_command/right_hand  (HandJoints)
 
 用法:
-    ros2 run planner gesture_node
+    ros2 run hand f2_gesture_node
 """
 
 import os
@@ -57,13 +57,13 @@ _FIXED_ZERO_FIELDS: List[str] = [
 
 
 def _load_gesture_config() -> dict:
-    """从 planner share 目录加载手势配置 YAML。
+    """从 hand share 目录加载手势配置 YAML。
 
     返回以 gesture_id 为 key 的字典:
         {1: {"description": "拿捏", "min": [...], "max": [...]}, ...}
     """
-    share = get_package_share_directory("planner")
-    path = os.path.join(share, "config", "gesture_poses.yaml")
+    share = get_package_share_directory("hand")
+    path = os.path.join(share, "config", "f2_gestures.yaml")
     with open(path, "r") as f:
         config = yaml.safe_load(f)
 
@@ -85,7 +85,7 @@ class GestureNode(Node):
     """
 
     def __init__(self):
-        super().__init__("gesture_node")
+        super().__init__("f2_gesture_node")
 
         # ── 加载手势配置 ──
         self._gestures: dict = _load_gesture_config()

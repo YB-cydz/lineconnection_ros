@@ -26,11 +26,11 @@ class ArmInitNode(Node):
     """发布双臂初始目标位姿，支持启动时自动执行和服务触发。"""
 
     def __init__(self):
-        super().__init__("arm_init")
+        super().__init__("arm_init_node")
 
         # 通过 ament index 定位配置文件（不以 __file__ 推算）
         default_config = os.path.join(
-            get_package_share_directory("planner"), "config", "arm_init_poses.yaml")
+            get_package_share_directory("moveit"), "config", "arm_init_poses.yaml")
         self.declare_parameter("config_file", default_config)
 
         # 从 YAML 加载位姿并声明参数

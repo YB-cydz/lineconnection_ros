@@ -22,7 +22,7 @@ G2 灵巧手控制节点（13 自由度 RH5DG2）
    11: thumb_joint1_bend     (大拇指第一关节) 1000 ∼ 1550
    12: thumb_joint2_bend     (大拇指第二关节) 1450 ∼ 2040
 
-YAML 配置从 ``tianyi/config/g2_gesture.yaml`` 读取。
+YAML 配置从 ``hand/config/g2_gestures.yaml`` 读取。
 
 话题:
     订阅:
@@ -32,7 +32,7 @@ YAML 配置从 ``tianyi/config/g2_gesture.yaml`` 读取。
         /right_hand/angle_set  (SetAngle1, hand_id=1) — 右手 13 关节
 
 用法:
-    ros2 run tianyi g2_ctrl_node
+    ros2 run hand g2_gesture_node
 """
 
 import os
@@ -84,14 +84,14 @@ _NUM_JOINTS: int = 13
 
 
 def _load_gesture_config() -> dict:
-    """从 tianyi share 目录加载 G2 手势配置 YAML。
+    """从 hand share 目录加载 G2 手势配置 YAML。
 
     返回以 gesture_id 为 key 的字典::
 
         {0: {"description": "默认/张开", "min": [...], "max": [...]}, ...}
     """
-    share = get_package_share_directory("tianyi")
-    path = os.path.join(share, "config", "g2_gesture.yaml")
+    share = get_package_share_directory("hand")
+    path = os.path.join(share, "config", "g2_gestures.yaml")
     with open(path, "r") as f:
         config = yaml.safe_load(f)
 
@@ -137,7 +137,7 @@ class G2CtrlNode(Node):
     """
 
     def __init__(self):
-        super().__init__("g2_ctrl_node")
+        super().__init__("g2_gesture_node")
 
         # ── 加载手势配置 ──
         self._gestures: dict = _load_gesture_config()

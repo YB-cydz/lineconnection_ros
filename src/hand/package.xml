@@ -7,6 +7,10 @@
   <maintainer email="2152685808@qq.com">lin</maintainer>
   <license>Apache-2.0</license>
 
+  <depend>rclpy</depend>
+  <depend>msgs</depend>
+  <depend>rh5dg2_interfaces</depend>
+
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
   <test_depend>ament_pep257</test_depend>

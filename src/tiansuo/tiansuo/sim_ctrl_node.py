@@ -10,7 +10,7 @@
     right_arm[7]  → /joint_command/right_arm  (ArmJoints)
     waist         → /joint_command/body        (BodyJoints, waist_yaw)
     scroll + trigger → /gesture_cmd            (GesturesMsg)
-        scroll 值 % num_gestures → gesture_id
+        scroll 值 % 手势数（读 hand 包 f2_gestures.yaml）→ gesture_id
         trigger 值 (0~1)          → range
 
 按钮模式（左右手独立，button[0:3] 上升沿切换，最新按下者胜）:
@@ -103,7 +103,12 @@ class SimCtrlNode(Node):
         # ── 从 YAML 加载配置 ──
         config = _load_config()
         pub_rate = float(config.get("publish_rate", 50.0))
-        self._num_gestures = int(config.get("num_gestures", 2))
+        # 手势数直接读 hand 包 f2_gestures.yaml 的 gestures 列表长度
+        hand_share = get_package_share_directory("hand")
+        f2_path = os.path.join(hand_share, "config", "f2_gestures.yaml")
+        with open(f2_path, "r") as f:
+            f2_config = yaml.safe_load(f)
+        self._num_gestures = len(f2_config.get("gestures", []))
         if self._num_gestures < 1:
             self._num_gestures = 1
 
@@ -459,7 +464,7 @@ class SimCtrlNode(Node):
                            ) -> GesturesMsg:
         """从 scroll 和 trigger 构建 GesturesMsg。
 
-        scroll → gesture_id: 限制在 1 ~ num_gestures 范围内
+        scroll → gesture_id: 0 ~ N-1（N 为 f2_gestures.yaml 手势数）
         trigger (0~1) → range
         """
         msg = GesturesMsg()
@@ -472,7 +477,7 @@ class SimCtrlNode(Node):
         return msg
 
     def _scroll_to_gesture_id(self, scroll: int) -> int:
-        """将 scroll 值映射到手势 ID (0 ~ num_gestures-1)。"""
+        """将 scroll 值映射到手势 ID (0 ~ N-1)。"""
         return int(scroll) % self._num_gestures
 
 

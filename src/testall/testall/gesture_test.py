@@ -86,7 +86,7 @@ def spin_thread(node: GestureTest, stop_event: threading.Event):
     executor.shutdown()
 
 
-# 手势列表（与 gesture_poses.yaml 同步维护）
+# 手势列表（与 hand 的 f2_gestures.yaml 同步维护）
 GESTURE_LIST = {
     0: "拿捏",
     1: "握拳",

@@ -3,9 +3,6 @@ sim_ctrl:
   # 仿真指令发布频率 (Hz)
   publish_rate: 50.0
 
-  # 手势数量（scroll 值 % num_gestures → gesture_id）
-  num_gestures: 5
-
   # 先 MoveIt 缓慢接近遥操值，再切换直控
   approach:
     enabled: true             # false = 回到纯直控（旧行为）

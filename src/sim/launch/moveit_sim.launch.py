@@ -9,7 +9,7 @@
   6. plan_node       — 订阅目标位姿 → MoveGroup action 规划+执行
   7. scene_objects_node — 向 MoveIt 发布场景障碍物
   8. arm_init_node   — 双臂初始化（发布预设末端位姿）
-  9. gesture_node    — 手部抓取控制
+  9. f2_gesture_node — F2 手手势控制
   10. RViz           — 可视化（可关闭）
 
 用法:
@@ -171,8 +171,8 @@ def generate_launch_description():
     # ================================================================
 
     arm_init_node = Node(
-        package="planner",
-        executable="arm_init_node",
+        package="moveit",
+        executable="arm_init_node.py",
         name="arm_init_node",
         output="screen",
         prefix=_find_python(),
@@ -183,14 +183,14 @@ def generate_launch_description():
     )
     ld.add_action(arm_init_delayed)
 
-    gesture_node = Node(
-        package="planner",
-        executable="gesture_node",
-        name="gesture_node",
+    f2_gesture_node = Node(
+        package="hand",
+        executable="f2_gesture_node",
+        name="f2_gesture_node",
         output="screen",
         prefix=_find_python(),
     )
-    ld.add_action(gesture_node)
+    ld.add_action(f2_gesture_node)
 
     # ================================================================
     # RViz

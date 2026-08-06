@@ -1,7 +1,7 @@
 # 天索主端遥操作设备完整状态
 #
 # ZMQ 接收节点 (zmq_node) 解析后发布此消息，
-# sim_ctrl_node 订阅后映射到 5 路仿真控制话题。
+# teleop_node / teleop_simple_node 订阅后映射到 5 路仿真控制话题。
 
 # 臂部关节位置 (7 DOF, rad)
 float32[7] left_arm

@@ -7,3 +7,18 @@ objects:
     dimensions: [0.8, 1.2, 0.75]   # x, y, z (m)
     position: [0.8, 0.0, 0.375]     # x, y, z (m)
     orientation: [0.0, 0.0, 0.0, 1.0]  # x, y, z, w
+
+# 允许碰撞矩阵（allowed collision matrix）：
+# 指定哪些机器人 link 可以与哪些障碍物接触（该 pair 不参与碰撞检查）。
+# 插线任务要求指尖在桌面表面操作（压线、贴桌面），故允许 16 个指尖
+# link 与 table 接触；前臂/手腕等其余部位仍与桌面避碰。
+allowed_contacts:
+  table:
+    - left_thumb_4
+    - left_index_2
+    - left_middle_2
+    - left_ring_2
+    - right_thumb_4
+    - right_index_2
+    - right_middle_2
+    - right_ring_2

@@ -4,10 +4,10 @@
 =============================
 
 节点:
-    zmq_node          — ZMQ 接收 → /master_device/state
-    sim_ctrl_node     — 遥操作数据 → 仿真控制话题 + 手势指令
-    ctrl_node         — 仿真控制话题 → 机器控制话题
-    f2_gesture_node   — 手势指令 → F2 手仿真控制话题
+    zmq_node            — ZMQ 接收 → /master_device/state
+    teleop_simple_node  — 遥操作数据 → 仿真控制话题 + 手势指令（简化版，直控）
+    ctrl_node           — 仿真控制话题 → 机器控制话题
+    f2_gesture_node     — 手势指令 → F2 手仿真控制话题
 用法:
     ros2 launch tiansuo teleop_gesture.launch.py
 """
@@ -38,10 +38,10 @@ def generate_launch_description():
         prefix=_find_python(),
     )
 
-    sim_ctrl_node = Node(
+    teleop_simple_node = Node(
         package="tiansuo",
-        executable="sim_ctrl_node",
-        name="sim_ctrl_node",
+        executable="teleop_simple_node",
+        name="teleop_simple_node",
         output="screen",
         prefix=_find_python(),
     )
@@ -62,4 +62,4 @@ def generate_launch_description():
         prefix=_find_python(),
     )
 
-    return LaunchDescription([zmq_node, sim_ctrl_node, ctrl_node, f2_gesture_node])
+    return LaunchDescription([zmq_node, teleop_simple_node, ctrl_node, f2_gesture_node])

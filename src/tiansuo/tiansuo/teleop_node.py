@@ -45,7 +45,7 @@
         right_arm/delta_pose_joint (DeltaPoseJoint) — 右臂增量目标（mode 1/2 → plan_node）
 
 用法:
-    ros2 run tiansuo sim_ctrl_node
+    ros2 run tiansuo teleop_node
 """
 
 import os
@@ -94,11 +94,11 @@ def _load_config() -> dict:
     return config.get("sim_ctrl", {})
 
 
-class SimCtrlNode(Node):
+class TeleopNode(Node):
     """遥操作数据 → 仿真控制桥接节点。"""
 
     def __init__(self):
-        super().__init__("sim_ctrl_node")
+        super().__init__("teleop_node")
 
         # ── 从 YAML 加载配置 ──
         config = _load_config()
@@ -192,7 +192,7 @@ class SimCtrlNode(Node):
                 self._check_period, self._check_approach)
 
         self.get_logger().info(
-            f"sim_ctrl_node 已就绪 | "
+            f"teleop_node 已就绪 | "
             f"/master_device/state → 3 路 sim 指令 + 手势 @ {pub_rate} Hz | "
             f"手势数={self._num_gestures} | "
             f"approach={self._approach_enabled} | "
@@ -483,7 +483,7 @@ class SimCtrlNode(Node):
 
 def main(args=None):
     rclpy.init(args=args)
-    node = SimCtrlNode()
+    node = TeleopNode()
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

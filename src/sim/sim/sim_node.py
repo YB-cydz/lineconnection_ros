@@ -9,6 +9,7 @@ MuJoCo 仿真引擎 ROS 2 节点
     model_path    - MJCF 模型文件路径
     physics_rate  - 物理仿真频率 Hz (默认: 500)
     gui           - 是否启用 MuJoCo 图形界面 (默认: true)
+    enable_camera - 是否启用摄像头渲染与发布 (默认: true, false 时不开渲染器不发布 /camera/*)
     camera_name   - MuJoCo 相机名 (默认: "head_rgbd")
     camera_width  - 渲染宽度 (默认: 640)
     camera_height - 渲染高度 (默认: 480)
@@ -67,6 +68,8 @@ class SimNode(Node):
             yaml_params.get("gui", True))
 
         # --- 摄像头 ---
+        self.declare_parameter("enable_camera",
+            yaml_params.get("enable_camera", True))
         self.declare_parameter("camera_name",
             yaml_params.get("camera_name", "head_rgbd"))
         self.declare_parameter("camera_width",
@@ -91,6 +94,7 @@ class SimNode(Node):
         model_path    = self.get_parameter("model_path").value
         physics_rate  = self.get_parameter("physics_rate").value
         gui           = self.get_parameter("gui").value
+        enable_camera = self.get_parameter("enable_camera").value
         camera_name   = self.get_parameter("camera_name").value
         camera_width  = self.get_parameter("camera_width").value
         camera_height = self.get_parameter("camera_height").value
@@ -124,17 +128,23 @@ class SimNode(Node):
                 self.get_logger().warn(f"MuJoCo GUI 启动失败: {e}")
 
         # ---- 深度渲染器 ----
-        self.renderer = DepthRenderer(
-            self.model, camera_name=camera_name,
-            width=camera_width, height=camera_height,
-            depth_near=depth_near, depth_far=depth_far,
-        )
+        self.renderer = None
+        if enable_camera:
+            self.renderer = DepthRenderer(
+                self.model, camera_name=camera_name,
+                width=camera_width, height=camera_height,
+                depth_near=depth_near, depth_far=depth_far,
+            )
 
         # ---- 关节控制器 (订阅 /joint_command) ----
         self.joint_ctrl = JointController(self.model, self.data, self)
 
         # ---- 摄像头发布器 ----
-        self.camera_pub = CameraPublisher(self.model, self.data, self.renderer, self)
+        self.camera_pub = None
+        if enable_camera:
+            self.camera_pub = CameraPublisher(self.model, self.data, self.renderer, self)
+        else:
+            self.get_logger().info("摄像头已禁用 (enable_camera=false)")
 
         # ---- 物体位姿发布器 ----
         self.object_pub = ObjectPublisher(self.model, self.data, self)
@@ -156,13 +166,16 @@ class SimNode(Node):
         # 日志
         n_joints = self.model.njnt
         n_bodies = self.model.nbody
-        cam_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_CAMERA, camera_name)
-        fov_msg = f"{self.model.cam_fovy[cam_id]:.1f}°" if cam_id >= 0 else "N/A"
+        if enable_camera:
+            cam_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_CAMERA, camera_name)
+            fov_msg = f"{self.model.cam_fovy[cam_id]:.1f}°" if cam_id >= 0 else "N/A"
+            camera_msg = f"camera={camera_name} fov={fov_msg} {camera_width}x{camera_height}"
+        else:
+            camera_msg = "camera=off"
 
         self.get_logger().info(
             f"仿真已启动 | {n_bodies} bodies, {n_joints} joints, "
-            f"{physics_rate} Hz | camera={camera_name} fov={fov_msg} "
-            f"{camera_width}x{camera_height}"
+            f"{physics_rate} Hz | {camera_msg}"
         )
 
     # ---- 场景重置 ----

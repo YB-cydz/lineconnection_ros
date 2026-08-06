@@ -2,14 +2,14 @@
 """
 天索遥操作 + 仿真 + MoveIt 联合启动文件
 ====================================
-启动 zmq_node → sim_ctrl_node → sim_node 完整遥操作链路，并加入
+启动 zmq_node → teleop_node → sim_node 完整遥操作链路，并加入
 MoveIt 规划组件：每次遥操数据流开始，双臂先由 MoveIt 规划一条缓慢
-轨迹接近当前遥操值（APPROACH），到达后 sim_ctrl_node 切换为直接
+轨迹接近当前遥操值（APPROACH），到达后 teleop_node 切换为直接
 以遥操值控制（DIRECT）。
 
 节点:
     zmq_node          — ZMQ 接收 → /master_device/state
-    sim_ctrl_node     — 遥操作数据 → 仿真控制话题 + 手势指令（含状态机）
+    teleop_node       — 遥操作数据 → 仿真控制话题 + 手势指令（含状态机）
     sim_node          — MuJoCo 物理仿真
     move_group        — MoveIt2 规划器核心
     robot_state_publisher — 发布 TF 树
@@ -97,14 +97,14 @@ def generate_launch_description():
     )
     ld.add_action(zmq_node)
 
-    sim_ctrl_node = Node(
+    teleop_node = Node(
         package="tiansuo",
-        executable="sim_ctrl_node",
-        name="sim_ctrl_node",
+        executable="teleop_node",
+        name="teleop_node",
         output="screen",
         prefix=_find_python(),
     )
-    ld.add_action(sim_ctrl_node)
+    ld.add_action(teleop_node)
 
     # ================================================================
     # 仿真
@@ -116,6 +116,9 @@ def generate_launch_description():
         name="sim_node",
         output="screen",
         prefix=_find_python(),
+        parameters=[{
+            "enable_camera": False,  # 遥操模式不需要仿真摄像头
+        }],
     )
     ld.add_action(sim_node)
 

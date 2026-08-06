@@ -110,6 +110,14 @@ ros2 launch sim moveit_sim.launch.py rviz:=false  # 无 RViz
 也可以在 RViz 里直接点击 Plan & Execute 规划运动到目标位姿。
 ![imgs/planner.png](imgs/planner.png)
 
+### 场景障碍物与允许碰撞矩阵
+
+`scene_objects_node` 启动时向 MoveIt 发布静态障碍物（任务桌子），并发布允许碰撞矩阵（PlanningScene diff）：插线任务要求指尖在桌面表面操作（压线、贴桌面插线），若桌面为完全禁碰障碍物，起点/目标指尖贴桌会被判碰撞导致规划失败（RRTConnect 目标树采样失败）。故在 `moveit/config/scene_objects.yaml` 的 `allowed_contacts` 中允许 8 个指尖 link 与 table 接触，前臂/手腕等其余部位仍与桌面避碰。
+
+```bash
+ros2 run moveit scene_objects_node.py
+```
+
 ### 天轶机器人连接
 
 `bodyctrl_msgs` 包与机器人上话题相同。连接机器后，`robot_relay_node` 将真实机器人运动映射到rviz上，演示用。
@@ -155,7 +163,7 @@ ros2 run hand g2_gesture_node
   
 仿真测试
 ```bash
-ros2 launch tiansuo teleop_sim.launch.py               # 默认无 RViz
+ros2 launch tiansuo teleop_sim.launch.py               # 默认无 RViz，仿真摄像头关闭（enable_camera=false）
 ros2 launch tiansuo teleop_sim.launch.py rviz:=true    # 开启 RViz 查看规划
 ```
   

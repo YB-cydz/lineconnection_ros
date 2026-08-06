@@ -31,7 +31,8 @@ setup(
     entry_points={
         'console_scripts': [
             'zmq_node = tiansuo.zmq_node:main',
-            'sim_ctrl_node = tiansuo.sim_ctrl_node:main',
+            'teleop_node = tiansuo.teleop_node:main',
+            'teleop_simple_node = tiansuo.teleop_simple_node:main',
         ],
     },
 )

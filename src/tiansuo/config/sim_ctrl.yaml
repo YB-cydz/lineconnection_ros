@@ -1,4 +1,4 @@
-# sim_ctrl_node 配置
+# teleop_node / teleop_simple_node 共用配置
 sim_ctrl:
   # 仿真指令发布频率 (Hz)
   publish_rate: 50.0

@@ -32,7 +32,7 @@
 | `convert` | Python | 离线工具：URDF↔MJCF 转换、场景+机器人合并 |
 | `testall` | Python | 测试脚本：`joint_control_test`（关节控制）、`moveit_test`（末端位姿→MoveIt）、`gesture_test`（手部状态） |
 
-包间依赖：`msgs` ← `sim`；`msgs` + `rh5dg2_interfaces` ← `hand`；`bodyctrl_msgs` + `msgs` ← `tianyi`；`tiansuo` 依赖 `hand`（sim_ctrl_node 读取 f2_gestures.yaml 手势数）；`moveit` 独立（依赖外部 moveit_msgs/tianyi2_urdf）。
+包间依赖：`msgs` ← `sim`；`msgs` + `rh5dg2_interfaces` ← `hand`；`bodyctrl_msgs` + `msgs` ← `tianyi`；`tiansuo` 依赖 `hand`（teleop_node / teleop_simple_node 读取 f2_gestures.yaml 手势数）；`moveit` 独立（依赖外部 moveit_msgs/tianyi2_urdf）。
 
 ## 核心话题
 

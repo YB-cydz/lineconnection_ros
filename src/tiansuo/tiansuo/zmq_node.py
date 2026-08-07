@@ -14,8 +14,8 @@ ZMQ 协议（JSON/msgpack，multipart → 取第一个 dict）::
     waist.position       → float64           (rad)
     button.left          → list[bool, 5]
     button.right         → list[bool, 5]
-    scroll.left          → uint32
-    scroll.right         → uint32
+    scroll.left          → int32
+    scroll.right         → int32
     joystick.left        → list[float64, 2]  (-1~1)
     joystick.right       → list[float64, 2]  (-1~1)
     trigger.left         → float64           (0~1)
@@ -78,13 +78,12 @@ def _finite_bool_list(value: Any, expected_length: int) -> list[bool] | None:
         return None
 
 
-def _finite_uint(value: Any) -> int | None:
-    """校验非负整数。"""
+def _finite_int(value: Any) -> int | None:
+    """校验有符号整数。"""
     try:
-        v = int(value)
+        return int(value)
     except (TypeError, ValueError):
         return None
-    return v if v >= 0 else None
 
 
 def _nested_get(value: Any, *path: str) -> Any:
@@ -229,10 +228,10 @@ class ZMQReceiver(Node):
             _nested_get(payload, "button", "right"), 5)
             or _DEFAULT_BUTTONS)
 
-        left_scroll = _finite_uint(_nested_get(payload, "scroll", "left"))
+        left_scroll = _finite_int(_nested_get(payload, "scroll", "left"))
         if left_scroll is None:
             left_scroll = _DEFAULT_SCROLL
-        right_scroll = _finite_uint(_nested_get(payload, "scroll", "right"))
+        right_scroll = _finite_int(_nested_get(payload, "scroll", "right"))
         if right_scroll is None:
             right_scroll = _DEFAULT_SCROLL
 

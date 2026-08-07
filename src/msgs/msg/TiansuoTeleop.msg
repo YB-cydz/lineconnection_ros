@@ -18,9 +18,9 @@ float32 waist
 bool[5] left_button
 bool[5] right_button
 
-# 滚轮
-uint32 left_scroll
-uint32 right_scroll
+# 滚轮（有符号）
+int32 left_scroll
+int32 right_scroll
 
 # 摇杆 (-1~1, 2 轴)
 float32[2] left_joystick

@@ -6,3 +6,7 @@ WARNING Sun Jul 26 23:28:11 2026: Nan, Inf or huge value in QACC at DOF 230. The
 
 WARNING 2026年07月27日 星期一 10时41分28秒: Nan, Inf or huge value in QACC at DOF 228. The simulation is unstable. Time = 0.0100.
 
+WARNING Fri Aug  7 02:18:55 2026: Insufficient arena memory for the number of constraints generated. Increase arena memory allocation above 27M bytes. Time = 0.0000.
+
+WARNING Fri Aug  7 02:19:04 2026: Insufficient arena memory for the number of constraints generated. Increase arena memory allocation above 27M bytes. Time = 0.0000.
+

@@ -111,6 +111,35 @@
     <end_effector name="left_hand_eef" parent_link="left_little_2" group="left_hand"/>
     <end_effector name="right_hand_eef" parent_link="right_little_2" group="right_hand"/>
     <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+    <!-- base(机身 mesh) ↔ 双手手指: MoveIt/FCL(URDF 几何) 在手指初始位姿误判与 base 边缘接触
+         (冷启动偶发: base <-> left_thumb_4 / left_little_2 → start state 碰撞 → 规划失败且不执行)，
+         而 MuJoCo(MJCF 几何) 同状态零接触，两引擎碰撞几何不一致。
+         故在默认 ACM 中禁用 base ↔ 全部手指 link 的碰撞检查
+         (手根 link 与手指的条目已由下方 L_base_link/R_base_link 覆盖)。 -->
+    <disable_collisions link1="base" link2="left_thumb_1" reason="Never"/>
+    <disable_collisions link1="base" link2="left_thumb_2" reason="Never"/>
+    <disable_collisions link1="base" link2="left_thumb_3" reason="Never"/>
+    <disable_collisions link1="base" link2="left_thumb_4" reason="Never"/>
+    <disable_collisions link1="base" link2="left_index_1" reason="Never"/>
+    <disable_collisions link1="base" link2="left_index_2" reason="Never"/>
+    <disable_collisions link1="base" link2="left_middle_1" reason="Never"/>
+    <disable_collisions link1="base" link2="left_middle_2" reason="Never"/>
+    <disable_collisions link1="base" link2="left_ring_1" reason="Never"/>
+    <disable_collisions link1="base" link2="left_ring_2" reason="Never"/>
+    <disable_collisions link1="base" link2="left_little_1" reason="Never"/>
+    <disable_collisions link1="base" link2="left_little_2" reason="Never"/>
+    <disable_collisions link1="base" link2="right_thumb_1" reason="Never"/>
+    <disable_collisions link1="base" link2="right_thumb_2" reason="Never"/>
+    <disable_collisions link1="base" link2="right_thumb_3" reason="Never"/>
+    <disable_collisions link1="base" link2="right_thumb_4" reason="Never"/>
+    <disable_collisions link1="base" link2="right_index_1" reason="Never"/>
+    <disable_collisions link1="base" link2="right_index_2" reason="Never"/>
+    <disable_collisions link1="base" link2="right_middle_1" reason="Never"/>
+    <disable_collisions link1="base" link2="right_middle_2" reason="Never"/>
+    <disable_collisions link1="base" link2="right_ring_1" reason="Never"/>
+    <disable_collisions link1="base" link2="right_ring_2" reason="Never"/>
+    <disable_collisions link1="base" link2="right_little_1" reason="Never"/>
+    <disable_collisions link1="base" link2="right_little_2" reason="Never"/>
     <disable_collisions link1="L_base_link" link2="elbow_pitch_l_link" reason="Never"/>
     <disable_collisions link1="L_base_link" link2="elbow_yaw_l_link" reason="Never"/>
     <disable_collisions link1="L_base_link" link2="left_index_1" reason="Adjacent"/>

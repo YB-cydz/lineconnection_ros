@@ -139,6 +139,7 @@ class TeleopNode(Node):
         # ── 每臂按钮模式: 0=正常遥操(直控) 1=摇杆xy增量 2=摇杆z+wrist_roll增量 ──
         self._arm_mode = {"l": 0, "r": 0}
         self._btn_prev = {"l": [False] * 5, "r": [False] * 5}  # 上升沿缓存
+        self._last_subs_log: float = 0.0  # 订阅者缺失提示节流
 
         # ── APPROACH 按臂化状态（仅 mode==0 的臂进入接近）──
         self._last_sent_target = {"l": None, "r": None}   # 每臂 7 元素列表或 None
@@ -329,6 +330,11 @@ class TeleopNode(Node):
                     self._send_arm_target(side, values[side])
                     if subs > 0:
                         self._delivered[side] = True
+                if subs == 0 and \
+                        time.monotonic() - self._last_subs_log > 3.0:
+                    self._last_subs_log = time.monotonic()
+                    self.get_logger().warn(
+                        f"[{side}] joint_target 订阅者数=0（持续补发）")
                 else:
                     deviation = max(
                         abs(t - s)
@@ -336,8 +342,11 @@ class TeleopNode(Node):
                     if deviation > self._retarget_dev:
                         self._send_arm_target(side, values[side])
 
-            # 3) 到达判定：APPROACH 中的每臂 7 关节均接近遥操目标
-            if all(self._arm_arrived(side, values[side])
+            # 3) 到达判定：每臂 7 关节均接近"已发送目标"（接近期间主端
+            #    移动时，判定用最新遥操值会永远追不上导致无法切 DIRECT，
+            #    故比较轨迹实际执行的目标 _last_sent_target；主端跟随由
+            #    上面的重发逻辑负责，切 DIRECT 后由直控接管）
+            if all(self._arm_arrived(side, self._last_sent_target[side])
                    for side in self._active_approach_arms):
                 self._enter_direct()
 
@@ -398,8 +407,10 @@ class TeleopNode(Node):
     def _publish_delta_arm(self, side: str, mode: int, latest: TiansuoTeleop) -> None:
         """发布单臂增量目标；与上次发布之差小于死区则不发（回中必发一次零）。"""
         joystick = latest.left_joystick if side == "l" else latest.right_joystick
-        jx = 0.0 if abs(float(joystick[0])) < self._joy_deadzone else float(joystick[0])
-        jy = 0.0 if abs(float(joystick[1])) < self._joy_deadzone else float(joystick[1])
+        raw_x = float(joystick[0])  # 死区处理前原始轴值（供串扰排查日志）
+        raw_y = float(joystick[1])
+        jx = 0.0 if abs(raw_x) < self._joy_deadzone else raw_x
+        jy = 0.0 if abs(raw_y) < self._joy_deadzone else raw_y
 
         if mode == 1:
             # 摇杆[0] → x 增量, 摇杆[1] → y 增量
@@ -431,6 +442,12 @@ class TeleopNode(Node):
 
         self._pub_delta[side].publish(msg)
         self._delta_last_pub[side] = (dx, dy, dz, djoint)
+
+        if mode == 2:
+            # 排查摇杆串扰：打印原始轴值（z 增量由摇杆[0]驱动，wrist_roll 由摇杆[1]）
+            self.get_logger().info(
+                f"[{side}] mode2 摇杆 raw=({raw_x:.3f}, {raw_y:.3f}) "
+                f"→ dz={dz:.3f} djoint={djoint:.3f}")
 
     # ── 工具方法 ──
 

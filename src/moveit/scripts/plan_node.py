@@ -1,33 +1,29 @@
 #!/usr/bin/env python3
 """plan_node — 话题驱动的 MoveIt 规划执行节点。
 
-支持五种输入模式（每种分左右臂）：
+支持四种输入模式（每种分左右臂）：
 
-============ ========================== ====== ============================================
-模式          话题                       消息    说明
-============ ========================== ====== ============================================
-末端绝对位姿  left_arm/target_pose       Pose   ``PositionConstraint`` + ``OrientationConstraint``
-末端位姿增量  left_arm/delta_pose        Pose   查当前末端 TF，世界坐标系叠加后同模式 1
-目标关节角度  left_arm/joint_target      Joint  直接构建 ``JointConstraint`` 列表
-关节角度增量  left_arm/delta_joint       Joint  查 ``/joint_states`` 当前值，叠加后同模式 3
-位姿+关节组合 left_arm/delta_pose_joint  DeltaPoseJoint
-                                        查当前 TF/关节值叠加；有关节增量时经
-                                        ``/compute_ik`` 求解后发关节目标，
-                                        无关节增量时直接发位姿约束（遥操作增量模式）
-============ ========================== ====== ============================================
+============ ====================== ====== ============================================
+模式          话题                   消息    说明
+============ ====================== ====== ============================================
+末端绝对位姿  left_arm/target_pose   Pose   ``PositionConstraint`` + ``OrientationConstraint``
+末端位姿增量  left_arm/delta_pose    Pose   查当前末端 TF，世界坐标系叠加后同模式 1
+目标关节角度  left_arm/joint_target  Joint  直接构建 ``JointConstraint`` 列表
+关节角度增量  left_arm/delta_joint   Joint  查 ``/joint_states`` 当前值，叠加后同模式 3
+============ ====================== ====== ============================================
 
 （右臂话题将 ``left_arm`` 换为 ``right_arm``，下同。）
 
+位姿+关节组合增量（``left_arm/delta_pose_joint``）由独立的 ``ik_node``
+节点处理（IK 求解 + 规划执行），见 ik_node.py。
+
 参数:
-    velocity_scaling       (double, 默认 0.1)  — 速度缩放因子
-    delta_velocity_scaling (double, 默认 0.3)  — 组合增量模式（模式 5）速度缩放因子
-    delta_planning_time    (double, 默认 0.5)  — 组合增量模式单次规划超时 (s)
-    delta_joint_tolerance  (double, 默认 0.02)— 组合增量模式关节位置容差 (rad)
-    acceleration_scaling   (double, 默认 0.1)  — 加速度缩放因子
-    planner_id             (string, 默认 "")   — 规划器 ID（空=使用默认）
-    allowed_planning_time  (double, 默认 0.1)  — 单次规划超时 (s)
-    orientation_tol        (double, 默认 0.01) — 朝向容差 (rad)
-    joint_tolerance        (double, 默认 0.001)— 关节位置容差 (rad)
+    velocity_scaling     (double, 默认 0.1)  — 速度缩放因子
+    acceleration_scaling (double, 默认 0.1)  — 加速度缩放因子
+    planner_id           (string, 默认 "")   — 规划器 ID（空=使用默认）
+    allowed_planning_time(double, 默认 0.1)  — 单次规划超时 (s)
+    orientation_tol      (double, 默认 0.01) — 朝向容差 (rad)
+    joint_tolerance      (double, 默认 0.001)— 关节位置容差 (rad)
 """
 
 import rclpy
@@ -38,7 +34,6 @@ from rclpy.action import ActionClient
 
 from geometry_msgs.msg import PoseStamped, Pose, Quaternion, Point, TransformStamped
 from sensor_msgs.msg import JointState
-from msgs.msg import DeltaPoseJoint
 from moveit_msgs.action import MoveGroup
 from moveit_msgs.msg import (
     BoundingVolume,
@@ -47,28 +42,9 @@ from moveit_msgs.msg import (
     OrientationConstraint,
     PositionConstraint,
 )
-from moveit_msgs.srv import GetPositionIK
 from shape_msgs.msg import SolidPrimitive
 
 import tf2_ros
-
-
-# ═══════════════════════════════════════════════════════════════
-# 臂关节名（与 moveit_bridge_node 中 ARM_MSG_FIELDS 保持一致）
-# ═══════════════════════════════════════════════════════════════
-
-_ARM_JOINT_FIELDS = [
-    "shoulder_pitch",
-    "shoulder_roll",
-    "shoulder_yaw",
-    "elbow_pitch",
-    "elbow_yaw",
-    "wrist_pitch",
-    "wrist_roll",
-]
-
-LEFT_ARM_JOINTS = [f"{name}_l_joint" for name in _ARM_JOINT_FIELDS]
-RIGHT_ARM_JOINTS = [f"{name}_r_joint" for name in _ARM_JOINT_FIELDS]
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -77,20 +53,18 @@ RIGHT_ARM_JOINTS = [f"{name}_r_joint" for name in _ARM_JOINT_FIELDS]
 
 ARM_CONFIG = {
     "left_arm": {
-        "pose_topic":       "left_arm/target_pose",
-        "delta_pose_topic": "left_arm/delta_pose",
-        "joint_topic":      "left_arm/joint_target",
-        "delta_joint_topic":"left_arm/delta_joint",
-        "delta_pose_joint_topic": "left_arm/delta_pose_joint",
+        "pose_topic":        "left_arm/target_pose",
+        "delta_pose_topic":  "left_arm/delta_pose",
+        "joint_topic":       "left_arm/joint_target",
+        "delta_joint_topic": "left_arm/delta_joint",
         "group": "left_arm",
         "link":  "left_tcp_link",
     },
     "right_arm": {
-        "pose_topic":       "right_arm/target_pose",
-        "delta_pose_topic": "right_arm/delta_pose",
-        "joint_topic":      "right_arm/joint_target",
-        "delta_joint_topic":"right_arm/delta_joint",
-        "delta_pose_joint_topic": "right_arm/delta_pose_joint",
+        "pose_topic":        "right_arm/target_pose",
+        "delta_pose_topic":  "right_arm/delta_pose",
+        "joint_topic":       "right_arm/joint_target",
+        "delta_joint_topic": "right_arm/delta_joint",
         "group": "right_arm",
         "link":  "right_tcp_link",
     },
@@ -206,9 +180,6 @@ class PlanNode(Node):
 
         # ── 参数 ──
         self.declare_parameter("velocity_scaling", 0.1)
-        self.declare_parameter("delta_velocity_scaling", 0.3)
-        self.declare_parameter("delta_planning_time", 0.5)
-        self.declare_parameter("delta_joint_tolerance", 0.02)
         self.declare_parameter("accel_scaling", 0.1)
         self.declare_parameter("planner_id", "")
         self.declare_parameter("orientation_tol", 0.01)
@@ -216,6 +187,12 @@ class PlanNode(Node):
 
         # ── Action 客户端 ──
         self._action_client = ActionClient(self, MoveGroup, "/move_action")
+
+        # ── 失败重试（MoveIt 偶发 start state 碰撞误判时兜底）──
+        self._last_goal: dict[str, tuple] = {}   # arm → (cfg, constraints)
+        self._retry_count: dict[str, int] = {}
+        self._retry_max = 3       # 最多重试次数
+        self._retry_delay = 2.0   # 重试间隔 (s)
 
         if not self._action_client.wait_for_server(timeout_sec=10.0):
             self.get_logger().error("move_group action server 未就绪，退出")
@@ -226,16 +203,13 @@ class PlanNode(Node):
         self._tf_buffer = tf2_ros.Buffer()
         self._tf_listener = tf2_ros.TransformListener(self._tf_buffer, self)
 
-        # ── IK 服务客户端（组合增量模式：目标位姿+关节约束 → 关节解）──
-        self._ik_client = self.create_client(GetPositionIK, "/compute_ik")
-
         # ── 当前关节状态缓存（关节增量模式查询当前关节值）──
         self._joint_positions: dict[str, float] = {}
         self.create_subscription(
             JointState, "/joint_states", self._on_joint_state, 10,
         )
 
-        # ── 订阅五种话题 × 双臂 = 10 个订阅 ──
+        # ── 订阅四种话题 × 双臂 = 8 个订阅 ──
         self._subs: dict[str, list] = {}
         for arm, cfg in ARM_CONFIG.items():
             subs = []
@@ -259,16 +233,11 @@ class PlanNode(Node):
                 JointState, cfg["delta_joint_topic"],
                 lambda msg, a=arm, c=cfg: self._on_delta_joint(msg, a, c), 10,
             ))
-            # 5) 位姿+关节组合增量（遥操作按钮模式）
-            subs.append(self.create_subscription(
-                DeltaPoseJoint, cfg["delta_pose_joint_topic"],
-                lambda msg, a=arm, c=cfg: self._on_delta_pose_joint(msg, a, c), 10,
-            ))
             self._subs[arm] = subs
 
         self.get_logger().info(
-            f"plan_node 已就绪 | 每种模式各 2 路 = 10 个话题 | "
-            f"pose / delta_pose / joint_target / delta_joint / delta_pose_joint"
+            f"plan_node 已就绪 | 每种模式各 2 路 = 8 个话题 | "
+            f"pose / delta_pose / joint_target / delta_joint"
         )
 
     # ── 关节状态缓存 ──────────────────────────────────────────
@@ -368,134 +337,19 @@ class PlanNode(Node):
         )
         self._send_goal(arm, cfg, constraints)
 
-    # ── 模式 5：位姿+关节组合增量（遥操作按钮模式）──────────────
-
-    def _on_delta_pose_joint(self, msg: DeltaPoseJoint, arm: str, cfg: dict):
-        """收到位姿增量 + 关节增量，叠加到当前位姿/关节值后规划。
-
-        无关节增量（mode1）: 目标位姿直接构建位姿约束（含当前朝向）规划。
-        有关节增量（mode2）: 先调 /compute_ik 以"目标位姿 + 关节约束"
-        求解 7 关节解，再发关节目标 —— 实测 MoveIt 对"位置球 + 关节约束"
-        混合 goal 的目标区域采样无法命中（Invalid goal state → 超时），
-        而纯位姿/纯关节目标均可正常规划，故经 IK 统一为关节目标。
-        """
-        try:
-            transform = self._tf_buffer.lookup_transform(
-                "base", cfg["link"], Time(), timeout=Duration(seconds=0.5),
-            )
-        except tf2_ros.LookupException as e:
-            self.get_logger().warn(
-                f"[{arm}] delta_pose_joint: TF 查询失败 ({e})，跳过"
-            )
-            return
-
-        current_pose = _transform_to_pose(transform)
-        new_pose = _apply_delta_pose(current_pose, msg.pose.pose)
-
-        # 构造 PoseStamped 复用位姿约束 / IK 逻辑
-        target = PoseStamped()
-        target.header.stamp = self.get_clock().now().to_msg()
-        target.header.frame_id = "base"
-        target.pose = new_pose
-
-        p = new_pose.position
-        has_joints = bool(msg.joints.name)
-        if not has_joints:
-            # mode1：位姿增量（含当前朝向）
-            constraints = _make_goal_constraints(
-                target, cfg["link"], self._get_orientation_tol())
-            self.get_logger().info(
-                f"[{arm}] 组合增量 → ({p.x:.3f}, {p.y:.3f}, {p.z:.3f}) 规划中..."
-            )
-            self._send_goal(
-                arm, cfg, constraints,
-                velocity_scaling=self._get_delta_velocity(),
-                planning_time=self._get_delta_planning_time(),
-            )
-            return
-
-        # mode2：异步 IK 求解（目标位姿 + 关节约束）→ 关节目标
-        # 注意不能在回调内阻塞等待服务响应（SingleThreadedExecutor
-        # 嵌套 spin 死锁），故 call_async + done_callback 非阻塞处理。
-        joint_targets: list[tuple[str, float]] = []
-        for name, delta in zip(msg.joints.name, msg.joints.position):
-            joint_targets.append(
-                (name, self._joint_positions.get(name, 0.0) + delta))
-
-        if not self._ik_client.wait_for_service(timeout_sec=0.5):
-            self.get_logger().warn(f"[{arm}] /compute_ik 服务不可用，跳过")
-            return
-
-        req = GetPositionIK.Request()
-        req.ik_request.group_name = cfg["group"]
-        req.ik_request.pose_stamped = target
-        req.ik_request.robot_state.is_diff = True  # 以当前规划场景状态为种子
-        req.ik_request.timeout.sec = 2
-        req.ik_request.avoid_collisions = True
-        req.ik_request.constraints = Constraints(
-            joint_constraints=[
-                JointConstraint(
-                    joint_name=name,
-                    position=pos,
-                    tolerance_above=self._get_delta_joint_tolerance(),
-                    tolerance_below=self._get_delta_joint_tolerance(),
-                    weight=1.0,
-                )
-                for name, pos in joint_targets
-            ],
-        )
-
-        future = self._ik_client.call_async(req)
-        future.add_done_callback(
-            lambda f, a=arm, c=cfg, t=joint_targets, ps=p:
-                self._on_ik_result(f, a, c, t, ps))
-
-    def _on_ik_result(self, future, arm: str, cfg: dict,
-                      joint_targets: list[tuple[str, float]], p) -> None:
-        """IK 响应处理：解出 7 关节解后发关节目标。"""
-        if not future.done() or future.result() is None:
-            self.get_logger().warn(f"[{arm}] IK 无响应，跳过")
-            return
-        resp = future.result()
-        if resp.error_code.val != 1:
-            self.get_logger().warn(
-                f"[{arm}] IK 求解失败 (error_code.val={resp.error_code.val})，跳过")
-            return
-
-        solution = resp.solution.joint_state
-        group_names = (LEFT_ARM_JOINTS if arm == "left_arm" else RIGHT_ARM_JOINTS)
-        sol_positions = {n: v for n, v in zip(solution.name, solution.position)}
-        positions = [sol_positions[n] for n in group_names]
-
-        # 校验受限关节是否落在目标内（KDL 可能忽略关节约束，给出告警）
-        for name, pos in joint_targets:
-            got = sol_positions.get(name)
-            if got is not None and abs(got - pos) > self._get_delta_joint_tolerance():
-                self.get_logger().warn(
-                    f"[{arm}] IK 未满足关节约束 {name}={pos:.3f}，"
-                    f"实际 {got:.3f}（z 控制不受影响）")
-
-        constraints = _make_joint_constraints(
-            group_names, positions, self._get_delta_joint_tolerance())
-        self.get_logger().info(
-            f"[{arm}] 组合增量 → IK 解 (wrist_roll={positions[-1]:.3f}) "
-            f"目标位姿 ({p.x:.3f}, {p.y:.3f}, {p.z:.3f}) 规划中..."
-        )
-        self._send_goal(
-            arm, cfg, constraints,
-            velocity_scaling=self._get_delta_velocity(),
-            planning_time=self._get_delta_planning_time(),
-        )
-
     # ── 通用：构建 Goal 并异步发送 ────────────────────────────
 
     def _send_goal(self, arm: str, cfg: dict, constraints: Constraints,
-                   velocity_scaling: float | None = None,
-                   planning_time: float | None = None):
-        """构建 MoveGroup.Goal 并异步发送（五种模式共用）。
+                   retry: bool = False):
+        """构建 MoveGroup.Goal 并异步发送（四种模式共用）。
 
-        velocity_scaling / planning_time 非空时覆盖全局参数（增量模式用）。
+        retry=True 时不刷新缓存/重试计数（重试路径专用）。
         """
+        if not retry:
+            # 新目标：缓存 + 重置该臂重试计数
+            self._last_goal[arm] = (cfg, constraints)
+            self._retry_count[arm] = 0
+
         goal = MoveGroup.Goal()
 
         goal.request.group_name = cfg["group"]
@@ -503,12 +357,11 @@ class PlanNode(Node):
         goal.request.planner_id = (
             self.get_parameter("planner_id").get_parameter_value().string_value
         )
-        vs = (velocity_scaling if velocity_scaling is not None
-              else self.get_parameter("velocity_scaling")
-                     .get_parameter_value().double_value)
-        goal.request.max_velocity_scaling_factor = vs
-        pt = (planning_time if planning_time is not None else 0.1)
-        goal.request.allowed_planning_time = pt
+        goal.request.max_velocity_scaling_factor = (
+            self.get_parameter("velocity_scaling")
+            .get_parameter_value().double_value
+        )
+        goal.request.allowed_planning_time = 0.1
         goal.request.max_acceleration_scaling_factor = (
             self.get_parameter("accel_scaling").get_parameter_value().double_value
         )
@@ -540,15 +393,35 @@ class PlanNode(Node):
         )
 
     def _on_result(self, future, arm: str):
-        """执行完成后的回调。"""
+        """执行完成后的回调；失败时自动重试（最多 retry_max 次）。"""
         result = future.result()
         status = result.result.error_code
         if status.val == 1:  # MoveItErrorCodes: 1 = SUCCESS
+            self._retry_count[arm] = 0
             self.get_logger().info(f"[{arm}] 执行成功")
         else:
-            self.get_logger().error(
-                f"[{arm}] 执行失败 (error_code.val={status.val})"
-            )
+            self._retry_count[arm] = self._retry_count.get(arm, 0) + 1
+            if self._retry_count[arm] <= self._retry_max and arm in self._last_goal:
+                self.get_logger().error(
+                    f"[{arm}] 执行失败 (error_code.val={status.val})，"
+                    f"{self._retry_delay}s 后重试 "
+                    f"({self._retry_count[arm]}/{self._retry_max})"
+                )
+                timer = self.create_timer(self._retry_delay, lambda: self._retry(arm, timer))
+            else:
+                self.get_logger().error(
+                    f"[{arm}] 执行失败 (error_code.val={status.val})，"
+                    f"已重试 {self._retry_max} 次仍失败，放弃"
+                )
+
+    def _retry(self, arm: str, timer):
+        """重试上次目标（定时器回调，Humble 无 oneshot 需手动销毁）。"""
+        self.destroy_timer(timer)
+        if arm not in self._last_goal:
+            return
+        cfg, constraints = self._last_goal[arm]
+        self.get_logger().warn(f"[{arm}] 重试规划（重新取当前状态）...")
+        self._send_goal(arm, cfg, constraints, retry=True)
 
     def _on_feedback(self, arm: str):
         """规划/执行中的状态反馈。"""
@@ -564,18 +437,6 @@ class PlanNode(Node):
 
     def _get_joint_tolerance(self) -> float:
         return self.get_parameter("joint_tolerance").get_parameter_value().double_value
-
-    def _get_delta_velocity(self) -> float:
-        return self.get_parameter(
-            "delta_velocity_scaling").get_parameter_value().double_value
-
-    def _get_delta_planning_time(self) -> float:
-        return self.get_parameter(
-            "delta_planning_time").get_parameter_value().double_value
-
-    def _get_delta_joint_tolerance(self) -> float:
-        return self.get_parameter(
-            "delta_joint_tolerance").get_parameter_value().double_value
 
 
 def main(args=None):

@@ -20,6 +20,8 @@
     /sim/joint_states/right_hand  (HandJoints)
 """
 
+import time
+
 import numpy as np
 import mujoco
 
@@ -65,6 +67,11 @@ HAND_MSG_FIELDS = [
     ("little_2", "{side}_little_2_joint"),
 ]
 
+# body 写入跳过阈值 (rad)：目标与上一帧目标差小于该值视为"保持"，跳过瞬移。
+# 遥操节点仅控制 body 中的腰 yaw，其余 6 轴填 0 占位；若每帧全写，被反作用力
+# 推离 0 的 head/legs 会被高频瞬移拉回 0，冲击经刚体耦合传导致双臂漂移。
+BODY_WRITE_EPS = 0.005
+
 
 class JointController:
     """订阅 5 路指令 → 写入 MuJoCo qpos；读取 qpos → 发布 5 路状态。"""
@@ -77,6 +84,9 @@ class JointController:
         # 关节映射 (name → (qpos_addr, dof_addr, lo, hi))
         self._joint_info: dict[str, tuple[int, int, float, float]] = {}
         self._build_joint_map()
+
+        # body 上一帧目标（变化检测，跳过占位 0 轴的重复瞬移）
+        self._last_body_target: list[float] | None = None
 
         # 参数（已由 SimNode 统一从 YAML 声明，此处直接读取）
         state_rate = node.get_parameter("joint_state_rate").value
@@ -156,8 +166,19 @@ class JointController:
     # ── 指令写入 ──
 
     def _write_body(self, msg: BodyJoints):
-        for attr, jname in BODY_MSG_FIELDS:
-            self._write_joint(jname, getattr(msg, attr, 0.0))
+        values = [getattr(msg, attr, 0.0) for attr, _ in BODY_MSG_FIELDS]
+        if self._last_body_target is None:
+            # 首帧：与当前 qpos 对比，已到位的位置无需瞬移
+            for (attr, jname), v in zip(BODY_MSG_FIELDS, values):
+                if abs(v - self._read_joint(jname)) > BODY_WRITE_EPS:
+                    self._write_joint(jname, v)
+        else:
+            # 变化检测：目标与上帧目标差小于阈值视为保持（含占位 0 轴），跳过
+            for (attr, jname), v, prev in zip(
+                    BODY_MSG_FIELDS, values, self._last_body_target):
+                if abs(v - prev) > BODY_WRITE_EPS:
+                    self._write_joint(jname, v)
+        self._last_body_target = values
 
     def _write_arm(self, msg: ArmJoints, side: str):
         for attr, jname_tpl in ARM_MSG_FIELDS:

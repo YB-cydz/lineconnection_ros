@@ -18,6 +18,7 @@ MuJoCo 仿真引擎 ROS 2 节点
 """
 
 import os
+import time
 
 import mujoco
 from mujoco import viewer as mujoco_viewer
@@ -90,6 +91,8 @@ class SimNode(Node):
         # --- 关节状态 ---
         self.declare_parameter("joint_state_rate",
             yaml_params.get("joint_state_rate", 50))
+        self.declare_parameter("ctrl_diag",
+            yaml_params.get("ctrl_diag", False))
 
         model_path    = self.get_parameter("model_path").value
         physics_rate  = self.get_parameter("physics_rate").value
@@ -162,6 +165,9 @@ class SimNode(Node):
         period = 1.0 / physics_rate
         self._timer = self.create_timer(period, self._physics_step)
         self._step_counter = 0
+        self._last_phys_time = None     # 时间追赶: 上次回调时刻
+        self._last_sync_time = 0.0      # 渲染同步节流
+        self._max_steps_per_tick = 100  # 单回调最大追赶步数 (0.2s, 防雪崩)
 
         # 日志
         n_joints = self.model.njnt
@@ -177,6 +183,43 @@ class SimNode(Node):
             f"仿真已启动 | {n_bodies} bodies, {n_joints} joints, "
             f"{physics_rate} Hz | {camera_msg}"
         )
+
+        # ---- 调试：ctrl 数组监控（每 1s，排查指令失效问题）----
+        if self.get_parameter("ctrl_diag").value:
+            self._diag_names = {
+                "L": [f"{n}_l_joint" for n in (
+                    "shoulder_pitch", "shoulder_roll", "shoulder_yaw",
+                    "elbow_pitch", "elbow_yaw", "wrist_pitch", "wrist_roll")],
+                "R": [f"{n}_r_joint" for n in (
+                    "shoulder_pitch", "shoulder_roll", "shoulder_yaw",
+                    "elbow_pitch", "elbow_yaw", "wrist_pitch", "wrist_roll")],
+                "B": ["waist_yaw_joint"],
+            }
+            self._diag_act = {}
+            for k, names in self._diag_names.items():
+                self._diag_act[k] = [
+                    mujoco.mj_name2id(
+                        self.model, mujoco.mjtObj.mjOBJ_ACTUATOR, n) for n in names]
+            # 腰/臂 qpos 地址（调试用）
+            self._diag_qpos = {}
+            for n in ["waist_yaw_joint"] + [f"{f}_{s}_joint" for s in ("l", "r")
+                     for f in ("shoulder_pitch", "wrist_roll")]:
+                jid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, n)
+                self._diag_qpos[n] = (
+                    self.model.jnt_qposadr[jid] if jid >= 0 else -1)
+            self.create_timer(0.2, self._ctrl_diag_tick)
+            self.get_logger().info("ctrl DIAG 已启用（每 0.2s 打印双臂 ctrl+腰qpos）")
+
+    def _ctrl_diag_tick(self):
+        """打印双臂 ctrl 数组 + 腰/臂 qpos（调试用）。"""
+        parts = []
+        for k, acts in self._diag_act.items():
+            vals = [f"{self.data.ctrl[a]:+.3f}" if a >= 0 else "N/A" for a in acts]
+            parts.append(f"{k}=[{','.join(vals)}]")
+        qp = " ".join(
+            f"{n.split('_')[0][:3]}={self.data.qpos[a]:+.3f}"
+            for n, a in self._diag_qpos.items() if a >= 0)
+        self.get_logger().warn(f"CTRL_DIAG " + " ".join(parts) + " | " + qp)
 
     # ---- 场景重置 ----
 
@@ -195,11 +238,33 @@ class SimNode(Node):
     # ---- 物理步进 ----
 
     def _physics_step(self):
-        """定时回调: mj_step + viewer 同步"""
-        mujoco.mj_step(self.model, self.data)
-        if self._viewer is not None:
+        """按真实时间追赶步进: 模拟时间与真实时间保持 1:1。
+
+        背景: rclpy create_timer 在 Humble 下实际触发频率低于设定值
+        （500Hz 实际 ~200Hz）。若每回调只步进 1 次，模拟时间只有真实
+        时间的 ~40%，外部 50Hz 指令在模拟时间上变成 ~125Hz 高频瞬移，
+        冲击致双臂漂移（APPROACH 判定永不满足）。此处按回调间隔的
+        真实流逝时间追赶步进，模拟时间永不超前于真实时间。
+        """
+        now = time.monotonic()
+        if self._last_phys_time is None:
+            self._last_phys_time = now
+            return
+        elapsed = now - self._last_phys_time
+        self._last_phys_time = now
+
+        target_time = self.data.time + elapsed
+        steps = 0
+        while self.data.time < target_time and steps < self._max_steps_per_tick:
+            mujoco.mj_step(self.model, self.data)
+            steps += 1
+        self._step_counter += steps
+
+        # 渲染同步降频: viewer.sync 内部加锁且受真实时间对齐限制，
+        # 每回调同步会把物理拖到 ~60Hz，此处降至 ~20fps
+        if self._viewer is not None and now - self._last_sync_time > 0.05:
             self._viewer.sync()
-        self._step_counter += 1
+            self._last_sync_time = now
 
 
 def main(args=None):

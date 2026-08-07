@@ -24,3 +24,6 @@ display: true
 
 # 关节状态发布频率 (Hz)
 joint_state_rate: 50
+
+# 调试：每 1s 打印双臂 ctrl 数组（排查指令失效问题，默认关）
+ctrl_diag: false

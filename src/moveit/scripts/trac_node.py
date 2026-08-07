@@ -237,6 +237,16 @@ class TracNode(Node):
             f"[{ctrl_name}] 开始执行 "
             f"({len(traj.points)} 点, {times[-1]:.2f}s)"
         )
+        # 调试：打印轨迹关节名与首末点（排查关节错位）
+        self.get_logger().info(
+            f"[{ctrl_name}] traj joint_names = {list(traj.joint_names)}"
+        )
+        self.get_logger().info(
+            f"[{ctrl_name}] 首点 pos = {[round(v, 3) for v in positions[0]]}"
+        )
+        self.get_logger().info(
+            f"[{ctrl_name}] 末点 pos = {[round(v, 3) for v in positions[-1]]}"
+        )
 
     # ================================================================
     # 轨迹执行

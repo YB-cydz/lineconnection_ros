@@ -200,6 +200,19 @@ def generate_launch_description():
     )
     ld.add_action(plan_node)
 
+    # ================================================================
+    # IK 节点（遥操增量模式 mode 1/2 接收 delta_pose_joint → IK → 关节指令）
+    # ================================================================
+
+    ik_node = Node(
+        package="moveit",
+        executable="ik_node.py",
+        name="ik_node",
+        output=log_path,
+        prefix=_find_python(),
+    )
+    ld.add_action(ik_node)
+
     scene_objects_node = Node(
         package="moveit",
         executable="scene_objects_node.py",

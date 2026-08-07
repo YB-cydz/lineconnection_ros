@@ -96,6 +96,32 @@ source install/setup.bash
 ros2 run moveit arm_init_node.py
 ```
 
+#### IK 规划节点（组合增量模式）
+
+`ik_node` 订阅双臂 `delta_pose_joint` 组合增量话题（位姿+关节增量），与 `plan_node` 分工：plan_node 处理 pose/delta_pose/joint_target/delta_joint 四种模式，ik_node 专管遥操微操的组合增量——位姿增量叠加当前末端位姿，统一调 `/compute_ik` 以"目标位姿+关节约束"求解 7 关节解（无关节增量时退化为纯位姿求解），结果直接发布到 `/joint_command` 关节指令话题，不经 MoveIt 规划/轨迹执行（实测混合 goal 采样无法命中故统一经 IK 转为关节指令；直接发布与遥操直控机制一致）。
+
+```bash
+source install/setup.bash
+ros2 run moveit ik_node.py
+```
+
+遥操按钮增量模式（mode 1/2 摇杆微操）的 `delta_pose_joint` 由 `teleop_sim.launch.py` 自动启动 ik_node 处理，无需手动运行。
+
+#### IK 关节指令插值（大增量平滑分步）
+
+IK 解发布前先插值：计算目标值与反馈当前值（`/joint_states`）各关节角度差，取最大角度差 `max_delta`，插值步数 `n = max(1, ceil(max_delta / interp_step_rad))`；`n>1` 时按 `interp_interval` 间隔逐拍发布第 k 步（当前 + (目标-当前)·k/n），避免单次大增量直接跳变导致 PD 超调。插值基准取反馈当前值（非上次命令值）：增量目标的语义本就是"当前位置 + 增量"，从反馈值起步保证命令单调、无回退无漂移；新指令到达时未发完的插值序列取消，重新以最新反馈值插值。参数在 `config/ik_node.yaml` 配置（节点自行读取，launch 可覆盖）。
+
+**位姿叠加锚点（命令基准）**：增量叠加在"上次命令目标位姿"而非 TF 实际位姿上——关节空间插值的中间点/PD 滞后会使实际位置偏离命令，若以实际位置为叠加基准，偏离被锁定进新目标并累积漂移（速度式增量无绝对锚点，FK 校验只能保证解到目标，管不到目标本身被污染）。锚点仅在首次进入增量模式、或与实际位置偏离超过 `anchor_resync_dist`（期间被其他控制移动过）时用 TF 重新初始化。
+
+#### IK 末端位置校验（阻断漂移累积）
+
+实测 KDL 带关节约束（如 wrist_roll）求解时约束优先，末端位置精度被牺牲，速度式增量下位置误差同向累积（wrist_roll 微操时 TCP 的 x/z 系统性漂移）。ik_node 每解出 7 关节后调 `/compute_fk` 验证实际末端位置：与目标位姿偏差超 `pose_tolerance`（默认 5mm）时以"目标位置 += 偏差"补偿后重试一次 IK（同一关节约束），仍超差仅告警——从机制上阻断漂移累积。配合 `kinematics.yaml` 中 `kinematics_solver_timeout` 调大到 0.1s（原 0.005s 对 7 DOF 数值 IK 过短易未收敛）。
+
+```bash
+source install/setup.bash
+ros2 run moveit ik_node.py   # 插值参数见 config/ik_node.yaml（interp_step_rad / interp_interval）
+```
+
 ### 桥接节点
 
 `moveit_bridge_node` 将仿真状态同步至 `/joint_states`；`trac_node` 接收 MoveIt 规划结果执行轨迹，两节点共同替代 `ros2_control` mock 硬件。
@@ -173,4 +199,27 @@ source install/setup.bash
 ros2 launch tiansuo teleop_gesture.launch.py # F2
 ros2 launch tiansuo teleop_g2.launch.py # G2
 ros2 launch tiansuo teleop_all.launch.py # 如果两边手不一样启动这个
+```
+
+### 遥操冷启动稳定性修复
+
+修复"冷启动后 APPROACH 轨迹执行成功却不进 DIRECT"的四个根因：
+
+1. **仿真漂移**：rclpy 2ms 定时器实际约 200Hz，模拟时间按步数推进导致身体占位轴被高频推离零位、臂关节漂移。修复：sim_node 按真实时间追赶步进（每 tick 上限 100 步）+ 身体指令变化检测（变化超 0.005 rad 才写入）。
+2. **L 臂规划失败**：MoveIt/FCL（URDF 几何）将手指初始位姿误判与 base（机身）边缘接触，MuJoCo（MJCF 几何）同状态零接触——两引擎碰撞几何不一致，start state 碰撞导致规划无效不执行。修复：SRDF 默认允许碰撞矩阵禁用 base↔24 个手指 link 的检查 + plan_node 执行失败自动重试（2s 间隔最多 3 次）。
+3. **ACM 被整体替换**：scene_objects_node 发布的 `/planning_scene` diff 在 Humble 下会**整体替换** move_group 默认 ACM（SRDF 900+ 条默认禁用条目全丢），导致手内部 Adjacent 对失效、start state 碰撞误报 -26。修复：发布前先调 `/get_planning_scene` 查询完整 ACM（51 entry），合并 allowed_contacts 后发布完整 ACM（52 entry），不再只发少量 entry 的 diff。
+4. **重试定时器被误取消**：ACM 查询遇"服务未就绪"时 `timer.reset()` 后被 `_publish_objects` 末尾的无条件 `timer.cancel()` 立刻取消，重试永不执行。修复：cancel 收进查询分支——发出查询后 cancel、由失败回调 reset 重试；服务未就绪分支只 reset 不 cancel。
+
+冷启动实测：完整链路 2.5s 进 DIRECT、双臂规划执行成功；move_group 慢启动场景下 ACM 仍稳定发布（51→52 entry，含重试路径）。
+
+```bash
+ros2 launch tiansuo teleop_sim.launch.py
+```
+
+### 进程清理
+
+环境异常退出后 `ros2 launch` 的子树可能残留（move_group、sim_node、ik_node 等仍占着话题/服务），多套环境并存会在同一 ROS 域争抢导致行为异常。**实测教训：残留 teleop_node/trac_node 会继续直控仿真，把 sim 拉离新环境的目标，导致遥操 APPROACH 到达判定永不满足、120s 超时后才进直控**。每次启动新环境前务必先清理，`kill_all.sh` 一键清空所有残留进程，清理前后各打印进程清单供核对：
+
+```bash
+bash kill_all.sh
 ```

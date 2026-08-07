@@ -1,0 +1,12 @@
+# ik_node 配置（节点自行读取，可由 launch 参数覆盖）
+#
+# 遥操增量模式（mode 1/2）经 IK 求解后，关节指令发布前先插值：
+#   计算目标值与反馈当前值（/joint_states）各关节角度差，取最大角度差
+#   max_delta，插值步数 n = max(1, ceil(max_delta / interp_step_rad))，
+#   按 interp_interval 间隔逐拍发布 n 步（第 k 步 = 当前 + (目标-当前)*k/n）。
+ik_node:
+  delta_joint_tolerance: 0.02   # IK 关节约束容差 (rad)
+  interp_step_rad: 0.05         # 插值每步最大角度增量 (rad)，决定插值步数
+  interp_interval: 0.02         # 插值两步之间的发布间隔 (s)
+  pose_tolerance: 0.005         # IK 解末端位置校验容差 (m)，超差则补偿重试一次
+  anchor_resync_dist: 0.03      # 实际位置与命令锚点偏离超过此值 (m) 时重新锚定（期间被其他控制移动过）

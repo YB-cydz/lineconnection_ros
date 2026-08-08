@@ -33,6 +33,7 @@ setup(
             'zmq_node = tiansuo.zmq_node:main',
             'teleop_node = tiansuo.teleop_node:main',
             'teleop_simple_node = tiansuo.teleop_simple_node:main',
+            'teleop_retarget_node = tiansuo.teleop_retarget_node:main',
         ],
     },
 )

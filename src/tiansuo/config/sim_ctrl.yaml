@@ -19,3 +19,12 @@ sim_ctrl:
     scale_joint: 0.1           # 摇杆 → 关节增量 (rad / 满杆)，可为负反向
     joystick_deadzone: 0.05    # 摇杆输入死区 (|j| < ε 视为 0)
     pub_deadzone: 0.001        # 与上次发布增量之差小于此值则不发（回中必发一次零）
+
+  # 固定方位角遥操作（teleop_retarget_node 专用，button[0]=固定方位角, button[3]=正常）
+  retarget:
+    fixed_orientation: [0.0, 0.0, 0.0, 1.0]  # 固定末端方位四元数 (x,y,z,w)，base 系
+    pos_change_threshold: 0.005   # 主端末端位置变化阈值 (m)：超阈值才请求新 IK
+    ik_request_timeout: 0.5       # IK 请求超时 (s)
+    pose_tolerance: 0.005         # IK 解末端位置 FK 校验容差 (m)，超差补偿重试一次
+    interp_step_rad: 0.05         # 插值每步最大角度增量 (rad)，决定插值步数
+    interp_interval: 0.02         # 插值两步之间的发布间隔 (s)

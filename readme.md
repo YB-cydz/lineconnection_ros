@@ -186,11 +186,17 @@ ros2 run hand g2_gesture_node
 ### 遥操作
 
 每次遥操数据流开始（含中断后重新开始），双臂先由 MoveIt 规划一条缓慢轨迹接近当前遥操值，到达后切换为直接遥操直控，避免瞬移。接近期间操作者移动主端，目标会跟随重规划；超时则强制切换直控兜底。可通过按钮切换为微操模式，由遥操改为通过摇杆控制末端位姿进行微调。  
-  
+
+```bash
+ros2 run tiansuo teleop_simple_node # 简易模式，只有手势控制与遥操
+ros2 run tiansuo teleop_node # 包含启动时规划复位、正常遥操与空间站对接模式
+ros2 run tiansuo teleop_retarget_node # 包含启动时复位、正常遥操与斯坦尼康模式
+```
+
 仿真测试
 ```bash
-ros2 launch tiansuo teleop_sim.launch.py               # 默认无 RViz，仿真摄像头关闭（enable_camera=false）
-ros2 launch tiansuo teleop_sim.launch.py rviz:=true    # 开启 RViz 查看规划
+ros2 launch tiansuo teleop_sim.launch.py             
+ros2 launch tiansuo teleop_retarget.launch.py  
 ```
   
 真实机器控制，可通过修改tianyi下的motor_groups.yaml来修改要把哪些控制映射到真实控制话题。  

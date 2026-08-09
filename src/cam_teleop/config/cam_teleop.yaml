@@ -1,0 +1,65 @@
+# cam_teleop 配置（orbbec_node / arm_track_node 自行读取，不由 launch 传入）
+#
+# 数据流：Orbbec Gemini335 (pyorbbecsdk2, 软件 D2C 对齐)
+#   → orbbec_node → /camera/color/image_raw + /camera/depth/image_raw
+#   → arm_track_node (mediapipe 人体姿态 + 深度反投影 + 臂长换算)
+#   → left_arm/delta_pose_joint → ik_node（现有增量模式，零修改）
+
+camera:
+  width: 640            # 彩色/深度分辨率（D2C 对齐后同分辨率）
+  height: 480
+  fps: 30
+  # 内参回退值（m）：优先取 SDK get_camera_param() / /camera/camera_info，
+  # 两者都拿不到时才用下面近似值（Gemini335 640x480, 水平 FOV 69° 估算）
+  fx: 465.0
+  fy: 465.0
+  cx: 320.0
+  cy: 240.0
+
+arm_track:
+  # 每臂使能：机器人左臂 ← 人体左臂(mediapipe 11/15/19)，右臂同理 (12/16/20)
+  arms:
+    left:
+      enable: true
+    right:
+      enable: true
+
+  # 相机→机器人基座 轴映射矩阵（3x3，行=机器人轴 x/y/z，列=相机轴 x/y/z）：
+  # 默认场景：相机架在机器人正前方，光轴朝操作者（机器人面向操作者）
+  #   robot.x ← camera.z（深度：人后退=机器人手臂前伸）
+  #   robot.y ← -camera.x（画面右=机器人右侧）
+  #   robot.z ← -camera.y（画面向下=机器人向上）
+  # 摆放不同时按实际调整（镜像/换轴直接改符号即可）。
+  axis_map:
+    - [0.0, 0.0, 1.0]
+    - [-1.0, 0.0, 0.0]
+    - [0.0, -1.0, 0.0]
+
+  # 末端朝向 = Rz(方位角) · fixed_orientation；方位角由腕→食指指尖方向
+  # 经 axis_map 变换后投影到 base xy 平面计算
+  fixed_orientation: [0.0, 0.0, 0.0, 1.0]   # (x,y,z,w)，base 系
+  yaw_offset_deg: 0.0                       # 方位角附加偏移 (deg)
+
+  # 机器人臂几何（默认从 robot_model/tianyi2_with_camera.xml 零位 FK 自动计算，
+  # 需要覆盖时取消注释；arm_length 单位 m，shoulder 为 base 系位置）
+  robot:
+    # shoulder_l: [0.0492, 0.1454, 1.0572]
+    # shoulder_r: [0.0492, -0.1454, 1.0572]
+    # arm_length_l: 0.5673
+    # arm_length_r: 0.5673
+
+  # 平滑与节流
+  smoothing_alpha: 0.3          # 目标一阶低通系数（越小越平滑、滞后越大）
+  pos_change_threshold: 0.003   # 差值位置 < 此值 (m) 不发布（避免 ik_node 空转）
+  ang_change_threshold_deg: 0.5 # 差值朝向 < 此值 (deg) 不发布
+  min_send_interval: 0.1        # 两次发布最小间隔 (s)，限制 IK 请求频率（ik_node 无在途保护）
+
+  # 检测可靠性
+  min_visibility: 0.5           # 肩/腕关键点可见度下限（低于视为检测失败）
+  min_human_arm_length: 0.15    # 人体臂长下限 (m)，过小（手臂蜷缩）跳过防噪声放大
+  max_depth_mm: 2500.0          # 深度有效上限 (mm)（Gemini335 工作距离）
+  max_lost_frames: 10           # 连续丢失帧数超此值停止发送（人体离开画面）
+
+  # 可视化（RGB 上绘制关键点 + 深度伪彩半透明叠加；无 GUI 环境自动降级）
+  display: true                 # 显示窗口开关（与 launch 的 display:=false 可关）
+  overlay_alpha: 0.35           # 深度叠加透明度 (0~1，0 为不叠加)

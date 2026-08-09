@@ -1,7 +1,7 @@
 # teleop_node / teleop_simple_node 共用配置
 sim_ctrl:
   # 仿真指令发布频率 (Hz)
-  publish_rate: 50.0
+  publish_rate: 300.0
 
   # 先 MoveIt 缓慢接近遥操值，再切换直控
   approach:
@@ -9,7 +9,7 @@ sim_ctrl:
     tolerance: 0.05           # 到达判定容差 (rad)：双臂 14 关节均在此范围内视为到达
     retarget_deviation: 0.15  # 遥操目标跟随重发阈值 (rad)：偏差超阈值时重新规划
     check_period: 0.5         # 到达检查/跟随重发周期 (s)
-    timeout: 120.0            # APPROACH 超时 (s)，超时强制切换直控（兜底）
+    timeout: 10.0            # APPROACH 超时 (s)，超时强制切换直控（兜底）
     gap_timeout: 2.0          # 遥操数据中断判定 (s)，中断后重新开始先 APPROACH
 
   # 按钮增量模式（button[1]=摇杆xy增量, button[2]=摇杆z+wrist_roll增量，每臂独立）

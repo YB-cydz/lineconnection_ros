@@ -163,10 +163,14 @@ class CtrlNode(Node):
         super().__init__("ctrl_node")
 
         self.declare_parameter("publish_rate", 50.0)
-        pub_rate = self.get_parameter("publish_rate").value
+        param_rate = self.get_parameter("publish_rate").value
 
         config = _load_config()
         groups: dict = config.get("groups", {})
+        # 控制指令发布频率：yaml 优先，launch 参数兜底
+        pub_rate = float(config.get("publish_rate", param_rate))
+        # 位置环 PD 参数（motor_id → {kp, kd}），未配置的电机 kp=0 kd=0
+        self._pd_gains: Dict[int, Dict[str, float]] = config.get("pd_gains", {})
 
         # ── 反向映射 ──
         self._joint_to_motor, self._motor_to_key, pub_groups, hand_groups = \
@@ -286,10 +290,11 @@ class CtrlNode(Node):
                     if not self._motor_received.get(mid, False):
                         continue
                     pos = self._motor_pos.get(mid, 0.0)
+                    g = self._pd_gains.get(mid, {})
                     ctrl = MotorCtrl()
                     ctrl.name = mid
-                    ctrl.kp = 0.0
-                    ctrl.kd = 0.0
+                    ctrl.kp = g.get("kp", 0.0)
+                    ctrl.kd = g.get("kd", 0.0)
                     ctrl.pos = float(pos)
                     ctrl.spd = 0.0
                     ctrl.tor = 0.0

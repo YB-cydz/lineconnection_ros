@@ -13,7 +13,8 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        ('share/' + package_name + '/config', ['config/sim_ctrl.yaml']),
+        ('share/' + package_name + '/config',
+            ['config/sim_ctrl.yaml', 'config/xlinker_bimanual.yaml']),
         (os.path.join('share', package_name, 'launch'),
             glob.glob('launch/*.launch.py')),
     ],
@@ -34,6 +35,7 @@ setup(
             'teleop_node = tiansuo.teleop_node:main',
             'teleop_simple_node = tiansuo.teleop_simple_node:main',
             'teleop_retarget_node = tiansuo.teleop_retarget_node:main',
+            'teleop_read_node = tiansuo.teleop_read_node:main',
         ],
     },
 )

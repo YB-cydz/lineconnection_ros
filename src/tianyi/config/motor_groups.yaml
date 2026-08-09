@@ -7,8 +7,32 @@
 #       name: <str>       — CSV 列名 / URDF 关节名
 #   无 joints 则为 hand 型部位（*_hand），motor ID 1-6 隐式映射到手指名:
 #     little / ring / middle / fore / thumb_bend / thumb_rotation
+#
+# pd_gains: 位置环 PD 参数（按 motor_id），ctrl_node / motion_replay_node
+#   构造 CmdMotorCtrl 时读取；未配置的电机默认 kp=0 kd=0（不施加跟踪力）。
+#   原则: 大关节（肩/肘）刚度大、小关节（腕）刚度小。
 
-record_fps: 50
+record_fps: 300
+
+# ctrl_node 控制指令发布频率 (Hz)：真机指令流节奏，决定遥操/回放
+# 指令更新的平滑度（rclpy 定时器 500Hz 为边缘值，200~300Hz 更稳）
+publish_rate: 300.00
+
+pd_gains:
+  11: {kp: 100.0, kd: 5.0}   # 左肩 pitch
+  12: {kp: 100.0, kd: 5.0}   # 左肩 roll
+  13: {kp: 20.0, kd: 1.0}   # 左肩 yaw
+  14: {kp: 20.0, kd: 1.0}   # 左肘 pitch
+  15: {kp: 20.0, kd: 1.0}   # 左肘 yaw
+  16: {kp: 10.0, kd: 0.5}    # 左腕 pitch
+  17: {kp: 10.0, kd: 0.5}    # 左腕 roll
+  21: {kp: 100.0, kd: 5.0}   # 右肩 pitch
+  22: {kp: 100.0, kd: 5.0}   # 右肩 roll
+  23: {kp: 20.0, kd: 1.0}   # 右肩 yaw
+  24: {kp: 20.0, kd: 1.0}   # 右肘 pitch
+  25: {kp: 20.0, kd: 1.0}   # 右肘 yaw
+  26: {kp: 10.0, kd: 0.5}    # 右腕 pitch
+  27: {kp: 10.0, kd: 0.5}    # 右腕 roll
 
 groups:
   head:
@@ -25,7 +49,7 @@ groups:
       - {motor_id: 32, name: waist_pitch_joint}
 
   left_arm:
-    enabled: false
+    enabled: true
     joints:
       - {motor_id: 11, name: shoulder_pitch_l_joint}
       - {motor_id: 12, name: shoulder_roll_l_joint}
@@ -36,7 +60,7 @@ groups:
       - {motor_id: 17, name: wrist_roll_l_joint}
 
   right_arm:
-    enabled: false
+    enabled: true
     joints:
       - {motor_id: 21, name: shoulder_pitch_r_joint}
       - {motor_id: 22, name: shoulder_roll_r_joint}

@@ -1,0 +1,59 @@
+# 天梭2Pro 同构臂 Dynamixel 舵机配置（teleop_read_node 专用）
+#
+# 字段名与 xlinker 配置保持一致，便于迁移：
+#   joint_ids    舵机 ID（左臂 0~6, 右臂 10~16, 腰部 25）
+#   joint_offsets  零位偏移 (rad)，读取时减去、控制时加上
+#   joint_signs    方向符号 (1 或 -1)，读取/控制时应用
+#   joint_limits   角度限制 (deg)，控制时目标角度限幅；单关节组可写一维 [min, max]
+#   port           串口（三组当前为同一根总线，节点要求所有组 port 一致）
+#
+# 注意: offsets 为弧度、limits 为度（与 xlinker 原始配置一致），
+#       话题 /teleop/status 与 /teleop/ctrl 的角度均为弧度。
+
+xlinker:
+  bimanual:
+    left:
+      port: "/dev/ttyUSB0"
+      joint_ids: [0, 1, 2, 3, 4, 5, 6]
+      joint_limits: [
+        [-170, 170],
+        [-15, 150],
+        [-170, 170],
+        [-150, 15],
+        [-170, 170],
+        [-90, 90],
+        [-90, 90],
+      ]
+      joint_offsets: [3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159]
+      joint_signs: [1, -1, -1, -1, -1, -1, 1]
+    right:
+      port: "/dev/ttyUSB0"
+      joint_ids: [10, 11, 12, 13, 14, 15, 16]
+      joint_limits: [
+        [-170, 170],
+        [-150, 15],
+        [-170, 170],
+        [-150, 15],
+        [-170, 170],
+        [-90, 90],
+        [-90, 90],
+      ]
+      joint_offsets: [3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159]
+      joint_signs: [-1, -1, -1, 1, -1, 1, 1]
+    waist:
+      port: "/dev/ttyUSB0"
+      joint_ids: [25]
+      joint_limits: [-170.0, 170.0]
+      joint_offsets: [3.14159]
+      joint_signs: [1]
+
+teleop_read_node:
+  # 串口波特率 (2Mbps, FT232H 适配器实测)
+  baudrate: 2000000
+  # 状态发布频率 (Hz)：后台读线程按物理上限轮询舵机（每轮约 20ms），
+  # 发布定时器在相邻两次真实采样之间线性插值，使输出轨迹平滑连续
+  publish_rate: 300.0
+  # 控制指令下发频率 (Hz)，/teleop/ctrl 到货后按最新值周期重发
+  ctrl_rate: 50.0
+  # 是否在真实采样点间插值；false 时直通最新采样值
+  interpolate: true

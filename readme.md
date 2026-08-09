@@ -173,6 +173,15 @@ ros2 launch tianyi sim_replay.launch.py
 ros2 service call /motion_replay/play msgs/srv/Replay "{index: 0}" # 回放第 0 个 CSV
 ```
 
+### 电机配置（pd_gains / publish_rate）
+
+真机位置控制指令（`CmdMotorCtrl`）按 motor_id 配置不同 PD 增益，写入 `tianyi/config/motor_groups.yaml` 的 `pd_gains` 块：肩/肘大关节刚度大、腕小关节刚度小，左臂 11-17 与右臂 21-27 对称。`ctrl_node`（遥操桥接）与 `motion_replay_node`（回放）构造指令时读取，未配置的电机 kp=kd=0 不施加跟踪力。同文件顶层 `publish_rate` 控制 ctrl_node 真机指令发布频率（遥操/回放指令更新节奏，决定从端平滑度；rclpy 定时器 500Hz 为边缘值，200~300Hz 更稳），yaml 优先、launch 参数兜底。
+
+```bash
+# 无独立启动，随 ctrl_node / motion_replay_node 生效，改 yaml 后重建
+colcon build --packages-select tianyi
+```
+
 ### 灵巧手控制
 
 F2手先需要启动bodyctrl，G2手先需要额外启动脚本（双手start_rh5g2_both.sh 右手start_rh5g2_right.sh 如果启动报错则重启机器）  
@@ -205,6 +214,30 @@ source install/setup.bash
 ros2 launch tiansuo teleop_gesture.launch.py # F2
 ros2 launch tiansuo teleop_g2.launch.py # G2
 ros2 launch tiansuo teleop_all.launch.py # 如果两边手不一样启动这个
+```
+
+### 天梭2Pro 主端舵机直读控制（teleop_read_node）
+
+绕过 xtele 包直接经串口 (Dynamixel Protocol 2.0) 读写同构臂 15 个舵机（左臂 0~6、右臂 10~16、腰部 25）：后台读线程逐 ID 持续轮询各关节角度（每关节记录真实采样时刻，一轮约 30ms=2ms/关节×15，发布不被串口阻塞），减零位偏移 (joint_offsets)、应用方向 (joint_signs) 后以 TiansuoTeleop 发布 `/master_device/state`（手/按钮/滚轮/摇杆等置 0，格式与 zmq_node 一致可替换）；发布定时器 (publish_rate) 从最新采样向未来线性平滑（把已确认的单周期位移在一个采样周期内播完，下一采样时刻恰好衔接新值，消除采样台阶；采样中断时饱和在最后一周期位移，不超前发散），输出跳变上界 = 单周期速度变化 + 发布栅格量化（真实手速下 <0.01 rad；`interpolate: false` 可关闭直通最新采样）。**FTDI latency timer 自动设置**：DxlBus 打开串口后把 `/sys/bus/usb-serial/devices/<tty>/latency_timer` 从默认 16ms 改为 1ms（默认 16ms 让每个孤立响应包延迟 16ms 才上报主机，逐 ID 读 15 个舵机时每轮固定 240ms），写失败仅告警不影响使用。订阅 `/teleop/ctrl`，按各 id 的使能标志与目标角度，加零位、限幅 (joint_limits) 后下发 goal_position，失能则关闭扭矩可外力自由转动。总线层加事务锁保证读线程与控制线程并发安全（半双工串口任何时刻只有一个包流），控制写做去重去抖——torque_enable 仅在状态变化时写、目标变化 ≥1 LSB 才重发，整批写后 drain 消费残留状态响应，杜绝残留包污染读事务导致的卡顿突变。配置在 `xlinker_bimanual.yaml`，字段与 xlinker 一致。
+
+```bash
+ros2 run tiansuo teleop_read_node
+ros2 run testall teleop_read_test  # 交互式测试: list/show/set/off
+ros2 run testall cmd_freq_probe   # 检测 /arm/cmd_ctrl 指令帧率与 pos 实际更新率
+```
+
+真实机器直读遥操（teleop_sim_direct 的真实机器版）：主端舵机经 teleop_read_node 直读 → teleop_node 遥操（含 MoveIt APPROACH 状态机）→ ctrl_node 桥接真实机器 6 路控制话题；真实状态经 robot_relay_node 聚合 /joint_states 供 MoveIt 使用，含 F2 手势。安全注意：数据流开始后双臂会先由 MoveIt 缓慢接近主端姿态再直控，若机器人当前位姿与主端差异过大，先手动将机器人摆到相近位姿再启动。
+```bash
+ros2 launch tiansuo teleop_real_direct.launch.py rviz:=true
+```
+
+### 深度相机遥操作（cam_teleop）
+
+基于 Orbbec Gemini335 深度相机的无接触遥操：用 pyorbbecsdk2 打开相机并做软件 D2C 对齐（深度与 RGB 逐像素对齐），MediaPipe 检测肩/腕/食指关键点，深度反投影得手臂末端相对根部的 3D 坐标，按人体臂长与机器人臂长（MJCF 零位 FK 计算）比例换算成机器人末端目标，再以"目标−当前位姿"差值发给 ik_node 逆解执行。相机与机器人摆放的轴映射、末端基准朝向等均可配。arm_track_node 自带可视化窗口，三图并排：RGB 原图、深度伪彩图、深度叠加+关键点图（左臂绿/右臂红圆点+连线，`overlay_alpha` 调透明度），无 GUI 环境自动降级关闭。
+
+```bash
+ros2 launch cam_teleop cam_teleop.launch.py   # 仿真 + 双臂初始化 + 相机窗口 + 三图可视化窗口
+ros2 run cam_teleop orbbec_node               # 仅相机采集节点
 ```
 
 ### 遥操冷启动稳定性修复

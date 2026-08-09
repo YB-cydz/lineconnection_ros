@@ -20,6 +20,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/TiansuoTeleop.msg"
   "msg/GesturesMsg.msg"
   "msg/DeltaPoseJoint.msg"
+  "msg/TeleopCtrl.msg"
   "srv/Replay.srv"
   DEPENDENCIES
     geometry_msgs

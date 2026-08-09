@@ -29,6 +29,8 @@ setup(
             'moveit_test = testall.moveit_test:main',
             'gesture_test = testall.gesture_test:main',
             'motion_record_test = testall.motion_record_test:main',
+            'teleop_read_test = testall.teleop_read_test:main',
+            'cmd_freq_probe = testall.cmd_freq_probe:main',
         ],
     },
 )

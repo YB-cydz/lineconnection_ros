@@ -92,6 +92,8 @@ class MotionReplayNode(Node):
 
         motor_config = _load_motor_groups()
         groups: dict = motor_config.get("groups", {})
+        # 位置环 PD 参数（motor_id → {kp, kd}），未配置的电机 kp=0 kd=0
+        self._pd_gains: Dict[int, Dict[str, float]] = motor_config.get("pd_gains", {})
 
         # ── 构建发布组（从 YAML groups，按 topic+msg_type 去重）──
         self._pub_groups = self._build_pub_groups(groups)
@@ -350,20 +352,21 @@ class MotionReplayNode(Node):
     # 消息构建辅助
     # ================================================================
 
-    @staticmethod
     def _build_motor_ctrl_cmds(
+        self,
         frame: Dict[str, float],
         motor_ids: List[int],
         joint_names: List[str],
     ) -> List[MotorCtrl]:
-        """从帧数据构建 MotorCtrl 列表（用于 CmdMotorCtrl）。"""
+        """从帧数据构建 MotorCtrl 列表（用于 CmdMotorCtrl），PD 参数取自 pd_gains。"""
         cmds: List[MotorCtrl] = []
         for mid, jname in zip(motor_ids, joint_names):
             pos = frame.get(jname, 0.0)
+            g = self._pd_gains.get(mid, {})
             ctrl = MotorCtrl()
             ctrl.name = mid
-            ctrl.kp = 0.0
-            ctrl.kd = 0.0
+            ctrl.kp = g.get("kp", 0.0)
+            ctrl.kd = g.get("kd", 0.0)
             ctrl.pos = float(pos)
             ctrl.spd = 0.0
             ctrl.tor = 0.0

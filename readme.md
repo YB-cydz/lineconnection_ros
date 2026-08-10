@@ -202,6 +202,13 @@ ros2 run tiansuo teleop_node # 包含启动时规划复位、正常遥操与空�
 ros2 run tiansuo teleop_retarget_node # 包含启动时复位、正常遥操与斯坦尼康模式
 ```
 
+**键盘手势控制**：`teleop_node` 支持通过 `gesture_source` 参数切换手势数据来源——遥操设备（默认）或电脑键盘。键盘模式下臂/身体指令仍来自遥操设备，仅 `/gesture_cmd` 由键盘按键驱动。键位配置在 `hand/config/keyboard_gesture.yaml`，左右手各三个按键：切换上一个手势（scroll-1）、切换下一个手势（scroll+1）、开合切换（trigger 0↔1）。手势 ID 在 0~N-1 内循环，开合为离散翻转。
+
+```bash
+ros2 run tiansuo teleop_node --ros-args -p gesture_source:=keyboard  # 手势用键盘，臂仍来自遥操
+ros2 run tiansuo teleop_node                                          # 默认：手势来自遥操设备
+```
+
 仿真测试
 ```bash
 ros2 launch tiansuo teleop_sim.launch.py             

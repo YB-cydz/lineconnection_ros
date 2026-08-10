@@ -49,7 +49,12 @@
 """
 
 import os
+import select
+import sys
+import termios
+import threading
 import time
+import tty
 
 import rclpy
 import yaml
@@ -111,6 +116,24 @@ class TeleopNode(Node):
         self._num_gestures = len(f2_config.get("gestures", []))
         if self._num_gestures < 1:
             self._num_gestures = 1
+
+        # ── 手势数据来源参数: "teleop"（默认）或 "keyboard" ──
+        self.declare_parameter("gesture_source", "teleop")
+        self._gesture_source = self.get_parameter(
+            "gesture_source").get_parameter_value().string_value
+        if self._gesture_source not in ("teleop", "keyboard"):
+            self.get_logger().warn(
+                f"未知 gesture_source='{self._gesture_source}'，回退为 'teleop'")
+            self._gesture_source = "teleop"
+
+        # ── 键盘手势状态 ──
+        self._key_gesture_id: dict[str, int] = {"left": 0, "right": 0}
+        self._key_grip: dict[str, float] = {"left": 0.0, "right": 0.0}
+        self._key_map: dict[str, tuple[str, str]] = {}  # char → (side, action)
+        self._key_thread_running = False
+
+        if self._gesture_source == "keyboard":
+            self._init_keyboard()
 
         # ── approach（先 MoveIt 缓慢接近再直控）配置 ──
         ap = config.get("approach", {})
@@ -194,8 +217,9 @@ class TeleopNode(Node):
 
         self.get_logger().info(
             f"teleop_node 已就绪 | "
-            f"/master_device/state → 3 路 sim 指令 + 手势 @ {pub_rate} Hz | "
+            f"手势来源={self._gesture_source} | "
             f"手势数={self._num_gestures} | "
+            f"/master_device/state → 3 路 sim 指令 + 手势 @ {pub_rate} Hz | "
             f"approach={self._approach_enabled} | "
             f"mode_delta={self._delta_rate}Hz"
         )
@@ -372,6 +396,11 @@ class TeleopNode(Node):
 
     def _publish_all(self) -> None:
         latest = self._latest
+
+        # 键盘模式：即使遥操设备未连接，仍可发布手势
+        if self._gesture_source == "keyboard":
+            self._pub_gesture.publish(self._build_keyboard_gesture_msg())
+
         if latest is None:
             return
 
@@ -386,11 +415,12 @@ class TeleopNode(Node):
         # 身体（仅腰部 yaw）
         self._pub_body.publish(self._build_body_msg(latest.waist))
 
-        # 手势（scroll → ID, trigger → range）
-        self._pub_gesture.publish(self._build_gesture_msg(
-            latest.left_scroll, latest.right_scroll,
-            float(latest.left_trigger), float(latest.right_trigger),
-        ))
+        # 手势（scroll → ID, trigger → range，仅遥操模式）
+        if self._gesture_source != "keyboard":
+            self._pub_gesture.publish(self._build_gesture_msg(
+                latest.left_scroll, latest.right_scroll,
+                float(latest.left_trigger), float(latest.right_trigger),
+            ))
 
     # ── 增量模式发布（mode 1/2）──
 
@@ -496,6 +526,84 @@ class TeleopNode(Node):
     def _scroll_to_gesture_id(self, scroll: int) -> int:
         """将 scroll 值映射到手势 ID (0 ~ N-1)。"""
         return int(scroll) % self._num_gestures
+
+
+    # ── 键盘手势方法 ──
+
+    def _init_keyboard(self) -> None:
+        """加载键盘键位配置，构建反向映射表，启动后台输入线程。"""
+        hand_share = get_package_share_directory("hand")
+        kb_path = os.path.join(hand_share, "config", "keyboard_gesture.yaml")
+        with open(kb_path, "r") as f:
+            kb_config = yaml.safe_load(f)
+        kb = kb_config.get("keyboard_gesture", {})
+
+        for side in ("left", "right"):
+            side_cfg = kb.get(side, {})
+            for action in ("prev_gesture", "next_gesture", "toggle_grip"):
+                char = side_cfg.get(action)
+                if char is not None:
+                    self._key_map[str(char)] = (side, action)
+
+        self.get_logger().info(
+            f"键盘手势已启用 | {len(self._key_map)} 个按键映射: "
+            f"{dict(self._key_map)}")
+
+        self._key_thread_running = True
+        threading.Thread(target=self._keyboard_thread, daemon=True).start()
+
+    def _keyboard_thread(self) -> None:
+        """后台线程：非阻塞读取 stdin 单字符，分发给 _on_keypress。"""
+        fd = sys.stdin.fileno()
+        old_settings = termios.tcgetattr(fd)
+        try:
+            tty.setraw(fd)
+            while self._key_thread_running and rclpy.ok():
+                r, _, _ = select.select([sys.stdin], [], [], 0.1)
+                if r:
+                    char = sys.stdin.read(1)
+                    if char == '\x03':  # Ctrl-C
+                        raise KeyboardInterrupt
+                    self._on_keypress(char)
+        except (KeyboardInterrupt, EOFError):
+            pass
+        finally:
+            termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
+
+    def _on_keypress(self, char: str) -> None:
+        """处理单个按键：查询 key_map，更新手势 ID 或开合状态。"""
+        entry = self._key_map.get(char)
+        if entry is None:
+            return
+        side, action = entry
+
+        if action == "prev_gesture":
+            self._key_gesture_id[side] = (
+                self._key_gesture_id[side] - 1) % self._num_gestures
+            self.get_logger().info(
+                f"[键盘] {side} 手势 → {self._key_gesture_id[side]}",
+                throttle_duration_sec=0.5)
+        elif action == "next_gesture":
+            self._key_gesture_id[side] = (
+                self._key_gesture_id[side] + 1) % self._num_gestures
+            self.get_logger().info(
+                f"[键盘] {side} 手势 → {self._key_gesture_id[side]}",
+                throttle_duration_sec=0.5)
+        elif action == "toggle_grip":
+            old = self._key_grip[side]
+            self._key_grip[side] = 1.0 if old < 0.5 else 0.0
+            self.get_logger().info(
+                f"[键盘] {side} grip {old:.0f} → {self._key_grip[side]:.0f}",
+                throttle_duration_sec=0.5)
+
+    def _build_keyboard_gesture_msg(self) -> GesturesMsg:
+        """从键盘状态构建 GesturesMsg。"""
+        msg = GesturesMsg()
+        msg.left_gesture = self._key_gesture_id["left"]
+        msg.right_gesture = self._key_gesture_id["right"]
+        msg.left_range = self._key_grip["left"]
+        msg.right_range = self._key_grip["right"]
+        return msg
 
 
 def main(args=None):

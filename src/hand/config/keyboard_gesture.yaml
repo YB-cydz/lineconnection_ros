@@ -1,0 +1,17 @@
+# 键盘手势控制键位配置
+# 区分大小写：'q' 和 'Q' 是不同的按键
+#
+# prev_gesture: 切换到上一个手势（对应 teleop scroll 值 -1）
+# next_gesture: 切换到下一个手势（对应 teleop scroll 值 +1）
+# toggle_grip:  开/合切换（对应 teleop trigger 0↔1 切换）
+# gesture_id 在 0 ~ N-1 范围内循环（N 为 f2_gestures.yaml 手势总数）
+
+keyboard_gesture:
+  left:
+    prev_gesture: 'q'
+    next_gesture: 'w'
+    toggle_grip: 'e'
+  right:
+    prev_gesture: 'u'
+    next_gesture: 'i'
+    toggle_grip: 'o'
